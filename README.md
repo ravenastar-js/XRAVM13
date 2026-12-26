@@ -174,7 +174,6 @@ chmod +x /opt/pwsh/pwsh && ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
 git clone https://github.com/ravenastar-js/XRAVM13
 cd XRAVM13/XRAVM13 && bash install.sh
 export PATH="$HOME/.local/bin:$PATH"
-xravm13 -Doctor
 xravm13 ravenastar
 ```
 
@@ -215,23 +214,9 @@ Sem `-Scan`, a ferramenta pergunta o modo e se inclui sites NSFW (adultos). Acei
 | Comando | Descrição |
 | :--- | :--- |
 | `xravm13 ravenastar` | Pergunta o modo e busca o username informado |
-| `xravm13 ravenastar,outro-usuario` | Vários usernames na mesma rodada |
-| `xravm13 ravenastar -NoGui` | Não abre a GUI ao final |
-| `xravm13 ravenastar -Scan M13` | Todas as 29.597 sondagens únicas |
-| `xravm13 ravenastar -Top 100` | Só os 100 primeiros sites do nível |
-| `xravm13 ravenastar -Category social` | Filtra por categoria |
-| `xravm13 ravenastar -Variants` | Testa variantes com `_`, `-` e `.` |
-| `xravm13 ravenastar -Calibrate` | Calibra achados contra usuário impossível |
-| `xravm13 ravenastar -DomainCheck` | Checa domínios `<username>.com` e afins via RDAP |
-| `xravm13 -DryRun ravenastar` | Mostra o plano, sem enviar requisição |
-| `xravm13 -SelfTest` | Autoteste offline, 30 verificações |
-| `xravm13 ravenastar -OutputDir .\reports\caso-1` | Pasta de saída escolhida; scan existente não é sobrescrito |
-| `xravm13 ravenastar -OutputDir .\reports\caso-1 -Resume` | Retoma pelo journal, sem repetir concluídos |
-| `xravm13 ravenastar -CompareTo .\reports\caso-anterior` | Gera `diff.json` e `diff.md` contra um scan anterior |
-| `xravm13 ravenastar -MaxRequests 5000` | Orçamento máximo de verificações iniciais |
-| `xravm13 -ValidateDatabase` | Audita a base offline, sem requisições |
-| `xravm13 -RepairDatabase` | Normaliza, deduplica e regenera manifesto/subconjuntos, com backup |
-| `xravm13 -Doctor` | Diagnóstico completo da instalação |
+| `xm13 ravenastar -Scan Fast` | 113 sites, segundos |
+| `xm13 ravenastar -Scan M13` | Todas as 29.597 sondagens únicas |
+| `xravm13 del` | Desinstala a ferramenta |
 | `xravm13 -Help` | Ajuda com todas as opções |
 
 ---
