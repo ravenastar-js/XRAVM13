@@ -246,7 +246,7 @@ Os status são honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleN
   Bases e Fontes
 </h2>
 
-Tudo vem fundido numa **base única, `assets/databases/xravm13.json`**, já exportada dentro do pacote, sem download na instalação. Cada site guarda a origem em `source`/`sources`:
+**Base única, `assets/databases/xravm13.json`**, já exportada dentro do pacote, sem download na instalação. Cada site guarda a origem em `source`/`sources`:
 
 | Base | Sites | Origem |
 | :--- | ---: | :--- |
