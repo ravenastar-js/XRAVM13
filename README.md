@@ -109,7 +109,7 @@ O **XRAVM13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 
 > [!TIP]
 > <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" />
-> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Iniciante total? Abra o [`XRAVM13/docs/GUIA-RAPIDO.txt`](XRAVM13/docs/GUIA-RAPIDO.txt): instalação, execução e uso em linguagem simples.
+> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Iniciante total? Abra o [`XRAVM13/docs/txt/GUIA-RAPIDO.txt`](XRAVM13/docs/txt/GUIA-RAPIDO.txt): instalação, execução e uso em linguagem simples.
 
 <h3>
   <img src="https://api.iconify.design/mdi/download.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
@@ -297,7 +297,7 @@ Os status são honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleN
 
 `assets/databases/manifest.json` registra contagens, versão da ferramenta e SHA-256 de `xravm13.json`, `rapido.json` e `medio.json`. Subconjuntos só são usados quando o hash confere; divergência faz a ferramenta voltar à base completa filtrada. Atualização externa nunca é presumida: `-UpdateDatabase` exige `-DatabaseUrl` HTTPS explícito, valida tamanho/hash/registros e cria backup antes de fundir.
 
-O mapa de manutenção está em [`XRAVM13/docs/ARCHITECTURE.md`](XRAVM13/docs/ARCHITECTURE.md).
+O mapa de manutenção está em [`XRAVM13/docs/md/ARCHITECTURE.md`](XRAVM13/docs/md/ARCHITECTURE.md).
 
 ```text
 XRAVM13-main.zip
@@ -314,7 +314,8 @@ XRAVM13-main.zip
    ├─ assets/                   dados: config, banner, símbolos, bases
    ├─ src/                      código, um módulo por responsabilidade
    ├─ scripts/                  instalador e desinstalador
-   ├─ docs/                     guia rápido e arquitetura
+   ├─ docs/txt/                 guia rápido em texto
+│  └─ docs/md/                  guias por sistema e arquitetura
    └─ reports/                  saída gerada, nunca código
 ```
 

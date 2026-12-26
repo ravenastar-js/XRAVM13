@@ -18,7 +18,7 @@ if ! command -v pwsh >/dev/null 2>&1; then
     printf '      proot-distro install debian\n'
     printf '      proot-distro login debian\n'
     printf '    Dentro do Debian, instale o PowerShell linux-arm64 e rode este install.sh de novo.\n'
-    printf '    Passo a passo completo: docs/GUIA-RAPIDO.txt (seção Termux)\n'
+    printf '    Passo a passo completo: docs/txt/GUIA-RAPIDO.txt (seção Termux)\n'
   else
     printf '    Instale: https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux\n'
   fi
