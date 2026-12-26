@@ -150,6 +150,30 @@ xravm13 ravenastar
 
 Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`. No Windows, o equivalente é `xravm13 install windows` (ou dois cliques em `install.cmd`). `xravm13 home` e `xravm13 del` funcionam nos dois sistemas; a GUI HTA é exclusiva do Windows, no Linux o `report.html` abre no navegador.
 
+**Termux (Android, sem root):** via `proot-distro` com Debian.
+
+```bash
+# Termux
+pkg update && pkg install proot-distro
+proot-distro install debian
+proot-distro login debian
+```
+
+```bash
+# Dentro do Debian
+apt update && apt install -y curl tar git libicu-dev
+curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-arm64.tar.gz
+mkdir -p /opt/pwsh && tar -xzf powershell-7.6.6-linux-arm64.tar.gz -C /opt/pwsh
+chmod +x /opt/pwsh/pwsh && ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
+git clone https://github.com/ravenastar-js/XRAVM13
+cd XRAVM13/XRAVM13 && bash install.sh
+export PATH="$HOME/.local/bin:$PATH"
+xravm13 -Doctor
+xravm13 ravenastar
+```
+
+Relatório em `Download/XRAVM13`: rode `termux-setup-storage` no Termux, fora do Debian, uma única vez.
+
 <h3>
   <img src="https://api.iconify.design/mdi/terminal.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Guia Rápido
@@ -371,50 +395,3 @@ Documento completo, com a origem de cada fundamento: [`LEGAL.md`](LEGAL.md), a p
 </div>
 
 
-## 📱 Termux (Android)
-
-Sem root. O PowerShell não instala direto no Termux (biblioteca C
-diferente), então o XRAVM13 roda via `proot-distro` com Debian.
-
-No Termux:
-
-```bash
-pkg update && pkg install proot-distro
-proot-distro install debian
-proot-distro login debian
-```
-
-Dentro do Debian (instale tudo aqui dentro; comandos do Termux não
-funcionam neste ambiente):
-
-```bash
-apt update && apt install -y curl tar git libicu-dev
-curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-arm64.tar.gz
-mkdir -p /opt/pwsh && tar -xzf powershell-7.6.6-linux-arm64.tar.gz -C /opt/pwsh
-chmod +x /opt/pwsh/pwsh && ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
-git clone https://github.com/ravenastar-js/XRAVM13
-cd XRAVM13/XRAVM13 && bash install.sh
-```
-
-Se o instalador avisar sobre o PATH:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-```
-
-Confira e rode:
-
-```bash
-xravm13 -Doctor
-xravm13 ravenastar
-```
-
-No Android os padrões ficam mais leves (concorrência 8, teto 5 req/s) e
-o loading é compacto para a largura do terminal. Para o `report.html`
-chegar ao armazenamento do celular, rode uma vez no Termux, fora do
-Debian, `termux-setup-storage`, aceite a permissão de arquivos e entre
-de novo no Debian; ao fim de cada scan o relatório é copiado para
-`Download/XRAVM13`, sem abrir nada automaticamente. Atualização:
-`git pull` no clone e `bash install.sh` de novo. Guia completo em
-`XRAVM13/docs/GUIA-RAPIDO.txt`.
