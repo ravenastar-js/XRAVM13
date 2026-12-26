@@ -176,6 +176,16 @@ function Format-Duration {
 .SYNOPSIS
   ▦ New-ProgressState — Estado da barra de status em andamento.
 #>
+
+function Test-IsAndroidTermux {
+    if ($null -ne $script:IsAndroidTermux) { return $script:IsAndroidTermux }
+    $script:IsAndroidTermux = [bool](
+        $env:TERMUX_VERSION -or ($env:PREFIX -like '*com.termux*') -or
+        (Test-Path -LiteralPath '/system/build.prop') -or
+        ([Environment]::OSVersion.VersionString -match 'android'))
+    return $script:IsAndroidTermux
+}
+
 function New-ProgressState {
     param([int]$Total)
     $active = (-not $Quiet) -and $script:Config.terminal.progressBar -and
@@ -183,7 +193,7 @@ function New-ProgressState {
     if ($env:XRAVM13_PROGRESS -eq '1') { $active = -not $Quiet }
     if ($env:XRAVM13_PROGRESS -eq '0') { $active = $false }
     return [pscustomobject]@{
-        Total = $Total; Done = 0; Found = 0; Frame = 0
+        Total = $Total; Done = 0; Found = 0; Frame = 0; LastWrite = $null
         Start = Get-Date; Active = [bool]$active; OnScreen = $false
     }
 }
@@ -207,6 +217,20 @@ function Write-ProgressBar {
     $spin = $frames[$State.Frame % $frames.Length]
     $State.Frame++
     $esc = $script:Esc
+    if (Test-IsAndroidTermux) {
+        # Termux/Android: linha curta que cabe na largura, sem flood por quebra.
+        $now = Get-Date
+        if ($State.LastWrite -and ($now - $State.LastWrite).TotalMilliseconds -lt 250 -and
+            $State.Done -lt $State.Total) { return }
+        $State.LastWrite = $now
+        $cols = 40
+        try { $cols = [Math]::Max(30, [Console]::WindowWidth - 1) } catch {}
+        $compact = "  $spin $('{0:0}%' -f $pct) $($State.Done)/$($State.Total) $(Get-Symbol 'status' 'found')$($State.Found) ETA $eta"
+        if ($compact.Length -gt $cols) { $compact = $compact.Substring(0, $cols) }
+        [Console]::Write("`r$esc[K$esc[36m$compact$esc[0m")
+        $State.OnScreen = $true
+        return
+    }
     $line = "`r$esc[K  $esc[36m$spin [$bar]$esc[0m " +
         "$esc[1m$('{0,5:0.0}' -f $pct)%$esc[0m  " +
         "$('{0,5}' -f $State.Done)/$($State.Total)  " +
@@ -239,14 +263,23 @@ function Start-LoadingSpinner {
     $rs = [runspacefactory]::CreateRunspace(); $rs.Open()
     $rs.SessionStateProxy.SetVariable('state', $state)
     $rs.SessionStateProxy.SetVariable('label', $Label)
+    $rs.SessionStateProxy.SetVariable('termux', (Test-IsAndroidTermux))
     $ps = [powershell]::Create(); $ps.Runspace = $rs
     [void]$ps.AddScript({
         $frames = @('⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏')
         $start = Get-Date; $i = 0
         while (-not $state.Stop) {
             $s = ((Get-Date) - $start).TotalSeconds
-            [Console]::Write("`r  $($frames[$i % 10]) $label · $('{0:0.0}' -f $s)s   ")
-            $i++; Start-Sleep -Milliseconds 120
+            $text = "  $($frames[$i % 10]) $label · $('{0:0.0}' -f $s)s   "
+            if ($termux) {
+                $cols = 40
+                try { $cols = [Math]::Max(30, [Console]::WindowWidth - 1) } catch {}
+                if ($text.Length -gt $cols) { $text = $text.Substring(0, $cols) }
+                [Console]::Write("`r`e[K$text")
+            } else {
+                [Console]::Write("`r$text")
+            }
+            $i++; Start-Sleep -Milliseconds $(if ($termux) { 300 } else { 120 })
         }
     })
     return @{ State = $state; PS = $ps; Runspace = $rs; Handle = $ps.BeginInvoke(); Label = $Label; Start = Get-Date }
