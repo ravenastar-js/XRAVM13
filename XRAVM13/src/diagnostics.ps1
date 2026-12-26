@@ -136,8 +136,9 @@ function Invoke-Bootstrap {
     & $addCheck 'PowerShell' ($psVer -ge [version]'5.1') `
         "$psVer ($(if ($psVer.Major -ge 7) { 'pwsh' } else { 'Windows PowerShell' }))"
 
-    if ($env:TERMUX_VERSION -or ($env:PREFIX -like '*com.termux*')) {
-        & $addCheck 'Termux' $true "Android via proot-distro; padrões leves (concorrência 8, teto 5 req/s)"
+    if (Test-IsAndroidTermux) {
+        $cols = 0; try { $cols = [Console]::WindowWidth } catch {}
+        & $addCheck 'Termux' $true "Android/proot detectado; loading compacto ($cols colunas), padrões leves"
     }
 
     try {
