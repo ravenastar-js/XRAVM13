@@ -1,10 +1,16 @@
-# ARCHITECTURE.md
+<h1>
+  <img src="https://api.iconify.design/mdi/layers-triple.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  ARCHITECTURE.md
+</h1>
 
 Cada informação tem um único lugar e cada arquivo tem uma única
 responsabilidade. Para mudar qualquer coisa, edite só o arquivo indicado
 abaixo; o resto se adapta sozinho.
 
-## Onde mudar o quê
+<h2>
+  <img src="https://api.iconify.design/mdi/folder-cog-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Onde mudar o quê
+</h2>
 
 | Quero mudar... | Edite apenas... |
 |---|---|
@@ -23,7 +29,10 @@ abaixo; o resto se adapta sozinho.
 | Instalação e remoção | `install.cmd`/`install.sh`, `scripts/`, `uninstall.sh` |
 | Fluxo e parâmetros | `XRAVM13.ps1` |
 
-## Estrutura
+<h2>
+  <img src="https://api.iconify.design/mdi/file-tree.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Estrutura
+</h2>
 
 ```
 XRAVM13/
@@ -38,7 +47,10 @@ XRAVM13/
 └─ reports/           saída gerada
 ```
 
-## Padrão
+<h2>
+  <img src="https://api.iconify.design/mdi/code-json.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Padrão
+</h2>
 
 - Funções curtas, um módulo por responsabilidade, sem duplicação.
 - Documentação só em blocos de ajuda com símbolo Unicode, sem comentário solto.
@@ -46,7 +58,10 @@ XRAVM13/
 - Exemplos sempre com `ravenastar`.
 - Windows PowerShell 5.1, PowerShell 7 no Windows e no Linux. Sem dependências.
 
-## Fluxo
+<h2>
+  <img src="https://api.iconify.design/mdi/creation.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Fluxo
+</h2>
 
 1. `xravm13`/`xm13` chama `XRAVM13.ps1`, que lê `assets/config.json` e carrega `src/`.
 2. Informado o username, a consulta começa: seleção de sites, scheduler com
@@ -58,7 +73,10 @@ XRAVM13/
    limitado aos resultados relevantes, JSON/NDJSON/CSV preservam tudo.
 5. Ao final, a GUI abre no Windows; o `report.html` é o relatório visual.
 
-## Base e evidência
+<h2>
+  <img src="https://api.iconify.design/mdi/database-search.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Base e evidência
+</h2>
 
 - Dedupe por método + URL de sondagem + payload, fundindo fontes, aliases e
   marcadores sem apagar a proveniência.
