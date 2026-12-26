@@ -31,8 +31,8 @@ function Invoke-SelfTest {
         @{ Name = 'WMN ausência = NotFound'; Check = 'wmn'
            Presence = @('profile of'); Absence = @('no such user')
            Mock = @{ status = 404; body = 'no such user' }; Expect = 'NotFound' },
-        @{ Name = '200 genérico sem sinais = Possible/Inconclusive'; Check = 'status_code'
-           Mock = @{ status = 200; body = '<title>Home</title>' }; Expect = 'Possible' }
+        @{ Name = '200 genérico sem sinais = Inconclusive'; Check = 'status_code'
+           Mock = @{ status = 200; body = '<title>Home</title>' }; Expect = 'Inconclusive' }
     )
     $passed = 0
     foreach ($case in $cases) {
