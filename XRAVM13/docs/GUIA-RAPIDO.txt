@@ -1,117 +1,122 @@
-XRAVM13 - GUIA RÁPIDO
-=====================
+🕵️ XRAVM13 - Guia Rápido
+------------------------------------------------------------
 
-Procura um username em sites públicos e mostra onde ele parece
-existir. Exemplo usado aqui: ravenastar. Troque pelo username
-que você quer verificar.
+📚 Categoria: OSINT / Username
+🔧 Formação: Iniciante
+💻 Sistema: Windows 10/11, Linux (pwsh) e Android (Termux)
 
-1) INSTALAR
------------
-1. Extraia o XRAVM13-main.zip.
-2. Abra a pasta XRAVM13.
-3. Dê dois cliques em install.cmd.
-4. Espere "Instalação concluída".
+------------------------------------------------------------
+
+🔹 O que faz:
+- Procura um username em sites públicos
+- Mostra onde ele parece existir
+- Exemplo deste guia: ravenastar
+
+Username igual em vários sites NÃO prova que é a mesma pessoa.
+Compare foto, nome e descrição antes de concluir.
+
+------------------------------------------------------------
+
+📌 Instalação (Windows, dois cliques):
+
+1. Extraia o XRAVM13-main.zip
+2. Abra a pasta XRAVM13
+3. Dê dois cliques em install.cmd
+4. Espere "Instalação concluída"
 
 Não precisa de administrador. Se o Windows mostrar aviso azul:
 "Mais informações" > "Executar assim mesmo".
 
-2) USAR
--------
-Dois cliques em run.cmd, ou no PowerShell:
+------------------------------------------------------------
+
+📌 Instalação (Linux):
+
+   git clone https://github.com/ravenastar-js/XRAVM13
+   cd XRAVM13/XRAVM13 && bash install.sh
+
+------------------------------------------------------------
+
+📌 Instalação (Termux, Android, sem root):
+
+1. No Termux:
+   pkg update && pkg install proot-distro
+   proot-distro install debian
+   proot-distro login debian
+
+2. Dentro do Debian:
+   apt update && apt install -y curl tar git libicu-dev
+   curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-arm64.tar.gz
+   mkdir -p /opt/pwsh && tar -xzf powershell-7.6.6-linux-arm64.tar.gz -C /opt/pwsh
+   chmod +x /opt/pwsh/pwsh && ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
+   git clone https://github.com/ravenastar-js/XRAVM13
+   cd XRAVM13/XRAVM13 && bash install.sh
+   export PATH="$HOME/.local/bin:$PATH"
+   xravm13 -Doctor
+
+3. Relatório no celular: rode termux-setup-storage no Termux,
+   fora do Debian, uma única vez. Ao fim de cada scan o
+   report.html é copiado para Download/XRAVM13.
+
+------------------------------------------------------------
+
+🔹 Usar:
 
    xravm13 ravenastar
 
-A ferramenta pergunta o modo de busca e se inclui sites NSFW. Apelido curto: xm13.
-Dois usernames: xravm13 ravenastar,outro-usuario
+- Pergunta o modo de busca e se inclui sites NSFW
+- Apelido curto: xm13
+- Dois usernames: xravm13 ravenastar,outro-usuario
 
-Modos de busca:
-   -Scan Fast ...... 113 sites, segundos
-   -Scan Caçada .... 1.098 sondagens (padrão)
-   -Scan M13 ....... 29.597 sondagens
+🔹 Modos de busca:
+- -Scan Fast ..... 113 sites, segundos
+- -Scan Caçada ... 1.098 sondagens (padrão)
+- -Scan M13 ...... 29.597 sondagens
 
-Opções úteis:
-   -Calibrate .... confere de novo cada achado
-   -Variants ..... testa variações com ponto, traço e underline
-   -Top 100 ...... limita aos 100 sites mais importantes
-   -NoGui ........ não abre a GUI ao final
-   -Resume ....... retoma scan interrompido usando a mesma -OutputDir
-   -CompareTo .... compara com um scan anterior e gera diff
-   -MaxRequests .. limita o total de verificações iniciais
-   -Help ......... ajuda completa
+🔹 Opções úteis:
+- -Calibrate .... confere de novo cada achado
+- -Variants ..... testa variações com ponto, traço e underline
+- -Top 100 ...... limita aos 100 sites mais importantes
+- -Resume ....... retoma scan interrompido
+- -CompareTo .... compara com um scan anterior
+- -Help ......... ajuda completa
 
-3) RESULTADO
-------------
-   Found ......... provavelmente existe
-   Possible ...... talvez exista; abra o link e confira
-   Blocked ....... o site bloqueou; não dá para saber
-   Inconclusive .. resposta confusa do site
-   NotFound ...... não encontrado
+------------------------------------------------------------
+
+🔹 Resultado:
+- Found ......... provavelmente existe
+- Possible ...... talvez exista; abra o link e confira
+- Blocked ....... o site bloqueou; não dá para saber
+- Inconclusive .. resposta confusa do site
+- NotFound ...... não encontrado
 
 O número de 0 a 100 é a confiança do sinal.
-Username igual em vários sites NÃO prova que é a mesma pessoa.
-Compare foto, nome e descrição antes de concluir.
 
-4) RELATÓRIO
-------------
-Ao final, a GUI abre com atalho para o report.html e os demais
-arquivos, em reports\<username>_<data-hora>\:
+------------------------------------------------------------
 
-   report.html ... relatório visual, abre no navegador
-   gui.hta ....... GUI de abertura dos arquivos
-   report.md ..... texto formatado
-   report.txt .... texto simples
-   report.csv .... planilha
-   report.json ... dados completos
-   report.ndjson . dados completos, um resultado por linha
-   results.ndjson  journal da retomada
-   graph.json .... grafo de pivots declarados
-   manifest.json . hashes SHA-256 dos arquivos
+🔹 Relatório (reports\<username>_<data-hora>\):
+- report.html ... relatório visual, abre no navegador
+- gui.hta ....... GUI de abertura dos arquivos (só Windows)
+- report.md ..... texto formatado
+- report.txt .... texto simples
+- report.csv .... planilha
+- report.json ... dados completos
+- manifest.json . hashes SHA-256 dos arquivos
 
-5) PROBLEMAS
-------------
-"xravm13 não é reconhecido": feche o PowerShell, abra um novo.
-Se continuar, rode install.cmd outra vez.
+------------------------------------------------------------
 
-Muitos "Blocked": normal, alguns sites bloqueiam consulta
-automática. Abra o link manualmente.
+🔹 Problemas:
+- "xravm13 não é reconhecido": feche o terminal, abra um novo.
+  Se continuar, rode o instalador outra vez.
+- Muitos "Blocked": normal, alguns sites bloqueiam consulta
+  automática. Abra o link manualmente.
 
-6) DESINSTALAR
---------------
-   xravm13 del   (ou dois cliques em uninstall.cmd)
+------------------------------------------------------------
 
-Remove comandos, atalho e a pasta da ferramenta, inclusive os
-relatórios. Também limpa PATH/XRAVM13_HOME de instalações antigas,
-se existirem. Pede confirmação antes de apagar.
+📌 Desinstalar:
+
+   xravm13 del
+
+Remove comandos e a pasta da ferramenta, inclusive os
+relatórios. Pede confirmação antes de apagar.
 
 Detalhes: README.md · Bases legais: LEGAL.md
-
-
-TERMUX (ANDROID, SEM ROOT)
-  O PowerShell não instala direto no Termux (biblioteca C diferente).
-  Rode via proot-distro com Debian. No Termux:
-    pkg update && pkg install proot-distro
-    proot-distro install debian
-    proot-distro login debian
-  Dentro do Debian (instale tudo aqui dentro; comandos do Termux não
-  funcionam neste ambiente):
-    apt update && apt install -y curl tar git libicu-dev
-    curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-arm64.tar.gz
-    mkdir -p /opt/pwsh && tar -xzf powershell-7.6.6-linux-arm64.tar.gz -C /opt/pwsh
-    chmod +x /opt/pwsh/pwsh && ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
-    git clone https://github.com/ravenastar-js/XRAVM13
-    cd XRAVM13/XRAVM13 && bash install.sh
-  Se o instalador avisar sobre o PATH, adicione e persista:
-    export PATH="$HOME/.local/bin:$PATH"
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-  Confira e rode:
-    xravm13 -Doctor
-    xravm13 ravenastar
-  No Termux, os padrões ficam mais leves (concorrência 8, teto 5 req/s);
-  ajuste com -Concurrency e -RatePerSecond se quiser.
-  report.html no celular: rode uma vez no Termux (fora do Debian;
-  dentro dele não funciona) termux-setup-storage e aceite a permissão
-  de arquivos do Android. Saia e entre de novo no Debian
-  (proot-distro login debian) para o /sdcard real ser ligado; confira
-  com ls /sdcard/Download/. Depois disso, ao fim de cada scan a
-  ferramenta copia o report.html para Download/XRAVM13 no armazenamento
-  do celular; abra esse arquivo no navegador ou gerenciador de arquivos.
