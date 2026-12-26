@@ -129,6 +129,7 @@ Sem instalar, também funciona: dois cliques em **`run.cmd`** abre o PowerShell 
 **Windows (PowerShell 5.1 ou 7):** a mesma ferramenta roda no Windows, sem admin:
 
 ```powershell
+cd $HOME
 git clone https://github.com/ravenastar-js/XRAVM13.git
 cd XRAVM13\XRAVM13
 .\install.cmd          # ou: xravm13 install windows
@@ -138,6 +139,7 @@ xravm13 ravenastar
 **Linux (PowerShell 7):** a mesma ferramenta roda no Linux com `pwsh` instalado, sem sudo:
 
 ```bash
+cd ~
 git clone https://github.com/ravenastar-js/XRAVM13.git
 cd XRAVM13/XRAVM13
 ./install.sh          # ou: xravm13 install linux
