@@ -127,7 +127,17 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
   border:1px solid var(--line2);border-radius:999px;padding:8px 16px;outline:none}
 .search:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,230,166,.15)}
 .shown{color:var(--mut);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.grid{columns:3 340px;column-gap:16px}
+.card{break-inside:avoid;margin:0 0 16px;width:100%}
+.cardstats{display:flex;gap:18px;margin:10px 0 4px;font-size:13px}
+.cardstats b{color:var(--soft)}
+.cardstats span{color:var(--mut)}
+.platform{color:var(--acc);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.display{color:var(--soft);font-size:16px;font-weight:700;margin-top:2px;word-break:break-word}
+.handle{color:var(--mut);font-size:13px}
+.field{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.field .k{color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-size:10px;padding-top:2px}
+.field .v{min-width:0;word-break:break-word;color:#dff7ea}
 .card{position:relative;display:flex;gap:14px;background:var(--panel);
   border:1px solid var(--line);border-radius:14px;padding:16px;overflow:hidden;
   transition:transform .2s,border-color .2s,box-shadow .2s;
@@ -141,7 +151,7 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .card.possible::before{background:linear-gradient(90deg,transparent,var(--amber),transparent)}
 .card.blocked::before{background:linear-gradient(90deg,transparent,var(--magenta),transparent)}
 .card.inconclusive{opacity:.78}
-.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;
   border:2px solid var(--line2)}
 .body{min-width:0;flex:1;display:flex;flex-direction:column}
 .body .extra{margin-top:auto}
@@ -263,7 +273,7 @@ footer{color:var(--mut);margin:36px 0 28px;font-size:12px;border-top:1px solid v
   .stat,.terminal,.tile,.hero{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
   h2{break-after:avoid;page-break-after:avoid}
   .card a,.card p,.card .title{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;word-break:break-all}
-  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .grid{columns:2}
 }
 </style>
 </head>
@@ -327,6 +337,7 @@ __GLYPHS__
     <button class="filter" data-filter="found">Found</button>
     <button class="filter" data-filter="possible">Possible</button>
     <button class="filter" data-filter="blocked">Blocked</button>
+    <button class="filter" data-filter="avatar">Avatar</button>
     <button class="filter" data-filter="all">Todos</button>
     <select class="sort" id="sort" aria-label="Ordenar resultados"><option value="conf">maior confiança</option><option value="site">site A-Z</option><option value="status">status</option></select>
     <input class="search" id="search" type="search" placeholder="filtrar por site, categoria ou URL..." aria-label="Filtrar resultados">
@@ -356,7 +367,8 @@ __GLYPHS__
     var count = 0;
     cards.forEach(function (card) {
       var status = card.getAttribute("data-status");
-      var okStatus = current === "all" ||
+      if (current === "avatar" && card.getAttribute("data-avatar") !== "1") { card.style.display = "none"; return; }
+      var okStatus = current === "all" || current === "avatar" ||
         (current === "achados" && (status === "found" || status === "possible")) ||
         current === status;
       var okText = !needle || card.getAttribute("data-search").indexOf(needle) >= 0;

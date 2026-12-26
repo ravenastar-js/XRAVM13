@@ -109,16 +109,16 @@ function Write-Reports {
             $searchText = ConvertTo-HtmlSafe ("$($r.site) $($r.category) $($r.status) $($r.url) $($r.username)".ToLowerInvariant())
             $delay = [Math]::Min($cardIndex * 40, 600)
             $cardIndex++
-            $rows += "<article class='card $cls' data-status='$cls' data-search='$searchText' style='animation-delay:${delay}ms'>$img<div class='body'>" +
-                "<div class='top'><strong>$(ConvertTo-HtmlSafe $r.site)</strong>" +
+            $rows += "<article class='card $cls' data-status='$cls' data-avatar='$(if ($img) { 1 } else { 0 })' data-search='$searchText' style='animation-delay:${delay}ms'>$img<div class='body'>" +
+                "<div class='top'><span class='platform'>$(ConvertTo-HtmlSafe $r.site) &#8599;</span>" +
                 "<span class='badge'>$(ConvertTo-HtmlSafe $r.status) $($r.confidence)%</span></div>" +
-                "<div class='meta'>@$(ConvertTo-HtmlSafe $r.username) &middot; $(ConvertTo-HtmlSafe $r.category) &middot; HTTP $($r.httpStatus)</div>" +
+                $(if ($r.title) { "<div class='display'>$(ConvertTo-HtmlSafe $r.title)</div>" } else { "<div class='display'>$(ConvertTo-HtmlSafe $r.site)</div>" }) +
+                "<div class='handle'>@$(ConvertTo-HtmlSafe $r.username) &middot; $(ConvertTo-HtmlSafe $r.category)</div>" +
                 "<div class='conf'><i style='--w:$($r.confidence)%'></i></div>" +
-                "<a href='$(ConvertTo-HtmlSafe $r.url)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a>" +
-                "<button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button>" +
-                $(if ($r.title) { "<div class='title'>$(ConvertTo-HtmlSafe $r.title)</div>" } else { '' }) +
+                "<div class='cardstats'><div><b>$($r.confidence)%</b> <span>confiança</span></div><div><b>HTTP $($r.httpStatus)</b> <span>resposta</span></div><div><b>$(ConvertTo-HtmlSafe $r.status)</b> <span>status</span></div></div>" +
                 $(if ($r.description) { "<p>$(ConvertTo-HtmlSafe $r.description)</p>" } else { '' }) +
                 $linked +
+                "<div class='field'><span class='k'>url</span><span class='v'><a href='$(ConvertTo-HtmlSafe $r.url)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a> <button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button></span></div>" +
                 '</div></article>'
         }
         $dorkHtml = ''
