@@ -179,10 +179,20 @@ function Format-Duration {
 
 function Test-IsAndroidTermux {
     if ($null -ne $script:IsAndroidTermux) { return $script:IsAndroidTermux }
+    $kernel = ''
+    foreach ($procFile in @('/proc/sys/kernel/osrelease', '/proc/version')) {
+        try { $kernel += (Get-Content -LiteralPath $procFile -Raw -ErrorAction Stop) } catch {}
+    }
+    $cols = 0
+    try { $cols = [Console]::WindowWidth } catch {}
     $script:IsAndroidTermux = [bool](
         $env:TERMUX_VERSION -or ($env:PREFIX -like '*com.termux*') -or
+        $env:ANDROID_ROOT -or $env:ANDROID_DATA -or
         (Test-Path -LiteralPath '/system/build.prop') -or
-        ([Environment]::OSVersion.VersionString -match 'android'))
+        (Test-Path -LiteralPath '/data/data/com.termux') -or
+        ($kernel -match '(?i)android') -or
+        ([Environment]::OSVersion.VersionString -match 'android') -or
+        ($env:OS -ne 'Windows_NT' -and $cols -gt 0 -and $cols -lt 90))
     return $script:IsAndroidTermux
 }
 
