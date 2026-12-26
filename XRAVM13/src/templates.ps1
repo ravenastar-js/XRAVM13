@@ -151,6 +151,12 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .possible .badge{background:var(--amber)}.blocked .badge{background:var(--magenta)}
 .inconclusive .badge{background:#8aa79a}
 .meta,.signals{color:var(--mut);font-size:12px;margin:5px 0;word-break:break-word}
+.extra{margin-top:10px;padding:10px 12px;border:1px solid rgba(46,230,166,.18);border-radius:12px;background:rgba(46,230,166,.05);display:grid;gap:6px}
+.extra .row{display:flex;justify-content:space-between;gap:14px;font-size:12px}
+.extra .k{color:var(--mut);letter-spacing:.08em;text-transform:uppercase;font-size:10px;padding-top:2px;white-space:nowrap}
+.extra .v{color:#dff7ea;text-align:right;word-break:break-word}
+.extra .hash{font-family:ui-monospace,Consolas,monospace;font-size:11px;word-break:break-all;line-height:1.5}
+
 .conf{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
 .conf i{display:block;height:100%;width:0;border-radius:99px;
   background:linear-gradient(90deg,var(--acc2),var(--acc));
