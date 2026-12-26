@@ -1,0 +1,183 @@
+{
+  "_about": "Símbolos Unicode monocromáticos (sem cor de emoji) usados nas mensagens da XRAVM13. Referência de símbolos e codepoints: https://symbl.cc/",
+  "status": {
+    "found": {
+      "symbol": "✓",
+      "codepoint": "U+2713",
+      "name": "Check Mark",
+      "use": "perfil encontrado"
+    },
+    "possible": {
+      "symbol": "◐",
+      "codepoint": "U+25D0",
+      "name": "Circle with Left Half Black",
+      "use": "possível perfil"
+    },
+    "blocked": {
+      "symbol": "⊘",
+      "codepoint": "U+2298",
+      "name": "Circled Division Slash",
+      "use": "bloqueado por login, captcha ou anti-bot"
+    },
+    "inconclusive": {
+      "symbol": "◇",
+      "codepoint": "U+25C7",
+      "name": "White Diamond",
+      "use": "resultado inconclusivo"
+    },
+    "notFound": {
+      "symbol": "✕",
+      "codepoint": "U+2715",
+      "name": "Multiplication X",
+      "use": "perfil não encontrado"
+    },
+    "possibleNotFound": {
+      "symbol": "○",
+      "codepoint": "U+25CB",
+      "name": "White Circle",
+      "use": "provavelmente não existe"
+    },
+    "error": {
+      "symbol": "✖",
+      "codepoint": "U+2716",
+      "name": "Heavy Multiplication X",
+      "use": "erro de rede ou do site"
+    },
+    "invalid": {
+      "symbol": "⚠︎",
+      "codepoint": "U+26A0 U+FE0E",
+      "name": "Warning Sign (text presentation)",
+      "use": "username inválido para o site"
+    }
+  },
+  "actions": {
+    "ok": {
+      "symbol": "✓",
+      "codepoint": "U+2713",
+      "name": "Check Mark",
+      "use": "verificação aprovada"
+    },
+    "fail": {
+      "symbol": "✗",
+      "codepoint": "U+2717",
+      "name": "Ballot X",
+      "use": "verificação reprovada"
+    },
+    "warning": {
+      "symbol": "⚠︎",
+      "codepoint": "U+26A0 U+FE0E",
+      "name": "Warning Sign (text presentation)",
+      "use": "aviso"
+    },
+    "info": {
+      "symbol": "ℹ︎",
+      "codepoint": "U+2139 U+FE0E",
+      "name": "Information Source (text presentation)",
+      "use": "informação"
+    },
+    "arrow": {
+      "symbol": "➜",
+      "codepoint": "U+279C",
+      "name": "Heavy Round-Tipped Rightwards Arrow",
+      "use": "próximo passo"
+    },
+    "search": {
+      "symbol": "⌕",
+      "codepoint": "U+2315",
+      "name": "Telephone Recorder",
+      "use": "busca e dorks"
+    },
+    "pivot": {
+      "symbol": "⎇",
+      "codepoint": "U+2387",
+      "name": "Alternative Key Symbol",
+      "use": "handles vinculados (pivots)"
+    },
+    "calibrate": {
+      "symbol": "⚗︎",
+      "codepoint": "U+2697 U+FE0E",
+      "name": "Alembic (text presentation)",
+      "use": "calibração"
+    },
+    "clock": {
+      "symbol": "◷",
+      "codepoint": "U+25F7",
+      "name": "White Circle with Upper Right Quadrant Black",
+      "use": "tempo e ritmo"
+    },
+    "spinner": {
+      "symbol": "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏",
+      "codepoint": "U+280B U+2819 U+2839 U+2838 U+283C U+2834 U+2826 U+2827 U+2807 U+280F",
+      "name": "Braille Pattern Dots (frames)",
+      "use": "animação de carregamento"
+    }
+  },
+  "ui": {
+    "heart": {
+      "symbol": "♥",
+      "codepoint": "U+2665",
+      "name": "Black Heart Suit",
+      "use": "assinatura XRAV + M13"
+    },
+    "star": {
+      "symbol": "★",
+      "codepoint": "U+2605",
+      "name": "Black Star",
+      "use": "destaque"
+    },
+    "bullet": {
+      "symbol": "•",
+      "codepoint": "U+2022",
+      "name": "Bullet",
+      "use": "item de lista"
+    },
+    "report": {
+      "symbol": "▤",
+      "codepoint": "U+25A4",
+      "name": "Square with Horizontal Fill",
+      "use": "arquivo de relatório"
+    },
+    "folder": {
+      "symbol": "▣",
+      "codepoint": "U+25A3",
+      "name": "White Square Containing Black Small Square",
+      "use": "pasta de relatórios"
+    },
+    "link": {
+      "symbol": "⧉",
+      "codepoint": "U+29C9",
+      "name": "Two Joined Squares",
+      "use": "link clicável no terminal"
+    },
+    "shield": {
+      "symbol": "⚑",
+      "codepoint": "U+2691",
+      "name": "Black Flag",
+      "use": "escopo e regras M-13"
+    },
+    "database": {
+      "symbol": "▦",
+      "codepoint": "U+25A6",
+      "name": "Square with Orthogonal Crosshatch Fill",
+      "use": "base de sites"
+    },
+    "summary": {
+      "symbol": "▦",
+      "codepoint": "U+25A6",
+      "name": "Square with Orthogonal Crosshatch Fill",
+      "use": "resumo da consulta"
+    },
+    "barFilled": {
+      "symbol": "█",
+      "codepoint": "U+2588",
+      "name": "Full Block",
+      "use": "parte preenchida da barra de progresso"
+    },
+    "barEmpty": {
+      "symbol": "░",
+      "codepoint": "U+2591",
+      "name": "Light Shade",
+      "use": "parte vazia da barra de progresso"
+    }
+  }
+}

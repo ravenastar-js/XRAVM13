@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.hta text eol=crlf
+*.sh text eol=lf
+xravm13 text eol=lf
+xm13 text eol=lf

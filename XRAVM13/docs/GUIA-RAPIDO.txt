@@ -1,0 +1,78 @@
+XRAVM13 - GUIA RÁPIDO
+=====================
+
+Procura um username em sites públicos e mostra onde ele parece
+existir. Exemplo usado aqui: ravenastar. Troque pelo username
+que você quer verificar.
+
+1) INSTALAR
+-----------
+1. Extraia o XRAVM13.zip.
+2. Abra a pasta XRAVM13.
+3. Dê dois cliques em install.cmd.
+4. Espere "Instalação concluída".
+
+Não precisa de administrador. Se o Windows mostrar aviso azul:
+"Mais informações" > "Executar assim mesmo".
+
+2) USAR
+-------
+Dois cliques em run.cmd, ou no PowerShell:
+
+   xravm13 ravenastar
+
+A consulta começa na hora, sem perguntas. Apelido curto: xm13.
+Dois usernames: xravm13 ravenastar,outro-usuario
+
+Níveis de scan:
+   -Scan Rapido .... 117 sites, segundos
+   -Scan Medio ..... 1.487 sites (padrão)
+   -Scan Completo .. 30.433 sites
+
+Opções úteis:
+   -Calibrate .... confere de novo cada achado
+   -Variants ..... testa variações com ponto, traço e underline
+   -Top 100 ...... limita aos 100 sites mais importantes
+   -NoGui ........ não abre a GUI ao final
+   -Help ......... ajuda completa
+
+3) RESULTADO
+------------
+   Found ......... provavelmente existe
+   Possible ...... talvez exista; abra o link e confira
+   Blocked ....... o site bloqueou; não dá para saber
+   Inconclusive .. resposta confusa do site
+   NotFound ...... não encontrado
+
+O número de 0 a 100 é a confiança do sinal.
+Username igual em vários sites NÃO prova que é a mesma pessoa.
+Compare foto, nome e descrição antes de concluir.
+
+4) RELATÓRIO
+------------
+Ao final, a GUI abre com atalho para o report.html e os demais
+arquivos, em reports\<username>_<data-hora>\:
+
+   report.html ... relatório visual, abre no navegador
+   gui.hta ....... GUI de abertura dos arquivos
+   report.md ..... texto formatado
+   report.txt .... texto simples
+   report.csv .... planilha
+   report.json ... dados completos
+
+5) PROBLEMAS
+------------
+"xravm13 não é reconhecido": feche o PowerShell, abra um novo.
+Se continuar, rode install.cmd outra vez.
+
+Muitos "Blocked": normal, alguns sites bloqueiam consulta
+automática. Abra o link manualmente.
+
+6) DESINSTALAR
+--------------
+   xravm13 del   (ou dois cliques em uninstall.cmd)
+
+Remove tudo: comandos, atalho, PATH, variável XRAVM13_HOME e a
+pasta da ferramenta, inclusive os relatórios. Pede confirmação.
+
+Detalhes: README.md · Bases legais: LEGAL.md

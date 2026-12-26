@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# ⌕ XRAVM13 — launcher Linux/macOS (PowerShell 7)
+DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+export XRAVM13_HOME="$DIR"
+export XRAVM13_VIA="${XRAVM13_VIA:-comando}"
+if ! command -v pwsh >/dev/null 2>&1; then
+  echo "✖ PowerShell 7 (pwsh) não encontrado: https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux" >&2
+  exit 1
+fi
+exec pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$DIR/XRAVM13.ps1" "$@"
