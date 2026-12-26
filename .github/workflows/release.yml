@@ -99,7 +99,6 @@ jobs:
           ---
 
           **🌱 Versão:** ${VERSION}
-          **🔖 Tag:** ${TAG}
           **⚡ Publicado automaticamente via GitHub Actions**
           EOF
           cat .github/release/body.md
