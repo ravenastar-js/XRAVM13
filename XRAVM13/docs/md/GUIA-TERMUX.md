@@ -104,17 +104,34 @@ Ao fim do scan, o `report.html` é copiado para `Download/XRAVM13` no armazename
 No Android os padrões são mais leves: concorrência 8 e teto de 5 req/s.
 
 <h2>
+  <img src="https://api.iconify.design/mdi/web.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Interface web local
+</h2>
+
+```bash
+xravm13 -Web
+```
+
+Abre em `http://127.0.0.1:17888/`, somente localhost. Busca pelo navegador e mostra o relatório ao concluir. Porta trocável com `-Port`.
+
+<h2>
   <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   5. Atualizar
 </h2>
 
 ```bash
-cd ~/XRAVM13 && git pull
+cd ~/XRAVM13 && git fetch origin
+```
+
+```bash
+git reset --hard origin/main
 ```
 
 ```bash
 cd XRAVM13 && bash install.sh
 ```
+
+O `reset --hard` evita o erro de alteração local fantasma que o git do proot enxerga nos arquivos. Relatórios ficam na cópia instalada, não no clone.
 
 <h2>
   <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />

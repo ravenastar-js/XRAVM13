@@ -65,6 +65,17 @@ xm13 ravenastar -Scan M13
 O relatório fica em `~/.local/share/XRAVM13/reports/`. Abra o `report.html` no navegador.
 
 <h2>
+  <img src="https://api.iconify.design/mdi/web.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Interface web local
+</h2>
+
+```bash
+xravm13 -Web
+```
+
+Abre em `http://127.0.0.1:17888/`, somente localhost. Busca pelo navegador e mostra o relatório ao concluir. Porta trocável com `-Port`.
+
+<h2>
   <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Atualizar
 </h2>
