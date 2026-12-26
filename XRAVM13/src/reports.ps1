@@ -110,7 +110,7 @@ function Write-Reports {
             $delay = [Math]::Min($cardIndex * 40, 600)
             $cardIndex++
             $rows += "<article class='card $cls' data-status='$cls' data-avatar='$(if ($img) { 1 } else { 0 })' data-search='$searchText' style='animation-delay:${delay}ms'>$img<div class='body'>" +
-                "<div class='top'><span class='platform'>$(ConvertTo-HtmlSafe $r.site) &#8599;</span>" +
+                 "<div class='top'><a class='platform' href='$(ConvertTo-HtmlSafe $r.url)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.site) <svg class='ext' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 4h6v6'/><path d='M20 4 10 14'/><path d='M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5'/></svg></a>" +
                 "<span class='badge'>$(ConvertTo-HtmlSafe $r.status) $($r.confidence)%</span></div>" +
                 $(if ($r.title) { "<div class='display'>$(ConvertTo-HtmlSafe $r.title)</div>" } else { "<div class='display'>$(ConvertTo-HtmlSafe $r.site)</div>" }) +
                 "<div class='handle'>@$(ConvertTo-HtmlSafe $r.username) &middot; $(ConvertTo-HtmlSafe $r.category)</div>" +
@@ -118,7 +118,7 @@ function Write-Reports {
                 "<div class='cardstats'><div><b>$($r.confidence)%</b> <span>confiança</span></div><div><b>HTTP $($r.httpStatus)</b> <span>resposta</span></div><div><b>$(ConvertTo-HtmlSafe $r.status)</b> <span>status</span></div></div>" +
                 $(if ($r.description) { "<p>$(ConvertTo-HtmlSafe $r.description)</p>" } else { '' }) +
                 $linked +
-                "<div class='field'><span class='k'>url</span><span class='v'><a href='$(ConvertTo-HtmlSafe $r.url)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a> <button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button></span></div>" +
+                "<div class='field'><span class='k'>url</span><span class='v urlbox'><span class='urlscroll'><a href='$(ConvertTo-HtmlSafe $r.url)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a></span><button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button></span></div>" +
                 '</div></article>'
         }
         $dorkHtml = ''

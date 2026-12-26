@@ -128,13 +128,21 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .search:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,230,166,.15)}
 .shown{color:var(--mut);font-size:12px}
 .grid{columns:3 340px;column-gap:16px}
-.card{break-inside:avoid;margin:0 0 16px;width:100%}
+.card{break-inside:avoid;margin:0 0 16px;width:100%;padding:18px}
 .cardstats{display:flex;gap:18px;margin:10px 0 4px;font-size:13px}
 .cardstats b{color:var(--soft)}
 .cardstats span{color:var(--mut)}
-.platform{color:var(--acc);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.platform{color:var(--acc);font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:.15s}
+.ext{width:16px;height:16px;flex:none;transition:.15s}
+.platform:hover .ext{transform:translate(1px,-1px)}
+.platform:hover{color:#7dffd4;text-decoration:underline;text-underline-offset:3px}
+.platform{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .display{color:var(--soft);font-size:16px;font-weight:700;margin-top:2px;word-break:break-word}
 .handle{color:var(--mut);font-size:13px}
+.urlbox{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.urlscroll{overflow-x:auto;white-space:nowrap;scrollbar-width:thin;min-width:0;flex:1;padding-bottom:8px;margin-bottom:-4px;line-height:1.5}
+.urlbox .copy-btn{flex:none}
+.urlbox a{font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:nowrap}
 .field{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
 .field .k{color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-size:10px;padding-top:2px}
 .field .v{min-width:0;word-break:break-word;color:#dff7ea}
