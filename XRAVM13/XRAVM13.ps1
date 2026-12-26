@@ -760,9 +760,6 @@ try {
             Write-C "  ▤ report.html copiado para o armazenamento do celular:" 'Green'
             Write-C "    $sharedFile" 'DarkGray'
             Write-C "    Abra pela pasta Download/XRAVM13 no navegador ou gerenciador de arquivos." 'DarkGray'
-            if (Get-Command 'termux-open' -ErrorAction SilentlyContinue) {
-                Start-Process 'termux-open' -ArgumentList "`"$sharedFile`""
-            }
         } catch {
             Write-C "  ⚠ Não consegui copiar o report.html para $sharedBase : $($_.Exception.Message)" 'Yellow'
             Write-C "    No Termux, rode uma vez: termux-setup-storage" 'Yellow'
