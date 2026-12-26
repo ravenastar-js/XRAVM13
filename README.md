@@ -29,7 +29,7 @@
   Visão Geral
 </h2>
 
-O **xravm13** é uma CLI **nativa em PowerShell** que procura **rastros digitais públicos de um username** em milhares de plataformas: redes sociais, fóruns, código, jogos, música, vídeo, comércio e muito mais. Útil para **pesquisa OSINT**, **jornalismo investigativo**, **auditoria de exposição**, **verificação de identidade**, **investigação forense** e demais usos legítimos de análise de dados públicos.
+O **XRAVM13** é uma CLI **nativa em PowerShell** que procura **rastros digitais públicos de um username** em milhares de plataformas. Útil para **pesquisa OSINT**, **jornalismo investigativo**, **investigação forense** e demais usos legítimos de análise de dados públicos.
 
 
 > [!IMPORTANT]
