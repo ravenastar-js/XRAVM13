@@ -9,6 +9,8 @@
   OSINT por username em mais de 20k plataformas públicas
 </h3>
 
+<img src="XRAVM13/assets/banner.png" alt="XRAVM13" width="100%" />
+
 [![Windows PowerShell](https://img.shields.io/badge/Windows_PowerShell_5.1%2B-000000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzZlZmZhOCIgZD0iTTMsNS41VjExSDEwLjVWM0g3LjVWNS41SDNNMywxOC41VjExSDEwLjVWMjFINy41VjE4LjVIM00xMS41LDIxVjEzSDIxVjIxSDExLjVNMTEuNSwzVjExSDIxVjNIMTEuNVoiLz48L3N2Zz4=&logoColor=6effa8&labelColor=0c1a13)](https://learn.microsoft.com/pt-br/powershell/scripting/install/install-powershell)
 [![Windows](https://img.shields.io/badge/Windows_10%2F11-000000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzZlZmZhOCIgZD0iTTMgNS41IDEwLjUgNC41djdIM3pNMTEuNSA0LjQgMjEgM3Y4LjVoLTkuNXpNMyAxMi41aDcuNXY3TDMgMTguNXpNMTEuNSAxMi41SDIxVjIxbC05LjUtMS40eiIvPjwvc3ZnPg==&logoColor=6effa8&labelColor=0c1a13)](#)
 [![OSINT](https://img.shields.io/badge/OSINT-Fontes_P%C3%BAblicas-000000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzZlZmZhOCIgZD0iTTE1LjUgMTRoLS43OWwtLjI4LS4yN2E2LjUgNi41IDAgMSAwLS43LjdsLjI3LjI4di43OWw1IDQuOTlMMjAuNDkgMTl6bS02IDBBNC41IDQuNSAwIDEgMSAxNCA5LjUgNC41IDQuNSAwIDAgMSA5LjUgMTR6Ii8+PC9zdmc+&logoColor=6effa8&labelColor=0c1a13)](#)
@@ -114,7 +116,7 @@ O **xravm13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 
 > [!TIP]
 > <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" />
-> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Iniciante total? Abra o [`docs/GUIA-RAPIDO.txt`](docs/GUIA-RAPIDO.txt): instalação, execução e uso em linguagem simples.
+> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Iniciante total? Abra o [`XRAVM13/docs/GUIA-RAPIDO.txt`](XRAVM13/docs/GUIA-RAPIDO.txt): instalação, execução e uso em linguagem simples.
 
 <h3>
   <img src="https://api.iconify.design/mdi/download.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
@@ -250,7 +252,7 @@ Tudo vem fundido numa **base única, `assets/databases/xravm13.json`**, já expo
 | :--- | ---: | :--- |
 | Curada | 113 | Seleção própria, incluindo plataformas brasileiras |
 
-O mapa de manutenção está em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+O mapa de manutenção está em [`XRAVM13/docs/ARCHITECTURE.md`](XRAVM13/docs/ARCHITECTURE.md).
 
 ```text
 XRAVM13-main.zip

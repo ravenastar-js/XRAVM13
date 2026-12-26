@@ -1,5 +1,5 @@
-reports/*
-!reports/.gitkeep
-scope.json
-.xravm13-state.json
-.xravm13-install.json
+XRAVM13/reports/*
+!XRAVM13/reports/.gitkeep
+XRAVM13/scope.json
+XRAVM13/.xravm13-state.json
+XRAVM13/.xravm13-install.json
