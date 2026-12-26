@@ -50,8 +50,19 @@ document.getElementById('go').onclick=async()=>{
 </script></body></html>
 '@
     try {
+        try { [Console]::TreatControlCAsInput = $true } catch {}
         while ($listener.IsListening) {
-            $ctx = $listener.GetContext()
+            $async = $listener.BeginGetContext($null, $null)
+            while (-not $async.AsyncWaitHandle.WaitOne(300)) {
+                if (-not [Console]::IsInputRedirected -and [Console]::KeyAvailable) {
+                    $key = [Console]::ReadKey($true)
+                    if ($key.Key -eq 'C' -and ($key.Modifiers -band [ConsoleModifiers]::Control)) {
+                        Write-C '  ⌕ Modo web encerrado.' 'Green'
+                        return 0
+                    }
+                }
+            }
+            $ctx = $listener.EndGetContext($async)
             $req = $ctx.Request; $res = $ctx.Response
             $send = {
                 param([string]$Body, [string]$Type = 'text/html; charset=utf-8', [int]$Code = 200)
@@ -74,11 +85,14 @@ document.getElementById('go').onclick=async()=>{
                     if ($user -notmatch '^[A-Za-z0-9._-]{1,64}$') {
                         & $send 'Username inválido.' 'text/plain' 400; break
                     }
-                    $scan = [string]$payload.scan
-                    if ($scan -notin @('Fast', 'Caçada', 'M13')) { $scan = 'Fast' }
+                    $scan = switch ([string]$payload.scan) {
+                        'Fast' { 'Rapido' } 'M13' { 'Completo' } default { 'Medio' } }
                     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
                     $outDir = Join-Path $script:ScriptDir "reports\web-$user-$stamp"
                     $exe = (Get-Process -Id $PID).Path
+                    if (-not $exe -or -not (Test-Path -LiteralPath $exe)) {
+                        $exe = (Get-Command pwsh -ErrorAction SilentlyContinue).Source
+                    }
                     $argsList = @('-NoLogo', '-NoProfile', '-File',
                         (Join-Path $script:ScriptDir 'XRAVM13.ps1'), $user,
                         '-Scan', $scan, '-NonInteractive', '-NoGui', '-NoColor',
@@ -90,7 +104,9 @@ document.getElementById('go').onclick=async()=>{
                         RedirectStandardOutput = $logPath
                         RedirectStandardError = "$logPath.err" }
                     if ($env:OS -eq 'Windows_NT') { $startParams.WindowStyle = 'Hidden' }
-                    $proc = Start-Process @startParams
+                    try { $proc = Start-Process @startParams } catch {
+                        & $send "Falha ao iniciar o scan: $($_.Exception.Message)" 'text/plain' 500; break
+                    }
                     $script:WebJob = @{ Process = $proc; OutDir = $outDir; Start = Get-Date; Log = $logPath }
                     & $send '{"state":"running"}' 'application/json'
                 }
