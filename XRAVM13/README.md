@@ -2,11 +2,11 @@
 
 <h1>
   <img src="https://api.iconify.design/mdi/account-search.svg?color=%236effa8" width="42" height="42" style="vertical-align: middle;" />
-  xravm13
+  XRAVM13
 </h1>
 <h3>
   <img src="https://api.iconify.design/mdi/magnify-scan.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  OSINT por username em até 30.433 plataformas
+  OSINT por username em mais de 30k plataformas
 </h3>
 
 [![Windows PowerShell](https://img.shields.io/badge/Windows_PowerShell_5.1%2B-000000?style=for-the-badge&logo=powershell&logoColor=6effa8&labelColor=0c1a13)](https://learn.microsoft.com/pt-br/powershell/scripting/install/install-powershell)
@@ -319,8 +319,6 @@ Documento completo, com a origem de cada fundamento: [`LEGAL.md`](LEGAL.md), a p
   por <a href="https://linktr.ee/ravenastar">RavenaStar</a>
 </h2>
 
-**xravm13** · XRAV + M13 · OSINT por username, direto do PowerShell
 
-[https://github.com/ravenastar-js/XRAVM13](https://github.com/ravenastar-js/XRAVM13) · [Issues](https://github.com/ravenastar-js/XRAVM13/issues)
 
 </div>
