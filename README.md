@@ -248,7 +248,7 @@ Tudo vem fundido numa **base única, `assets/databases/xravm13.json`**, já expo
 O mapa de manutenção está em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ```text
-XRAVM13.zip
+XRAVM13-main.zip
 ├─ README.md                 este arquivo
 ├─ LICENSE                   licença MIT
 ├─ LEGAL.md                  bases legais e normas de referência
