@@ -119,7 +119,7 @@ function Write-Reports {
                 $(if ($r.title) { "<div class='title'>$(ConvertTo-HtmlSafe $r.title)</div>" } else { '' }) +
                 $(if ($r.description) { "<p>$(ConvertTo-HtmlSafe $r.description)</p>" } else { '' }) +
                 $linked +
-                "<div class='signals'>$(ConvertTo-HtmlSafe (@($r.signals) -join '; '))</div>" +
+                "<div class='signals'>$(@($r.signals) | ForEach-Object { "<span>$(ConvertTo-HtmlSafe $_)</span>" })</div>" +
                 "<div class='extra'>" +
                 "<div class='row'><span class='k'>fonte</span><span class='v'>$(ConvertTo-HtmlSafe $r.source)</span></div>" +
                 "<div class='row'><span class='k'>tempo</span><span class='v'>$($r.elapsedMs) ms</span></div>" +

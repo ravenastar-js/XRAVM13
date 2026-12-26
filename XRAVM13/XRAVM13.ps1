@@ -62,7 +62,7 @@ param(
     [ValidateSet('', 'Rapido', 'Medio', 'Completo', 'Rápido', 'Médio', 'Fast', 'Medium', 'Full', 'Caçada', 'Cacada', 'M13', 'Basico', 'Básico')]
     [string]$Scan = '',
     [string]$Database,
-    [string]$Purpose = 'Pesquisa OSINT em fontes públicas, solicitada pelo operador',
+    [string]$Purpose = 'Pesquisa OSINT em fontes públicas',
     [string]$AuthorizedBy,
     [switch]$StrictScope,
     [string[]]$Category,

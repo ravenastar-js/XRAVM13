@@ -143,7 +143,12 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .card.inconclusive{opacity:.78}
 .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
   border:2px solid var(--line2)}
-.body{min-width:0;flex:1}
+.body{min-width:0;flex:1;display:flex;flex-direction:column}
+.body .extra{margin-top:auto}
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signals span{border:1px solid var(--line2);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--mut);background:rgba(46,230,166,.04)}
+.card p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+@media print{.card p{display:block;overflow:visible}}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .top strong{color:var(--soft);word-break:break-word}
 .badge{flex:none;color:var(--ink);background:var(--acc);border-radius:999px;
