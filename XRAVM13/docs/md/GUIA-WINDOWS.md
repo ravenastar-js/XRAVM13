@@ -79,7 +79,11 @@ Ao final, a GUI `gui.hta` abre com atalho para o `report.html`.
 xravm13 -Web
 ```
 
-Abre em `http://127.0.0.1:17888/`, somente localhost. Busca pelo navegador e mostra o relatório ao concluir. Porta trocável com `-Port`.
+Abre em `http://127.0.0.1:17888/`, somente localhost. Busca pelo navegador e mostra o relatório ao concluir. Porta trocável com `-Port`. Para encerrar um servidor esquecido rodando:
+
+```bash
+Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe'" | Where-Object CommandLine -match '-Web' | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+```
 
 <h2>
   <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />

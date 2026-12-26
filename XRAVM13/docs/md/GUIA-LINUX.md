@@ -73,7 +73,11 @@ O relatório fica em `~/.local/share/XRAVM13/reports/`. Abra o `report.html` no 
 xravm13 -Web
 ```
 
-Abre em `http://127.0.0.1:17888/`, somente localhost. Busca pelo navegador e mostra o relatório ao concluir. Porta trocável com `-Port`.
+Abre em `http://127.0.0.1:17888/`, somente localhost. Busca pelo navegador e mostra o relatório ao concluir. Porta trocável com `-Port`. Para encerrar um servidor esquecido rodando:
+
+```bash
+pkill -f "XRAVM13.ps1 -Web"
+```
 
 <h2>
   <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
