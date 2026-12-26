@@ -58,7 +58,7 @@ O **xravm13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 </h3>
 
 - <img src="https://api.iconify.design/mdi/rocket-launch.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Rápido e objetivo** - Informou o username, a consulta começa. Sem questionário, sem cadastro, sem chave de API
-- <img src="https://api.iconify.design/mdi/database-search.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Cobertura ampla** - Três níveis de scan: 117, 1.487 ou **30.433 sites**, com as bases já dentro do pacote
+- <img src="https://api.iconify.design/mdi/database-search.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Cobertura ampla** - Três modos de busca: Fast com 113, Caçada com 1.406 ou **M13 com 29.996 sites**, com as bases já dentro do pacote
 - <img src="https://api.iconify.design/mdi/check-decagram.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Confiança explicada** - Nada de sim/não seco: cada achado tem nota de 0 a 100 e os sinais por trás dela
 - <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Honesto com bloqueio** - Login, CAPTCHA e anti-bot viram `Blocked` inconclusivo, sem bypass
 - <img src="https://api.iconify.design/mdi/file-document-multiple.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Relatório auditável** - HTML, JSON, CSV, TXT, Markdown, trilha de auditoria e manifesto com SHA-256
@@ -71,7 +71,7 @@ O **xravm13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
   Recursos Principais
 </h2>
 
-- <img src="https://api.iconify.design/mdi/layers-triple.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Três níveis de scan** - `Rapido` com 117 sites curados, `Medio` com 1.487 e `Completo` com 30.433, sem duplicados
+- <img src="https://api.iconify.design/mdi/layers-triple.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Três modos de busca** - `Fast` com 113 sites, `Caçada` com 1.406 (padrão) e `M13` com 29.996, sem duplicados; sites NSFW só entram se você pedir
 - <img src="https://api.iconify.design/mdi/database.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Bases incluídas** - Base única `xravm13.json` exportada no pacote, pronta para uso offline
 - <img src="https://api.iconify.design/mdi/speedometer.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Paralelismo com teto de taxa** - Runspaces nativos, padrão de 16 verificações simultâneas e máx. 10 requisições por segundo
 - <img src="https://api.iconify.design/mdi/progress-check.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Barra de status ao vivo** - Spinner braille, barra `[████░░░░]`, percentual, achados, taxa por segundo e ETA, em tempo real
@@ -91,11 +91,16 @@ O **xravm13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 <br>
 <div align="center">
 
-[![Windows PowerShell](https://img.shields.io/badge/Windows_PowerShell_5.1%2B-000000?style=flat-square&logo=powershell&logoColor=6effa8&labelColor=0c1a13)](https://learn.microsoft.com/pt-br/powershell/scripting/install/install-powershell)
-[![PowerShell 7](https://img.shields.io/badge/PowerShell_7%2B-000000?style=flat-square&logo=powershell&logoColor=6effa8&labelColor=0c1a13)](https://learn.microsoft.com/pt-br/powershell/scripting/install/install-powershell)
-[![.NET](https://img.shields.io/badge/.NET_HttpClient-000000?style=flat-square&logo=dotnet&logoColor=6effa8&labelColor=0c1a13)](#)
-[![WScript](https://img.shields.io/badge/HTA_%2B_WScript-000000?style=flat-square&logo=windows&logoColor=6effa8&labelColor=0c1a13)](#)
-[![JSON](https://img.shields.io/badge/Bases_JSON-000000?style=flat-square&logo=json&logoColor=6effa8&labelColor=0c1a13)](#)
+<table>
+<tr>
+<td align="center"><img src="https://api.iconify.design/mdi/powershell.svg?color=%236effa8" width="40" height="40" /><br /><b>Windows PowerShell 5.1+</b></td>
+<td align="center"><img src="https://api.iconify.design/mdi/console.svg?color=%236effa8" width="40" height="40" /><br /><b>PowerShell 7+</b></td>
+<td align="center"><img src="https://api.iconify.design/mdi/dot-net.svg?color=%236effa8" width="40" height="40" /><br /><b>.NET HttpClient</b></td>
+<td align="center"><img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="40" height="40" /><br /><b>HTA + WScript</b></td>
+<td align="center"><img src="https://api.iconify.design/mdi/code-json.svg?color=%236effa8" width="40" height="40" /><br /><b>Bases JSON</b></td>
+<td align="center"><img src="https://api.iconify.design/mdi/linux.svg?color=%236effa8" width="40" height="40" /><br /><b>Linux (pwsh)</b></td>
+</tr>
+</table>
 
 </div>
 </details>
@@ -145,9 +150,9 @@ Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`
 </h3>
 
 ```powershell
-xravm13 ravenastar                  # scan Médio: 1.487 sites (padrão)
-xm13 ravenastar -Scan Rapido        # 117 sites curados, segundos
-xm13 ravenastar -Scan Completo      # 30.433 sites, todas as plataformas
+xravm13 ravenastar                  # pergunta o modo; Enter = Caçada, 1.406 sites
+xm13 ravenastar -Scan Fast          # 113 sites, segundos
+xm13 ravenastar -Scan M13           # 29.996 sites, cobertura total
 xravm13 -Help                       # ajuda completa
 ```
 
@@ -158,11 +163,11 @@ xravm13 -Help                       # ajuda completa
 
 | Nível | Sites | Bases | Tempo típico |
 | :--- | ---: | :--- | :--- |
-| `-Scan Rapido` | 117 | Curada | segundos |
-| `-Scan Medio` | 1.487 | Base principal + expandida | poucos minutos |
-| `-Scan Completo` | 30.433 | Base completa | 12 min ou mais |
+| `-Scan Fast` | 113 | Seleção principal | segundos |
+| `-Scan Caçada` | 1.406 | Base principal + expandida | poucos minutos |
+| `-Scan M13` | 29.996 | Base completa | cobertura total |
 
-Aceita também `-Scan Rápido`, `-Scan Médio`, `Fast`, `Medium` e `Full`. O nível aparece no cabeçalho da consulta e fica registrado no relatório. Quem quiser só a seleção principal usa `-Base Curada`; `-Base Tudo` usa a base completa.
+Sem `-Scan`, a ferramenta pergunta o modo e se inclui sites NSFW (adultos). Aceita também os nomes antigos `-Scan Rapido`, `-Scan Medio` e `-Scan Completo`. O nível aparece no cabeçalho da consulta e fica registrado no relatório. Quem quiser só a seleção principal usa `-Base Curada`; `-Base Tudo` usa a base completa.
 
 > **Sobre o tempo:** o teto padrão é de 10 requisições por segundo, para não agredir os sites nem tomar bloqueio. `-RatePerSecond 20` acelera, com mais chance de anti-bot nos sites sensíveis. A barra de status mostra taxa e ETA o tempo todo.
 
@@ -173,10 +178,10 @@ Aceita também `-Scan Rápido`, `-Scan Médio`, `Fast`, `Medium` e `Full`. O ní
 
 | Comando | Descrição |
 | :--- | :--- |
-| `xravm13 ravenastar` | Scan Médio no username informado |
+| `xravm13 ravenastar` | Pergunta o modo e busca o username informado |
 | `xravm13 ravenastar,outro-usuario` | Vários usernames na mesma rodada |
 | `xravm13 ravenastar -NoGui` | Não abre a GUI ao final |
-| `xravm13 ravenastar -Scan Completo` | Todas as 30.433 plataformas |
+| `xravm13 ravenastar -Scan M13` | Todas as 29.996 plataformas |
 | `xravm13 ravenastar -Top 100` | Só os 100 primeiros sites do nível |
 | `xravm13 ravenastar -Category social` | Filtra por categoria |
 | `xravm13 ravenastar -Variants` | Testa variantes com `_`, `-` e `.` |
@@ -243,7 +248,7 @@ Tudo vem fundido numa **base única, `assets/databases/xravm13.json`**, já expo
 
 | Base | Sites | Origem |
 | :--- | ---: | :--- |
-| Curada | 117 | Seleção própria, incluindo plataformas brasileiras |
+| Curada | 113 | Seleção própria, incluindo plataformas brasileiras |
 
 O mapa de manutenção está em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -277,8 +282,8 @@ XRAVM13-main.zip
 | :--- | :--- | :--- |
 | `xravm13 : não reconhecido` | Instalador ainda não rodou ou terminal antigo | Dois cliques em `install.cmd` e abra um PowerShell novo |
 | Muitos `Blocked` | Sites com login, CAPTCHA ou anti-bot | É o comportamento honesto da ferramenta; corrobore manualmente pela URL |
-| Muitos `Error` de timeout | Rede lenta ou sites fora do ar | Aumente `-TimeoutSeconds 20` ou rode `-Scan Rapido` |
-| Scan Completo demorado | 30.433 sites no teto de 10 req/s | Acompanhe o ETA na barra ou use `-RatePerSecond 20` |
+| Muitos `Error` de timeout | Rede lenta ou sites fora do ar | Aumente `-TimeoutSeconds 20` ou rode `-Scan Fast` |
+| Scan M13 demorado | 29.996 sites no teto de 10 req/s | Acompanhe o ETA na barra ou use `-RatePerSecond 20` |
 | Acentos quebrados no terminal | Console fora de UTF-8 | Use `run.cmd` ou rode `chcp 65001` antes |
 | Links não clicáveis | Terminal sem suporte a OSC 8 | Use Windows Terminal ou VS Code; o caminho puro continua visível |
 | `... execução de scripts foi desabilitada` | ExecutionPolicy restritiva | Use `run.cmd`/`install.cmd`, que liberam só no próprio processo |
