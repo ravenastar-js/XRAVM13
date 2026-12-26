@@ -84,10 +84,14 @@ document.getElementById('go').onclick=async()=>{
                         '-Scan', $scan, '-NonInteractive', '-NoGui', '-NoColor',
                         '-OutputDir', $outDir)
                     if ($payload.nsfw) { $argsList += '-IncludeNsfw' }
-                    $startParams = @{ FilePath = $exe; ArgumentList = $argsList; PassThru = $true }
+                    $logPath = Join-Path $script:ScriptDir 'reports\web-scan.log'
+                    New-Item -ItemType Directory -Path (Split-Path $logPath) -Force | Out-Null
+                    $startParams = @{ FilePath = $exe; ArgumentList = $argsList; PassThru = $true
+                        RedirectStandardOutput = $logPath
+                        RedirectStandardError = "$logPath.err" }
                     if ($env:OS -eq 'Windows_NT') { $startParams.WindowStyle = 'Hidden' }
                     $proc = Start-Process @startParams
-                    $script:WebJob = @{ Process = $proc; OutDir = $outDir; Start = Get-Date }
+                    $script:WebJob = @{ Process = $proc; OutDir = $outDir; Start = Get-Date; Log = $logPath }
                     & $send '{"state":"running"}' 'application/json'
                 }
                 '/status' {
@@ -98,7 +102,15 @@ document.getElementById('go').onclick=async()=>{
                     } elseif (Test-Path -LiteralPath (Join-Path $script:WebJob.OutDir 'report.html')) {
                         & $send '{"state":"done"}' 'application/json'
                     } else {
-                        & $send '{"state":"error","error":"report.html não foi gerado"}' 'application/json'
+                        $detail = ''
+                        foreach ($logFile in @("$($script:WebJob.Log).err", $script:WebJob.Log)) {
+                            if (Test-Path -LiteralPath $logFile) {
+                                $detail = (Get-Content -LiteralPath $logFile -Tail 3 -ErrorAction SilentlyContinue) -join ' '
+                                if ($detail) { break }
+                            }
+                        }
+                        $msg = if ($detail) { $detail } else { 'report.html não foi gerado' }
+                        & $send (@{ state = 'error'; error = $msg } | ConvertTo-Json -Compress) 'application/json'
                     }
                 }
                 '/report' {
