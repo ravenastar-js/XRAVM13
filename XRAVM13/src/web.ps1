@@ -29,22 +29,27 @@ button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;backg
 <label>Username</label><input id="u" placeholder="ravenastar" autocomplete="off">
 <label>Modo</label><select id="scan"><option>Fast</option><option selected>Caçada</option><option>M13</option></select>
 <label><input type="checkbox" id="nsfw" style="width:auto"> Incluir NSFW</label>
-<button id="go">Buscar</button><div id="status"></div></div>
+<button id="go">Buscar</button><button id="stop" style="display:none;background:#ff6e6e">Cancelar</button><div id="status"></div></div>
 <script>
 const st=document.getElementById('status');
-document.getElementById('go').onclick=async()=>{
+const go=document.getElementById('go'),stop=document.getElementById('stop');
+let poll=null;
+function idle(){go.disabled=false;go.style.opacity=1;stop.style.display='none';}
+stop.onclick=async()=>{await fetch('/cancel',{method:'POST',body:''});};
+go.onclick=async()=>{
  const u=document.getElementById('u').value.trim();
  if(!u){st.textContent='Informe um username.';return;}
- st.textContent='Iniciando scan...';
+ go.disabled=true;go.style.opacity=.5;stop.style.display='block';st.textContent='Iniciando scan...';
  const r=await fetch('/scan',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({username:u,scan:document.getElementById('scan').value,
    nsfw:document.getElementById('nsfw').checked})});
- if(!r.ok){st.textContent='Erro: '+(await r.text());return;}
- const poll=setInterval(async()=>{
+ if(!r.ok){idle();st.textContent='Erro: '+(await r.text());return;}
+ poll=setInterval(async()=>{
   const s=await (await fetch('/status')).json();
   if(s.state==='running'){st.textContent='Escaneando... '+s.elapsed+'s';}
   else if(s.state==='done'){clearInterval(poll);location.href='/report';}
-  else if(s.state==='error'){clearInterval(poll);st.textContent='Erro no scan: '+s.error;}
+  else if(s.state==='error'){clearInterval(poll);idle();st.textContent='Erro no scan: '+s.error;}
+  else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
  },1000);
 };
 </script></body></html>
@@ -110,10 +115,20 @@ document.getElementById('go').onclick=async()=>{
                     $script:WebJob = @{ Process = $proc; OutDir = $outDir; Start = Get-Date; Log = $logPath }
                     & $send '{"state":"running"}' 'application/json'
                 }
+                '/cancel' {
+                    if ($script:WebJob -and -not $script:WebJob.Process.HasExited) {
+                        try { $script:WebJob.Process.Kill($true) } catch {
+                            try { $script:WebJob.Process.Kill() } catch {} }
+                        $script:WebJob.Cancelled = $true
+                    }
+                    & $send '{"state":"cancelled"}' 'application/json'
+                }
                 '/status' {
                     if (-not $script:WebJob) { & $send '{"state":"idle"}' 'application/json'; break }
                     $elapsed = [int]((Get-Date) - $script:WebJob.Start).TotalSeconds
-                    if (-not $script:WebJob.Process.HasExited) {
+                    if ($script:WebJob.Cancelled) {
+                        & $send '{"state":"cancelled"}' 'application/json'
+                    } elseif (-not $script:WebJob.Process.HasExited) {
                         & $send "{`"state`":`"running`",`"elapsed`":$elapsed}" 'application/json'
                     } elseif (Test-Path -LiteralPath (Join-Path $script:WebJob.OutDir 'report.html')) {
                         & $send '{"state":"done"}' 'application/json'
