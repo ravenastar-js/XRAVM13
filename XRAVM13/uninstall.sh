@@ -3,6 +3,9 @@
 set -euo pipefail
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/XRAVM13"
 BIN="$HOME/.local/bin"
+if [ -n "${TERMUX_VERSION:-}" ] || case "${PREFIX:-}" in *com.termux*) true;; *) false;; esac; then
+  BIN="${PREFIX:-$HOME/../usr}/bin"
+fi
 printf '\033[32m  ⌕ xravm13 · removendo\033[0m\n'
 if [ -f "$DEST/XRAVM13.ps1" ] && grep -q '"name": "XRAVM13"' "$DEST/assets/config.json" 2>/dev/null; then
   printf '  ⚠ Isto remove os comandos e apaga TUDO em %s, incluindo relatórios.\n' "$DEST"

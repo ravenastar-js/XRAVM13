@@ -128,6 +128,10 @@ function Invoke-Bootstrap {
     & $addCheck 'PowerShell' ($psVer -ge [version]'5.1') `
         "$psVer ($(if ($psVer.Major -ge 7) { 'pwsh' } else { 'Windows PowerShell' }))"
 
+    if ($env:TERMUX_VERSION -or ($env:PREFIX -like '*com.termux*')) {
+        & $addCheck 'Termux' $true "Android via proot-distro; padrões leves (concorrência 8, teto 5 req/s)"
+    }
+
     try {
         [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
         & $addCheck 'UTF-8' $true 'console ajustado'

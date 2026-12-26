@@ -4,10 +4,24 @@ set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/XRAVM13"
 BIN="$HOME/.local/bin"
+# Termux (Android): comandos vão para $PREFIX/bin, que já está no PATH.
+if [ -n "${TERMUX_VERSION:-}" ] || case "${PREFIX:-}" in *com.termux*) true;; *) false;; esac; then
+  BIN="${PREFIX:-$HOME/../usr}/bin"
+  printf '\033[32m  ⌕ Termux detectado (Android)\033[0m\n'
+fi
 printf '\033[32m  ⌕ xravm13 · instalando em %s\033[0m\n' "$DEST"
 if ! command -v pwsh >/dev/null 2>&1; then
   printf '\033[31m  ✖ PowerShell 7 (pwsh) não encontrado.\033[0m\n'
-  printf '    Instale: https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux\n'
+  if [ -n "${TERMUX_VERSION:-}" ] || case "${PREFIX:-}" in *com.termux*) true;; *) false;; esac; then
+    printf '    No Termux o pwsh roda via proot-distro (Debian), sem root:\n'
+    printf '      pkg install proot-distro\n'
+    printf '      proot-distro install debian\n'
+    printf '      proot-distro login debian\n'
+    printf '    Dentro do Debian, instale o PowerShell linux-arm64 e rode este install.sh de novo.\n'
+    printf '    Passo a passo completo: docs/GUIA-RAPIDO.txt (seção Termux)\n'
+  else
+    printf '    Instale: https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux\n'
+  fi
   exit 1
 fi
 mkdir -p "$DEST" "$BIN"

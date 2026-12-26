@@ -369,3 +369,11 @@ Documento completo, com a origem de cada fundamento: [`LEGAL.md`](LEGAL.md), a p
 
 
 </div>
+
+
+## 📱 Termux (Android)
+
+Sem root, via `proot-distro` com Debian + PowerShell linux-arm64.
+Passo a passo completo em `XRAVM13/docs/GUIA-RAPIDO.txt`, seção Termux.
+No Termux os padrões ficam mais leves (concorrência 8, teto 5 req/s) e o
+`report.html` abre com `termux-open` usando `-OpenReport`.

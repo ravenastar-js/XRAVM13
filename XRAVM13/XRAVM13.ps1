@@ -145,6 +145,12 @@ $script:UseColor = (-not $NoColor) -and (-not $env:NO_COLOR) -and
 $script:Esc = [char]27
 if (-not $PSBoundParameters.ContainsKey('Concurrency')) { $Concurrency = [int]$script:Config.defaults.concurrency }
 if (-not $PSBoundParameters.ContainsKey('RatePerSecond')) { $RatePerSecond = [double]$script:Config.defaults.ratePerSecond }
+# Termux/Android: padrões mais leves para bateria e rede móvel (só sem parâmetro explícito).
+$script:IsTermux = [bool]($env:TERMUX_VERSION -or ($env:PREFIX -like '*com.termux*'))
+if ($script:IsTermux) {
+    if (-not $PSBoundParameters.ContainsKey('Concurrency')) { $Concurrency = [Math]::Min($Concurrency, 8) }
+    if (-not $PSBoundParameters.ContainsKey('RatePerSecond')) { $RatePerSecond = [Math]::Min($RatePerSecond, 5) }
+}
 if (-not $PSBoundParameters.ContainsKey('TimeoutSeconds')) { $TimeoutSeconds = [int]$script:Config.defaults.timeoutSeconds }
 if (-not $UserAgent) { $UserAgent = $script:Config.defaults.userAgent }
 if ($null -eq $Retries) { $Retries = 1 }
@@ -171,6 +177,7 @@ try {
         $homeDir = $script:ScriptDir
         Write-C "  ⌂ $homeDir" 'Green'
         if ($env:OS -eq 'Windows_NT') { Start-Process 'explorer.exe' -ArgumentList "`"$homeDir`"" }
+        elseif (Get-Command 'termux-open' -ErrorAction SilentlyContinue) { Start-Process 'termux-open' -ArgumentList "`"$homeDir`"" }
         elseif (Get-Command 'xdg-open' -ErrorAction SilentlyContinue) { Start-Process 'xdg-open' -ArgumentList "`"$homeDir`"" }
         exit 0
     }
@@ -739,7 +746,10 @@ try {
     }
     if ($OpenReport) {
         $htmlReport = Join-Path $outDir 'report.html'
-        if (Test-Path -LiteralPath $htmlReport) { Start-Process $htmlReport }
+        if (Test-Path -LiteralPath $htmlReport) {
+            if (Get-Command 'termux-open' -ErrorAction SilentlyContinue) { Start-Process 'termux-open' -ArgumentList "`"$htmlReport`"" }
+            else { Start-Process $htmlReport }
+        }
     }
     exit 0
 } catch {
