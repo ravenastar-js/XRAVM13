@@ -159,6 +159,10 @@ foreach ($a in $absence) {
     $needle = ([string]$a).Replace('{username}', $checkUser)
     if ($needle -and $bodyLower.Contains($needle.ToLowerInvariant())) { $absenceHit = $true }
 }
+$genericAbsence = @('não está regist','nao esta regist','não possui uma página de usuário','nao possui uma pagina de usuario','user does not exist','username does not exist','no such user','user not found','profile not found','account does not exist','this user does not exist','usuário não encontrado','usuario nao encontrado','perfil não encontrado','conta não encontrada','não existe uma conta','page does not exist','página não existe','no existe','usuario no encontrado','utilisateur introuvable','benutzer nicht gefunden')
+foreach ($needle in $genericAbsence) {
+    if ($bodyLower.Contains($needle)) { $absenceHit = $true; $signals += 'filtro anti-vazio: texto de ausência genérico'; break }
+}
 $blockedWords = @('captcha', 'are you a robot', 'verify you are human', 'cloudflare',
     'attention required', 'access denied', 'please log in to continue',
     'sign in to continue', 'login required', 'rate limit', 'too many requests')
