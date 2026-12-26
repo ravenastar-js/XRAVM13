@@ -248,18 +248,22 @@ Tudo vem fundido numa **base única, `assets/databases/xravm13.json`**, já expo
 O mapa de manutenção está em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ```text
-XRAVM13/
+XRAVM13.zip
 ├─ README.md                 este arquivo
 ├─ LICENSE                   licença MIT
 ├─ LEGAL.md                  bases legais e normas de referência
-├─ run.cmd / install.cmd / uninstall.cmd
-├─ xravm13.cmd / xm13.cmd    comandos globais
-├─ XRAVM13.ps1               ponto de entrada fino
-├─ assets/                   dados: config, banner, símbolos, bases, templates
-├─ src/                      código, um módulo por responsabilidade
-├─ scripts/                  instalador e desinstalador
-├─ docs/                     guia simples, fontes, arquitetura e pesquisa
-└─ reports/                  saída gerada, nunca código
+├─ .gitignore / .gitattributes
+└─ XRAVM13/                  a ferramenta
+   ├─ run.cmd / install.cmd / uninstall.cmd
+   ├─ run.sh / install.sh / uninstall.sh
+   ├─ xravm13.cmd / xm13.cmd    comandos globais (Windows)
+   ├─ xravm13 / xm13            comandos globais (Linux)
+   ├─ XRAVM13.ps1               ponto de entrada fino
+   ├─ assets/                   dados: config, banner, símbolos, bases
+   ├─ src/                      código, um módulo por responsabilidade
+   ├─ scripts/                  instalador e desinstalador
+   ├─ docs/                     guia rápido e arquitetura
+   └─ reports/                  saída gerada, nunca código
 ```
 
 ---
