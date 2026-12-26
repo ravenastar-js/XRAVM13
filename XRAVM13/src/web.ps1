@@ -29,7 +29,7 @@ h1{color:#6effa8;margin:0;font-size:34px;letter-spacing:2px;text-shadow:0 0 18px
 .sub{color:#8fe6ae;margin:6px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .chip{border:1px solid #1f7a45;border-radius:999px;padding:5px 12px;font-size:13px;color:#c8ffd8;background:#061f10}
-.chip b{color:#6effa8}
+.chip b{color:#6effa8}.chip[data-mode]{cursor:pointer}.chip.sel{background:#6effa8;color:#04140a}.chip.sel b{color:#04140a}
 label{display:block;margin:16px 0 6px;color:#8fe6ae}
 input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit}
 input:focus,select:focus{outline:2px solid #6effa8}
@@ -47,8 +47,8 @@ button svg{vertical-align:-3px;margin-right:8px}
 </style></head><body><div class="wrap"><div class="term">
 <div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local</span></div>
 <div class="body">
-<h1>⌕ XRAVM13</h1><div class="sub">OSINT por username · somente localhost · superfícies públicas</div>
-<div class="chips"><span class="chip">Fast <b>113</b></span><span class="chip">Caçada <b>1.098</b></span><span class="chip">M13 <b>29.597</b></span><span class="chip">versão <b>1.0.0</b></span></div>
+<h1>⌕ XRAVM13</h1>
+<div class="chips"><span class="chip" data-mode="Fast">Fast <b>113</b></span><span class="chip sel" data-mode="Caçada">Caçada <b>1.098</b></span><span class="chip" data-mode="M13">M13 <b>29.597</b></span><span class="chip">versão <b>1.0.0</b></span></div>
 <label>Username</label><input id="u" placeholder="ravenastar" autocomplete="off">
 <label>Modo</label><select id="scan"><option>Fast</option><option selected>Caçada</option><option>M13</option></select>
 <label class="check"><input type="checkbox" id="nsfw"> Incluir NSFW</label>
@@ -79,6 +79,10 @@ go.onclick=async()=>{
   else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
  },1000);
 };
+const sel=document.getElementById('scan');
+function syncChips(){document.querySelectorAll('.chip[data-mode]').forEach(c=>c.classList.toggle('sel',c.dataset.mode===sel.value));}
+document.querySelectorAll('.chip[data-mode]').forEach(c=>c.onclick=()=>{sel.value=c.dataset.mode;syncChips();});
+sel.onchange=syncChips;syncChips();
 document.getElementById('u').addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
 </script></body></html>
 '@
