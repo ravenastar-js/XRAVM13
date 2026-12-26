@@ -2,7 +2,7 @@
 
 <h1>
   <img src="https://api.iconify.design/mdi/scale-balance.svg?color=%236effa8" width="42" height="42" style="vertical-align: middle;" />
-  xravm13 · bases legais
+  XRAVM13 · BASES LEGAIS
 </h1>
 <h3>Fundamentos jurídicos e normas de referência para pesquisa OSINT em fontes públicas</h3>
 
@@ -78,6 +78,6 @@
 
 <div align="center">
 
-**xravm13** · XRAV + M13 · bases legais a partir de [xrav.win/recon/links](https://xrav.win/recon/links)
+**XRAVM13** · XRAV + M13 · BASES LEGAIS a partir de [xrav.win/recon/links](https://xrav.win/recon/links)
 
 </div>
