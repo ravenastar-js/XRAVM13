@@ -119,14 +119,6 @@ function Write-Reports {
                 $(if ($r.title) { "<div class='title'>$(ConvertTo-HtmlSafe $r.title)</div>" } else { '' }) +
                 $(if ($r.description) { "<p>$(ConvertTo-HtmlSafe $r.description)</p>" } else { '' }) +
                 $linked +
-                "<div class='signals'>$(@($r.signals) | ForEach-Object { "<span>$(ConvertTo-HtmlSafe $_)</span>" })</div>" +
-                "<div class='extra'>" +
-                "<div class='row'><span class='k'>fonte</span><span class='v'>$(ConvertTo-HtmlSafe $r.source)</span></div>" +
-                "<div class='row'><span class='k'>tempo</span><span class='v'>$($r.elapsedMs) ms</span></div>" +
-                "<div class='row'><span class='k'>verificado</span><span class='v'>$(try { ([DateTimeOffset]::Parse([string]$r.checkedAt)).ToString('dd/MM/yyyy HH:mm:ss') } catch { ConvertTo-HtmlSafe $r.checkedAt })</span></div>" +
-                $(if ($r.finalUrl -and $r.finalUrl -ne $r.url) { "<div class='row'><span class='k'>url final</span><span class='v'>$(ConvertTo-HtmlSafe $r.finalUrl)</span></div>" } else { '' }) +
-                $(if ($r.bodySha256) { "<div class='row'><span class='k'>sha-256</span><span class='v hash'>$(ConvertTo-HtmlSafe $r.bodySha256)</span></div>" } else { '' }) +
-                '</div>' +
                 '</div></article>'
         }
         $dorkHtml = ''
