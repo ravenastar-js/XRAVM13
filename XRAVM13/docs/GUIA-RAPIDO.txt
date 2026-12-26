@@ -21,13 +21,13 @@ Dois cliques em run.cmd, ou no PowerShell:
 
    xravm13 ravenastar
 
-A consulta começa na hora, sem perguntas. Apelido curto: xm13.
+A ferramenta pergunta o modo de busca e se inclui sites NSFW. Apelido curto: xm13.
 Dois usernames: xravm13 ravenastar,outro-usuario
 
-Níveis de scan:
-   -Scan Rapido .... 117 sites, segundos
-   -Scan Medio ..... 1.487 sites (padrão)
-   -Scan Completo .. 30.433 sites
+Modos de busca:
+   -Scan Fast ...... 113 sites, segundos
+   -Scan Caçada .... 1.406 sites (padrão)
+   -Scan M13 ....... 29.996 sites
 
 Opções úteis:
    -Calibrate .... confere de novo cada achado
