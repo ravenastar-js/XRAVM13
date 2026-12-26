@@ -125,10 +125,19 @@ $delShims = ($shims | ForEach-Object { "del /q `"$_`"" }) -join ' & '
 $delDocs = ($rootDocs | ForEach-Object { "del /q `"$_`"" }) -join ' & '
 if ($delDocs) { $delDocs = " & $delDocs" }
 $delParent = if ($rootDocs) { " & rmdir `"$parentDir`"" } else { '' }
-$cleanup = "ping 127.0.0.1 -n 3 >nul & $delShims$delDocs & rmdir /s /q `"$InstallDir`"$delParent"
+$cloneDir = Join-Path $HOME 'XRAVM13'
+$delClone = ''
+if ($cloneDir -ne $parentDir -and (Test-Path -LiteralPath (Join-Path $cloneDir 'XRAVM13\XRAVM13.ps1')) -and
+    (Test-Path -LiteralPath (Join-Path $cloneDir 'README.md')) -and
+    (Test-Path -LiteralPath (Join-Path $cloneDir 'LICENSE')) -and
+    (Test-Path -LiteralPath (Join-Path $cloneDir 'LEGAL.md'))) {
+    $delClone = " & rmdir /s /q `"$cloneDir`""
+}
+$cleanup = "ping 127.0.0.1 -n 3 >nul & $delShims$delDocs & rmdir /s /q `"$InstallDir`"$delParent$delClone"
 Start-Process 'cmd.exe' -ArgumentList "/c $cleanup" -WindowStyle Hidden
 Write-Step 'Comandos' 'xravm13 e xm13 removidos em instantes'
 Write-Step 'Pasta' 'removida em instantes'
+if ($delClone) { Write-Step 'Clone' '~/XRAVM13 removido' }
 if ($rootDocs) { Write-Step 'Raiz' 'README, LICENSE, LEGAL e arquivos Git removidos' }
 Write-Host ''
 Write-Host '  ✓ XRAVM13 removida por completo.' -ForegroundColor Green
