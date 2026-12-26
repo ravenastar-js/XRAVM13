@@ -118,7 +118,7 @@ function Write-Reports {
                 "<div class='cardstats'><div><b>$($r.confidence)%</b> <span>confiança</span></div><div><b>HTTP $($r.httpStatus)</b> <span>resposta</span></div><div><b>$(ConvertTo-HtmlSafe $r.status)</b> <span>status</span></div></div>" +
                 $(if ($r.description) { "<p>$(ConvertTo-HtmlSafe $r.description)</p>" } else { '' }) +
                 $linked +
-                "<div class='field'><span class='k'>url</span><span class='v urlbox'><span class='urlscroll'><a href='$(ConvertTo-HtmlSafe $r.url)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a></span><button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button></span></div>" +
+                "<div class='field urlfield'><span class='v urlrow'><span class='urlbox'><span class='urlscroll'><a href='$(ConvertTo-HtmlSafe $r.url)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a></span></span><button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button></span></div>" +
                 '</div></article>'
         }
         $dorkHtml = ''

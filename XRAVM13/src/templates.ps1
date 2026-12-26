@@ -139,10 +139,15 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .platform{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .display{color:var(--soft);font-size:16px;font-weight:700;margin-top:2px;word-break:break-word}
 .handle{color:var(--mut);font-size:13px}
-.urlbox{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.urlbox{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;flex:1 1 auto}
 .urlscroll{overflow-x:auto;white-space:nowrap;scrollbar-width:thin;min-width:0;flex:1;padding-bottom:8px;margin-bottom:-4px;line-height:1.5}
 .urlbox .copy-btn{flex:none}
-.urlbox a{font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:nowrap}
+.urlbox a{font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:nowrap;color:#7dffd4 !important;text-decoration:none}
+.urlbox a:hover{color:#ffffff !important;text-decoration:underline}
+.field.urlfield{grid-template-columns:1fr}
+.urlrow{display:flex;align-items:stretch;gap:8px;min-width:0;width:100%}
+.urlrow .urlbox{flex:1;min-width:0}
+.urlrow .copy-btn{flex:none;align-self:center}
 .field{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
 .field .k{color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-size:10px;padding-top:2px}
 .field .v{min-width:0;word-break:break-word;color:#dff7ea}
