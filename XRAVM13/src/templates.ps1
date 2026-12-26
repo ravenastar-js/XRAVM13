@@ -127,7 +127,7 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
   border:1px solid var(--line2);border-radius:999px;padding:8px 16px;outline:none}
 .search:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,230,166,.15)}
 .shown{color:var(--mut);font-size:12px}
-.grid{columns:3 340px;column-gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
 .card{break-inside:avoid;margin:0 0 16px;width:100%;padding:18px}
 .cardstats{display:flex;gap:18px;margin:10px 0 4px;font-size:13px}
 .cardstats b{color:var(--soft)}
@@ -288,7 +288,7 @@ footer{color:var(--mut);margin:36px 0 28px;font-size:12px;border-top:1px solid v
   .stat,.terminal,.tile,.hero{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
   h2{break-after:avoid;page-break-after:avoid}
   .card a,.card p,.card .title{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;word-break:break-all}
-  .grid{columns:2}
+  .grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
