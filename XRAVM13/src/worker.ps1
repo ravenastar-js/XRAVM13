@@ -463,6 +463,9 @@ $genericStrong = @('user does not exist', 'username does not exist', 'no such us
     'this user does not exist', 'usuário não encontrado', 'usuario nao encontrado',
     'perfil não encontrado', 'conta não encontrada', 'não existe uma conta',
     'usuario no encontrado', 'utilisateur introuvable', 'benutzer nicht gefunden',
+    'procurando alguém', 'looking for someone', 'a pessoa que você está procurando',
+    'the person you are looking for', 'usuário inexistente', 'perfil inexistente',
+    'conta inexistente', 'esta página não está disponível',
     'пользователь не найден', 'такой страницы нет')
 $genericWeak = @('page not found', '404 not found', 'this page does not exist',
     'this page is not available', 'content not found', 'nothing found',
@@ -597,6 +600,8 @@ if ($statusCode -ge 500 -or $statusCode -in @(408, 425)) {
         $score = -82; & $addSignal $negative 'marcador de ausência presente'
     } elseif ($presenceHit -and $is2xx) {
         $score = 82; & $addSignal $positive 'marcador de existência presente'
+    } elseif ($is2xx -and $presence.Count -gt 0 -and -not $userEvidence) {
+        $score = -52; & $addSignal $negative 'marcador de existência ausente em página genérica (soft-404 provável)'
     } elseif ($isMissingCode) {
         $score = -76; & $addSignal $negative "HTTP $statusCode"
     } elseif ($statusCode -eq $eCode) {
@@ -611,6 +616,8 @@ if ($statusCode -ge 500 -or $statusCode -in @(408, 425)) {
         $score = 88; & $addSignal $positive 'marcador de existência encontrado'
     } elseif ($isMissingCode) {
         $score = -80; & $addSignal $negative "HTTP $statusCode"
+    } elseif ($is2xx -and $presence.Count -gt 0 -and -not $userEvidence) {
+        $score = -48; & $addSignal $negative 'marcador de existência ausente em página genérica (soft-404 provável)'
     } elseif ($is2xx) {
         $score = 24; & $addSignal $caps 'HTTP 2xx sem marcador (possível soft-404)'
     } else {

@@ -28,6 +28,14 @@ function Invoke-SelfTest {
         @{ Name = 'WMN código+texto = Found'; Check = 'wmn'
            Presence = @('profile of'); Absence = @('no such user')
            Mock = @{ status = 200; body = 'profile of ravenastar' }; Expect = 'Found' },
+        @{ Name = 'WMN 200 genérico sem marcador = PossibleNotFound'; Check = 'wmn'
+           Presence = @(') | Tinder</title>'); Absence = @('Tinder | Dating')
+           Mock = @{ status = 200; body = '<title>Tinder | Bate papo. Amizade. Encontro</title>Procurando alguém?' }
+           Expect = 'NotFound' },
+        @{ Name = 'message 200 genérico sem marcador = PossibleNotFound'; Check = 'message'
+           Presence = @('member since')
+           Mock = @{ status = 200; body = '<title>Home</title> bem-vindo' }
+           Expect = 'PossibleNotFound' },
         @{ Name = 'WMN ausência = NotFound'; Check = 'wmn'
            Presence = @('profile of'); Absence = @('no such user')
            Mock = @{ status = 404; body = 'no such user' }; Expect = 'NotFound' },

@@ -194,7 +194,7 @@ Sem `-Scan`, a ferramenta pergunta o modo e se inclui sites NSFW (adultos). Acei
 | `xravm13 ravenastar -Calibrate` | Calibra achados contra usuário impossível |
 | `xravm13 ravenastar -DomainCheck` | Checa domínios `<username>.com` e afins via RDAP |
 | `xravm13 -DryRun ravenastar` | Mostra o plano, sem enviar requisição |
-| `xravm13 -SelfTest` | Autoteste offline, 28 verificações |
+| `xravm13 -SelfTest` | Autoteste offline, 30 verificações |
 | `xravm13 ravenastar -OutputDir .\reports\caso-1` | Pasta de saída escolhida; scan existente não é sobrescrito |
 | `xravm13 ravenastar -OutputDir .\reports\caso-1 -Resume` | Retoma pelo journal, sem repetir concluídos |
 | `xravm13 ravenastar -CompareTo .\reports\caso-anterior` | Gera `diff.json` e `diff.md` contra um scan anterior |
