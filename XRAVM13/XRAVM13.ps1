@@ -85,6 +85,8 @@ param(
     [switch]$NoDorks,
     [switch]$NoGui,
     [switch]$DomainCheck,
+    [switch]$Web,
+    [ValidateRange(1024, 65535)][int]$Port = 17888,
     [ValidateRange(0, 2)][int]$Recursive = 0,
     [ValidateRange(1, 20)][int]$MaxPivots = 5,
     [ValidateRange(0, 10000000)][int]$MaxRequests = 0,
@@ -168,7 +170,7 @@ try {
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 }
 try { Add-Type -AssemblyName System.Net.Http -ErrorAction SilentlyContinue } catch {}
-foreach ($module in @('console', 'core', 'database', 'worker', 'scope', 'checks', 'templates', 'reports', 'gui', 'diagnostics')) {
+foreach ($module in @('console', 'core', 'database', 'worker', 'scope', 'checks', 'templates', 'reports', 'gui', 'diagnostics', 'web')) {
     . (Join-Path $script:ScriptDir "src\$module.ps1")
 }
 
@@ -205,6 +207,7 @@ try {
         exit 0
     }
     if ($Version) { Write-Host "$script:ToolName $script:ToolVersion"; exit 0 }
+    if ($Web) { exit (Start-WebInterface -Port $Port) }
     if ($Help) { Show-Help; exit 0 }
     if ($SelfTest) { Invoke-SelfTest; exit 0 }
     if ($Doctor -or $BootstrapOnly) {

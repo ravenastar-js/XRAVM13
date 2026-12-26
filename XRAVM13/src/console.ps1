@@ -90,6 +90,7 @@ function Show-Help {
     Write-C '  -ListSites              lista a base sem username (respeita filtros/-Top)'
     Write-C '  -ListCategories         lista categorias e contagens sem username'
     Write-C '  -InitScope              cria scope.json para preencher'
+    Write-C '  -Web [-Port 17888]     interface web local (somente 127.0.0.1)'
     Write-C '  -Doctor                 diagnóstico completo do ambiente (bootstrap)'
     Write-C '  -NoBootstrap            pula a autoverificação inicial'
     Write-Host ''
