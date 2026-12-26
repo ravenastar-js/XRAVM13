@@ -1,8 +1,14 @@
-# 🐧 XRAVM13 no Linux
+<h1>
+  <img src="https://api.iconify.design/mdi/linux.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  XRAVM13 no Linux
+</h1>
 
 PowerShell 7 (`pwsh`) instalado. Sem sudo.
 
-## Instalação
+<h2>
+  <img src="https://api.iconify.design/mdi/download.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Instalação
+</h2>
 
 ```bash
 git clone https://github.com/ravenastar-js/XRAVM13
@@ -26,7 +32,10 @@ export PATH="$HOME/.local/bin:$PATH"
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 ```
 
-## Conferir
+<h2>
+  <img src="https://api.iconify.design/mdi/check-decagram.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Conferir
+</h2>
 
 ```bash
 xravm13 -Doctor
@@ -36,7 +45,10 @@ xravm13 -Doctor
 xravm13 -SelfTest
 ```
 
-## Usar
+<h2>
+  <img src="https://api.iconify.design/mdi/console.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Usar
+</h2>
 
 ```bash
 xravm13 ravenastar
@@ -52,7 +64,10 @@ xm13 ravenastar -Scan M13
 
 O relatório fica em `~/.local/share/XRAVM13/reports/`. Abra o `report.html` no navegador.
 
-## Atualizar
+<h2>
+  <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Atualizar
+</h2>
 
 ```bash
 cd ~/XRAVM13 && git pull
@@ -62,7 +77,10 @@ cd ~/XRAVM13 && git pull
 cd XRAVM13 && bash install.sh
 ```
 
-## Desinstalar
+<h2>
+  <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Desinstalar
+</h2>
 
 ```bash
 xravm13 del

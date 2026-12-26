@@ -1,8 +1,14 @@
-# 📱 XRAVM13 no Termux (Android)
+<h1>
+  <img src="https://api.iconify.design/mdi/android.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  XRAVM13 no Termux (Android)
+</h1>
 
 Sem root, via `proot-distro` com Debian.
 
-## 1. Termux
+<h2>
+  <img src="https://api.iconify.design/mdi/android.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  1. Termux
+</h2>
 
 ```bash
 pkg update && pkg install proot-distro
@@ -22,7 +28,10 @@ Aceite a permissão de arquivos do Android. Isso permite o relatório chegar em 
 proot-distro login debian
 ```
 
-## 2. Dentro do Debian
+<h2>
+  <img src="https://api.iconify.design/mdi/debian.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  2. Dentro do Debian
+</h2>
 
 Instale tudo aqui dentro; comandos do Termux não funcionam neste ambiente.
 
@@ -58,7 +67,10 @@ export PATH="$HOME/.local/bin:$PATH"
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 ```
 
-## 3. Conferir
+<h2>
+  <img src="https://api.iconify.design/mdi/check-decagram.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  3. Conferir
+</h2>
 
 ```bash
 xravm13 -Doctor
@@ -70,7 +82,10 @@ A linha **Termux** confirma a detecção do Android/proot e o loading compacto.
 xravm13 -SelfTest
 ```
 
-## 4. Usar
+<h2>
+  <img src="https://api.iconify.design/mdi/console.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  4. Usar
+</h2>
 
 ```bash
 xravm13 ravenastar
@@ -88,7 +103,10 @@ Ao fim do scan, o `report.html` é copiado para `Download/XRAVM13` no armazename
 
 No Android os padrões são mais leves: concorrência 8 e teto de 5 req/s.
 
-## 5. Atualizar
+<h2>
+  <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  5. Atualizar
+</h2>
 
 ```bash
 cd ~/XRAVM13 && git pull
@@ -98,7 +116,10 @@ cd ~/XRAVM13 && git pull
 cd XRAVM13 && bash install.sh
 ```
 
-## 6. Desinstalar
+<h2>
+  <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  6. Desinstalar
+</h2>
 
 ```bash
 xravm13 del
