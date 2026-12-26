@@ -9,6 +9,8 @@
 #>
 function New-ReportGui {
     param($Results, $Meta, [string]$OutDir, $Written)
+    # HTA é exclusivo do Windows; fora dele, não gera gui.hta.
+    if ($env:OS -ne 'Windows_NT') { return $null }
     $hits = @(Get-SortedResults $Results | Where-Object {
         $_.status -in @('Found', 'Possible', 'Blocked', 'Inconclusive', 'Error', 'Invalid') } |
         Select-Object -First 2000)
