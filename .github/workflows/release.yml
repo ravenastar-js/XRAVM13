@@ -33,9 +33,10 @@ jobs:
           RAW_TAG="${{ github.ref_name }}"
           VERSION="${RAW_TAG#v}"
           if [ -z "$VERSION" ] || [ "$VERSION" = "main" ]; then
-            VERSION="dev-${GITHUB_SHA::7}"
+            VERSION=$(python3 -c "import json;print(json.load(open('XRAVM13/assets/config.json',encoding='utf-8-sig'))['version'])")
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
           echo "📋 Versão resolvida: $VERSION"
 
       - name: 🔐 Generate SHA-256 checksums
@@ -47,7 +48,7 @@ jobs:
           cat SHA256SUMS.txt
 
       - name: 📝 Generate release body file
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name != 'pull_request'
         env:
           VERSION: ${{ steps.version.outputs.version }}
           ZIP_SHA: ${{ steps.checksums.outputs.zip_sha }}
@@ -112,13 +113,19 @@ jobs:
             SHA256SUMS.txt
           if-no-files-found: error
 
-      - name: 🎉 Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: 🎉 Create GitHub Release (tag automática)
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ github.ref_name }}" \
-            --title "🌱 v${{ steps.version.outputs.version }}" \
+          TAG="${{ steps.version.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "ℹ️ Release $TAG já existe, nada a fazer."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            --target "${{ github.sha }}" \
+            --title "🌱 $TAG" \
             --notes-file .github/release/body.md \
             "XRAVM13-main.zip" \
             "SHA256SUMS.txt"
