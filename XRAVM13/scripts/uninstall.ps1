@@ -68,76 +68,83 @@ $shims = @(
 $targets = @(
     (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\XRAVM13.lnk')
 )
+$localCopy = Join-Path $env:LOCALAPPDATA 'XRAVM13'
+$hasLocalCopy = (Test-Path -LiteralPath $localCopy) -and
+    ([IO.Path]::GetFullPath($localCopy) -ine [IO.Path]::GetFullPath($InstallDir))
+
 Write-Host ''
 Write-Host '  ⌕ xravm13 · removendo' -ForegroundColor Green
 Write-Host ('  ' + ('─' * 44)) -ForegroundColor DarkGray
+
+if ($RemoveAll -and -not $Force) {
+    Write-Host ''
+    Write-Host '  ⚠ Isto apaga comandos, atalho e a pasta da ferramenta, inclusive relatórios:' -ForegroundColor Yellow
+    Write-Host "    $InstallDir" -ForegroundColor Gray
+    if ($hasLocalCopy) { Write-Host "    $localCopy" -ForegroundColor Gray }
+    $answer = Read-Host 'Digite APAGAR para confirmar'
+    if ($answer -cne 'APAGAR') {
+        Write-Host '  ✖ Cancelado. Nada foi removido.' -ForegroundColor Red
+        exit 2
+    }
+}
+
 foreach ($path in $targets) {
     if (Test-Path -LiteralPath $path) {
         Remove-Item -LiteralPath $path -Force
         Write-Step 'Atalho' 'Menu Iniciar removido'
     }
 }
+# Limpeza de instalações antigas que alteravam PATH/XRAVM13_HOME.
 $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-$entries = @($userPath -split ';' | Where-Object { $_ -and $_ -ne $InstallDir })
+$entries = @($userPath -split ';' | Where-Object { $_ -and $_ -ne $InstallDir -and $_ -ne $localCopy })
 [Environment]::SetEnvironmentVariable('Path', ($entries -join ';'), 'User')
 [Environment]::SetEnvironmentVariable('XRAVM13_HOME', $null, 'User')
-Write-Step 'PATH' 'pasta da ferramenta removida'
-Write-Step 'XRAVM13_HOME' 'variável removida'
-
-$localCopy = Join-Path $env:LOCALAPPDATA 'XRAVM13'
-if ((Test-Path -LiteralPath $localCopy) -and $localCopy -ne $InstallDir) {
-    $safeCopy = Assert-SafeToolDir $localCopy
-    Remove-Item -LiteralPath $safeCopy -Recurse -Force
-    Write-Step 'Cópia local' '%LOCALAPPDATA% removida'
-}
+Write-Step 'PATH legado' 'entradas da XRAVM13 removidas, se existiam'
+Write-Step 'XRAVM13_HOME' 'variável legada removida, se existia'
 
 if (-not $RemoveAll) {
     $delShims = ($shims | ForEach-Object { "del /q `"$_`"" }) -join ' & '
     Start-Process 'cmd.exe' -ArgumentList "/c ping 127.0.0.1 -n 3 >nul & $delShims" -WindowStyle Hidden
     Write-Step 'Comandos' 'xravm13 e xm13 removidos em instantes'
     Write-Host ''
-    Write-Host '  ✓ XRAVM13 desinstalada. A pasta continua onde estava.' -ForegroundColor Green
+    Write-Host '  ✓ XRAVM13 desinstalada. As pastas e relatórios continuam onde estavam.' -ForegroundColor Green
     Write-Host '    Para apagar tudo, inclusive relatórios: xravm13 del' -ForegroundColor DarkGray
-    return
-}
-
-if (-not $Force) {
-    Write-Host ''
-    Write-Host '  ⚠ Isto apaga TUDO, inclusive a pasta e os relatórios:' -ForegroundColor Yellow
-    Write-Host "    $InstallDir" -ForegroundColor Gray
-    $answer = Read-Host 'Digite APAGAR para confirmar'
-    if ($answer -cne 'APAGAR') { Write-Host '  ✖ Cancelado. Nada foi apagado da pasta.' -ForegroundColor Red; return }
+    exit 0
 }
 
 $InstallDir = Assert-SafeToolDir $InstallDir
+$safeLocalCopy = ''
+if ($hasLocalCopy) { $safeLocalCopy = Assert-SafeToolDir $localCopy }
 $parentDir = Split-Path -Parent $InstallDir
-$rootDocs = @('README.md', 'LICENSE', 'LEGAL.md', '.gitignore', '.gitattributes') |
-    ForEach-Object { Join-Path $parentDir $_ } |
-    Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }
+$parentLeaf = Split-Path -Leaf $parentDir
+$knownRootEntries = @('README.md', 'LICENSE', 'LEGAL.md', '.gitignore', '.gitattributes',
+    (Split-Path -Leaf $InstallDir))
+$parentEntries = @(Get-ChildItem -LiteralPath $parentDir -Force | ForEach-Object { $_.Name })
+$onlyKnownRoot = @($parentEntries | Where-Object { $knownRootEntries -notcontains $_ }).Count -eq 0
 $readmePath = Join-Path $parentDir 'README.md'
-$isRepoRoot = (Test-Path -LiteralPath $readmePath) -and
+$isRepoRoot = ($parentLeaf -match '^XRAVM13(-main)?$') -and $onlyKnownRoot -and
+    (Test-Path -LiteralPath $readmePath) -and
     ([IO.File]::ReadAllText($readmePath, [Text.Encoding]::UTF8) -match 'xravm13') -and
     (Test-Path -LiteralPath (Join-Path $parentDir 'LICENSE')) -and
     (Test-Path -LiteralPath (Join-Path $parentDir 'LEGAL.md'))
-if (-not $isRepoRoot) { $rootDocs = @() }
+$rootDocs = @()
+if ($isRepoRoot) {
+    $rootDocs = @('README.md', 'LICENSE', 'LEGAL.md', '.gitignore', '.gitattributes') |
+        ForEach-Object { Join-Path $parentDir $_ } |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }
+}
 Set-Location $env:TEMP
 $delShims = ($shims | ForEach-Object { "del /q `"$_`"" }) -join ' & '
 $delDocs = ($rootDocs | ForEach-Object { "del /q `"$_`"" }) -join ' & '
 if ($delDocs) { $delDocs = " & $delDocs" }
 $delParent = if ($rootDocs) { " & rmdir `"$parentDir`"" } else { '' }
-$cloneDir = Join-Path $HOME 'XRAVM13'
-$delClone = ''
-if ($cloneDir -ne $parentDir -and (Test-Path -LiteralPath (Join-Path $cloneDir 'XRAVM13\XRAVM13.ps1')) -and
-    (Test-Path -LiteralPath (Join-Path $cloneDir 'README.md')) -and
-    (Test-Path -LiteralPath (Join-Path $cloneDir 'LICENSE')) -and
-    (Test-Path -LiteralPath (Join-Path $cloneDir 'LEGAL.md'))) {
-    $delClone = " & rmdir /s /q `"$cloneDir`""
-}
-$cleanup = "ping 127.0.0.1 -n 3 >nul & $delShims$delDocs & rmdir /s /q `"$InstallDir`"$delParent$delClone"
+$delLocal = if ($safeLocalCopy) { " & rmdir /s /q `"$safeLocalCopy`"" } else { '' }
+$cleanup = "ping 127.0.0.1 -n 3 >nul & $delShims$delDocs & rmdir /s /q `"$InstallDir`"$delLocal$delParent"
 Start-Process 'cmd.exe' -ArgumentList "/c $cleanup" -WindowStyle Hidden
 Write-Step 'Comandos' 'xravm13 e xm13 removidos em instantes'
 Write-Step 'Pasta' 'removida em instantes'
-if ($delClone) { Write-Step 'Clone' '~/XRAVM13 removido' }
+if ($safeLocalCopy) { Write-Step 'Cópia local' '%LOCALAPPDATA%\XRAVM13 removida' }
 if ($rootDocs) { Write-Step 'Raiz' 'README, LICENSE, LEGAL e arquivos Git removidos' }
 Write-Host ''
 Write-Host '  ✓ XRAVM13 removida por completo.' -ForegroundColor Green
+exit 0

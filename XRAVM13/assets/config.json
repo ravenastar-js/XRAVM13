@@ -9,7 +9,7 @@
     "concurrency": 16,
     "ratePerSecond": 10,
     "timeoutSeconds": 10,
-    "userAgent": "XRAVM13/1.3 (OSINT; PowerShell)"
+    "userAgent": "XRAVM13/1.0.0 (OSINT; PowerShell)"
   },
   "terminal": {
     "clickableLinks": true,
@@ -28,7 +28,7 @@
       },
       "Medio": {
         "label": "Caçada",
-        "description": "1.406 sites sem duplicados, cobertura ampla em poucos minutos",
+        "description": "1.098 sondagens únicas, cobertura ampla em poucos minutos",
         "sources": [
           "xravm13",
           "fonte-1",
@@ -37,7 +37,7 @@
       },
       "Completo": {
         "label": "M13",
-        "description": "29.996 sites sem duplicados, todas as plataformas das bases",
+        "description": "29.597 sondagens únicas, todas as plataformas das bases",
         "sources": [
           "xravm13",
           "fonte-1",

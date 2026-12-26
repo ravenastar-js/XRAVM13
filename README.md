@@ -51,7 +51,7 @@ O **XRAVM13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 </h3>
 
 - <img src="https://api.iconify.design/mdi/rocket-launch.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Rápido e objetivo** - Informou o username, a consulta começa. Sem questionário, sem cadastro, sem chave de API
-- <img src="https://api.iconify.design/mdi/database-search.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Cobertura ampla** - Três modos de busca: Fast com 113, Caçada com 1.406 ou **M13 com 29.996 sites**, com as bases já dentro do pacote
+- <img src="https://api.iconify.design/mdi/database-search.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Cobertura ampla** - Três modos de busca: Fast com 113, Caçada com 1.098 ou **M13 com 29.597 sondagens únicas**, com as bases já dentro do pacote
 - <img src="https://api.iconify.design/mdi/check-decagram.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Confiança explicada** - Nada de sim/não seco: cada achado tem nota de 0 a 100 e os sinais por trás dela
 - <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Honesto com bloqueio** - Login, CAPTCHA e anti-bot viram `Blocked` inconclusivo, sem bypass
 - <img src="https://api.iconify.design/mdi/file-document-multiple.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Relatório auditável** - HTML, JSON, CSV, TXT, Markdown, trilha de auditoria e manifesto com SHA-256
@@ -64,7 +64,7 @@ O **XRAVM13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
   Recursos Principais
 </h2>
 
-- <img src="https://api.iconify.design/mdi/layers-triple.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Três modos de busca** - `Fast` com 113 sites, `Caçada` com 1.406 (padrão) e `M13` com 29.996, sem duplicados; sites NSFW só entram se você pedir
+- <img src="https://api.iconify.design/mdi/layers-triple.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Três modos de busca** - `Fast` com 113 sites, `Caçada` com 1.098 (padrão) e `M13` com 29.597 sondagens únicas, deduplicadas por método e URL de sondagem; sites NSFW só entram se você pedir
 - <img src="https://api.iconify.design/mdi/database.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Bases incluídas** - Base única `xravm13.json` exportada no pacote, pronta para uso offline
 - <img src="https://api.iconify.design/mdi/speedometer.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Paralelismo com teto de taxa** - Runspaces nativos, padrão de 16 verificações simultâneas e máx. 10 requisições por segundo
 - <img src="https://api.iconify.design/mdi/progress-check.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Barra de status ao vivo** - Spinner braille, barra `[████░░░░]`, percentual, achados, taxa por segundo e ETA, em tempo real
@@ -72,6 +72,8 @@ O **XRAVM13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 - <img src="https://api.iconify.design/mdi/source-branch.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Pivots** - Handles vinculados extraídos dos metadados públicos, para a próxima rodada de pesquisa
 - <img src="https://api.iconify.design/mdi/tune-variant.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Calibração** - `-Calibrate` testa usuário conhecido e username impossível para rebaixar falso positivo
 - <img src="https://api.iconify.design/mdi/magnify.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Dorks e domínios** - URLs de busca prontas no relatório e checagem opcional de domínios via RDAP
+- <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Retomada e diff** - Journal NDJSON gravado resultado a resultado, `-Resume` sem repetir concluídos e `-CompareTo` para comparar scans
+- <img src="https://api.iconify.design/mdi/shield-search.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Base governada** - Manifesto com contagens e SHA-256, `-ValidateDatabase`, `-RepairDatabase` com backup e headers de credencial descartados na importação
 - <img src="https://api.iconify.design/mdi/folder-cog-outline.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Organização direta** - `assets/` para dados, `src/` com um módulo por responsabilidade, configuração centralizada
 
 ---
@@ -154,9 +156,9 @@ Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`
 </h3>
 
 ```powershell
-xravm13 ravenastar                  # pergunta o modo; Enter = Caçada, 1.406 sites
+xravm13 ravenastar                  # pergunta o modo; Enter = Caçada, 1.098 sondagens
 xm13 ravenastar -Scan Fast          # 113 sites, segundos
-xm13 ravenastar -Scan M13           # 29.996 sites, cobertura total
+xm13 ravenastar -Scan M13           # 29.597 sondagens, cobertura total
 xravm13 -Help                       # ajuda completa
 ```
 
@@ -168,8 +170,8 @@ xravm13 -Help                       # ajuda completa
 | Nível | Sites | Bases | Tempo típico |
 | :--- | ---: | :--- | :--- |
 | `-Scan Fast` | 113 | Seleção principal | segundos |
-| `-Scan Caçada` | 1.406 | Base principal + expandida | poucos minutos |
-| `-Scan M13` | 29.996 | Base completa | cobertura total |
+| `-Scan Caçada` | 1.098 | Base principal + expandida | poucos minutos |
+| `-Scan M13` | 29.597 | Base completa | cobertura total |
 
 Sem `-Scan`, a ferramenta pergunta o modo e se inclui sites NSFW (adultos). Aceita também os nomes antigos `-Scan Rapido`, `-Scan Medio` e `-Scan Completo`. O nível aparece no cabeçalho da consulta e fica registrado no relatório. Quem quiser só a seleção principal usa `-Base Curada`; `-Base Tudo` usa a base completa.
 
@@ -185,14 +187,20 @@ Sem `-Scan`, a ferramenta pergunta o modo e se inclui sites NSFW (adultos). Acei
 | `xravm13 ravenastar` | Pergunta o modo e busca o username informado |
 | `xravm13 ravenastar,outro-usuario` | Vários usernames na mesma rodada |
 | `xravm13 ravenastar -NoGui` | Não abre a GUI ao final |
-| `xravm13 ravenastar -Scan M13` | Todas as 29.996 plataformas |
+| `xravm13 ravenastar -Scan M13` | Todas as 29.597 sondagens únicas |
 | `xravm13 ravenastar -Top 100` | Só os 100 primeiros sites do nível |
 | `xravm13 ravenastar -Category social` | Filtra por categoria |
 | `xravm13 ravenastar -Variants` | Testa variantes com `_`, `-` e `.` |
 | `xravm13 ravenastar -Calibrate` | Calibra achados contra usuário impossível |
 | `xravm13 ravenastar -DomainCheck` | Checa domínios `<username>.com` e afins via RDAP |
 | `xravm13 -DryRun ravenastar` | Mostra o plano, sem enviar requisição |
-| `xravm13 -SelfTest` | Autoteste offline, 9 verificações |
+| `xravm13 -SelfTest` | Autoteste offline, 28 verificações |
+| `xravm13 ravenastar -OutputDir .\reports\caso-1` | Pasta de saída escolhida; scan existente não é sobrescrito |
+| `xravm13 ravenastar -OutputDir .\reports\caso-1 -Resume` | Retoma pelo journal, sem repetir concluídos |
+| `xravm13 ravenastar -CompareTo .\reports\caso-anterior` | Gera `diff.json` e `diff.md` contra um scan anterior |
+| `xravm13 ravenastar -MaxRequests 5000` | Orçamento máximo de verificações iniciais |
+| `xravm13 -ValidateDatabase` | Audita a base offline, sem requisições |
+| `xravm13 -RepairDatabase` | Normaliza, deduplica e regenera manifesto/subconjuntos, com backup |
 | `xravm13 -Doctor` | Diagnóstico completo da instalação |
 | `xravm13 -Help` | Ajuda com todas as opções |
 
@@ -206,7 +214,7 @@ Sem `-Scan`, a ferramenta pergunta o modo e se inclui sites NSFW (adultos). Acei
 Durante o scan, a barra de status fica viva na última linha e os resultados aparecem acima dela:
 
 ```text
-⠹ [██████████████░░░░░░░░░░░░░░]  50.0%    597/1487  ✓ 23  1m04s ·   9.3/s · ETA 1m04s
+⠹ [██████████████░░░░░░░░░░░░░░]  50.0%    597/1172  ✓ 23  1m04s ·   9.3/s · ETA 1m04s
   ✓ GitHub                 Found            96%  https://github.com/ravenastar
   ◐ Hashnode               Possible         63%  https://hashnode.com/@ravenastar
   ⊘ Instagram              Blocked               https://www.instagram.com/ravenastar
@@ -224,6 +232,9 @@ Ao final, o resumo, os pivots e os relatórios clicáveis:
     ▤ ...\report.csv
     ▤ ...\report.txt
     ▤ ...\report.md
+    ▤ ...\report.ndjson
+    ▤ ...\results.ndjson
+    ▤ ...\graph.json / graph.dot
     ▤ ...\audit.jsonl
     ▤ ...\manifest.json
 ```
@@ -234,7 +245,11 @@ Ao final, o resumo, os pivots e os relatórios clicáveis:
 | `gui.hta` | GUI nativa que abre ao final: atalhos para o `report.html`, pasta e demais arquivos, achados com filtro e pivots |
 | `report.html` | Relatório visual responsivo, no design do xrav.win: topbar fixa, terminal com scan animado, SVG de digital desenhado, cards com filtro e barra de confiança |
 | `report.json` | Dados completos, para automação e reanálise |
-| `report.csv` | Planilha de resultados |
+| `report.csv` | Planilha de resultados, com fórmulas neutralizadas |
+| `report.ndjson` | Resultados completos, um JSON por linha, para automação |
+| `results.ndjson` | Journal incremental usado pela retomada |
+| `graph.json` / `graph.dot` | Grafo de pivots declarados (`rel="me"`/descrição), sem serviço externo |
+| `diff.json` / `diff.md` | Comparação com scan anterior, quando `-CompareTo` é usado |
 | `report.txt` / `report.md` | Texto puro e Markdown, para colar em qualquer lugar |
 | `audit.jsonl` | Trilha de auditoria da sessão |
 | `manifest.json` | Hashes SHA-256 e cadeia de custódia |
@@ -248,11 +263,15 @@ Os status são honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleN
   Bases e Fontes
 </h2>
 
-**Base única, `assets/databases/xravm13.json`**, já exportada dentro do pacote, sem download na instalação. Cada site guarda a origem em `source`/`sources`:
+**Base única, `assets/databases/xravm13.json`**, já exportada dentro do pacote, sem download na instalação. A base deduplica por método e URL de sondagem: são **30.025 sondagens únicas** no total, **29.597 sem NSFW** e **428 NSFW** somente com opt-in. Cada site guarda a origem em `source`/`sources`, aliases fundidos e estado de validação.
 
-| Base | Sites | Origem |
-| :--- | ---: | :--- |
-| Curada | 113 | Seleção própria, incluindo plataformas brasileiras |
+| Modo | Sem NSFW | Total com NSFW | Origem |
+| :--- | ---: | ---: | :--- |
+| Fast | 113 | 117 | Seleção própria, incluindo plataformas brasileiras |
+| Caçada | 1.098 | 1.172 | Seleção própria + bases expandidas |
+| M13 | 29.597 | 30.025 | Base completa |
+
+`assets/databases/manifest.json` registra contagens, versão da ferramenta e SHA-256 de `xravm13.json`, `rapido.json` e `medio.json`. Subconjuntos só são usados quando o hash confere; divergência faz a ferramenta voltar à base completa filtrada. Atualização externa nunca é presumida: `-UpdateDatabase` exige `-DatabaseUrl` HTTPS explícito, valida tamanho/hash/registros e cria backup antes de fundir.
 
 O mapa de manutenção está em [`XRAVM13/docs/ARCHITECTURE.md`](XRAVM13/docs/ARCHITECTURE.md).
 
@@ -287,7 +306,7 @@ XRAVM13-main.zip
 | `xravm13 : não reconhecido` | Instalador ainda não rodou ou terminal antigo | Dois cliques em `install.cmd` e abra um PowerShell novo |
 | Muitos `Blocked` | Sites com login, CAPTCHA ou anti-bot | É o comportamento honesto da ferramenta; corrobore manualmente pela URL |
 | Muitos `Error` de timeout | Rede lenta ou sites fora do ar | Aumente `-TimeoutSeconds 20` ou rode `-Scan Fast` |
-| Scan M13 demorado | 29.996 sites no teto de 10 req/s | Acompanhe o ETA na barra ou use `-RatePerSecond 20` |
+| Scan M13 demorado | 29.597 sondagens no teto de 10 req/s | Acompanhe o ETA na barra ou use `-RatePerSecond 20` |
 | Acentos quebrados no terminal | Console fora de UTF-8 | Use `run.cmd` ou rode `chcp 65001` antes |
 | Links não clicáveis | Terminal sem suporte a OSC 8 | Use Windows Terminal ou VS Code; o caminho puro continua visível |
 | `... execução de scripts foi desabilitada` | ExecutionPolicy restritiva | Use `run.cmd`/`install.cmd`, que liberam só no próprio processo |

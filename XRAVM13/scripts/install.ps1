@@ -18,17 +18,17 @@
 
   Não pede administrador, não altera a política de execução permanente
   (o shim usa -ExecutionPolicy Bypass apenas no processo dele) e não
-  baixa nada da internet, exceto se você pedir explicitamente:
-  -InstallPowerShell7 (winget, silencioso) ou -WithDatabases (bases
-  públicas).
+  baixa nada da internet, exceto se você pedir explicitamente
+  -InstallPowerShell7 (winget, silencioso). As bases já vêm no pacote;
+  -WithDatabases é aceito por compatibilidade e só valida a base incluída.
 
 .EXAMPLE
   .\scripts\install.ps1
   Instalação padrão, zero perguntas.
 
 .EXAMPLE
-  .\scripts\install.ps1 -InstallPowerShell7 -WithDatabases
-  Também instala o PowerShell 7 via winget e baixa as bases externas.
+  .\scripts\install.ps1 -InstallPowerShell7
+  Também instala o PowerShell 7 via winget.
 
 .EXAMPLE
   .\scripts\install.ps1 -CopyToLocalAppData
@@ -75,10 +75,42 @@ try {
 
     $InstallDir = $SourceDir
     if ($CopyToLocalAppData) {
-        if (-not (Test-Path -LiteralPath $InstallDir)) { New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null }
-        Get-ChildItem -LiteralPath $SourceDir -Force |
-            Where-Object { $_.Name -notin @('reports', '.xravm13-state.json', '.xravm13-install.json') } |
-            ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $InstallDir -Recurse -Force }
+        if (-not $env:LOCALAPPDATA) { throw 'LOCALAPPDATA não definido; cópia local recusada.' }
+        $InstallDir = Join-Path $env:LOCALAPPDATA 'XRAVM13'
+        if ([IO.Path]::GetFullPath($InstallDir) -ine [IO.Path]::GetFullPath($SourceDir)) {
+            if (-not (Test-Path -LiteralPath $InstallDir)) {
+                New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
+            }
+            Get-ChildItem -LiteralPath $SourceDir -Force |
+                Where-Object { $_.Name -notin @('reports', '.xravm13-state.json', '.xravm13-install.json') } |
+                ForEach-Object {
+                    if ($_.Name -eq 'assets') {
+                        $assetsDest = Join-Path $InstallDir 'assets'
+                        if (-not (Test-Path -LiteralPath $assetsDest)) {
+                            New-Item -ItemType Directory -Path $assetsDest -Force | Out-Null
+                        }
+                        Get-ChildItem -LiteralPath $_.FullName -Force | ForEach-Object {
+                            if ($_.Name -eq 'databases') {
+                                $dbDest = Join-Path $assetsDest 'databases'
+                                if (-not (Test-Path -LiteralPath $dbDest)) {
+                                    New-Item -ItemType Directory -Path $dbDest -Force | Out-Null
+                                }
+                                Get-ChildItem -LiteralPath $_.FullName -Force |
+                                    Where-Object { $_.Name -ne 'backups' } |
+                                    ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $dbDest -Recurse -Force }
+                            } else {
+                                Copy-Item -LiteralPath $_.FullName -Destination $assetsDest -Recurse -Force
+                            }
+                        }
+                    } else {
+                        Copy-Item -LiteralPath $_.FullName -Destination $InstallDir -Recurse -Force
+                    }
+                }
+            $reportsDir = Join-Path $InstallDir 'reports'
+            if (-not (Test-Path -LiteralPath $reportsDir)) {
+                New-Item -ItemType Directory -Path $reportsDir -Force | Out-Null
+            }
+        }
     }
     $MainScript = Join-Path $InstallDir 'XRAVM13.ps1'
     if (-not (Test-Path -LiteralPath $MainScript)) {
@@ -142,16 +174,6 @@ try {
             $aliasPath = Join-Path $windowsApps 'xm13.cmd'
             $shim | Set-Content -LiteralPath $aliasPath -Encoding ASCII
             Write-Step "  ✓ Comando global criado: xravm13 (apelido curto: xm13)" 'DarkGray'
-            $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-            $entries = @($userPath -split ';' | Where-Object { $_ })
-            if ($entries -notcontains $InstallDir) {
-                [Environment]::SetEnvironmentVariable('Path', (($entries + $InstallDir) -join ';'), 'User')
-                Write-Step "  ✓ Pasta da ferramenta adicionada ao PATH do usuário" 'DarkGray'
-            }
-            [Environment]::SetEnvironmentVariable('XRAVM13_HOME', $InstallDir, 'User')
-            $env:XRAVM13_HOME = $InstallDir
-            if (($env:Path -split ';') -notcontains $InstallDir) { $env:Path = "$env:Path;$InstallDir" }
-            Write-Step "  ✓ Variável global XRAVM13_HOME = $InstallDir" 'DarkGray'
         } catch {
             Write-Step "  ⚠︎ Não consegui criar o shim global ($($_.Exception.Message)). Use .\XRAVM13.ps1 na pasta." 'Yellow'
             $shimPath = ''
@@ -179,11 +201,10 @@ try {
     }
 
     if ($WithDatabases) {
-        foreach ($dbName in @('FormatB', 'FormatA', 'FormatC')) {
-            Write-Step "  Baixando e convertendo base $dbName ..." 'Cyan'
-            & $shell.Exe -NoProfile -ExecutionPolicy Bypass -File $MainScript -UpdateDatabase $dbName
-            if ($LASTEXITCODE -ne 0) { Write-Step "  ⚠︎ Base $dbName falhou (rede?). A base curada continua funcionando." 'Yellow' }
-        }
+        Write-Step '  Bases já incluídas no pacote; validando sem download...' 'Cyan'
+        & $shell.Exe -NoProfile -ExecutionPolicy Bypass -File $MainScript -ValidateDatabase -NoBootstrap -Quiet
+        if ($LASTEXITCODE -ne 0) { throw 'Validação da base incluída falhou.' }
+        Write-Step '  ✓ Base incluída validada' 'DarkGray'
     }
 
     Write-Step '  Verificando a instalação...' 'Cyan'
@@ -201,7 +222,7 @@ try {
         shortcut = $shortcutPath
         scriptSha256 = (Get-FileHash -LiteralPath $MainScript -Algorithm SHA256).Hash.ToLowerInvariant()
         sitesSha256 = (Get-FileHash -LiteralPath (Join-Path $InstallDir 'assets\databases\xravm13.json') -Algorithm SHA256).Hash.ToLowerInvariant()
-        note = 'Desinstalar: .\uninstall.ps1 (remove shim/atalho; relatórios e escopo são preservados).'
+        note = 'Desinstalar: xravm13 del (pede APAGAR e remove comandos, atalho e pasta).'
     }
     $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $InstallDir '.xravm13-install.json') -Encoding UTF8
 

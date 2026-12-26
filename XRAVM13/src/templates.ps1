@@ -86,7 +86,8 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 @keyframes ridgeIn{from{opacity:0}to{opacity:.85}}
 @keyframes draw{to{stroke-dashoffset:0}}
 
-.banner{margin:0 0 6px;font-size:clamp(5px,1.55vw,13px);line-height:1.15;letter-spacing:0;
+.banner-canvas{display:block;width:100%;max-width:620px;height:auto}
+.banner{margin:0 0 6px;font-family:ui-monospace,"Roboto Mono","Noto Sans Mono","DejaVu Sans Mono",Consolas,Menlo,monospace;font-size:clamp(5px,1.55vw,13px);line-height:1.15;letter-spacing:0;white-space:pre;
   background:linear-gradient(180deg,#5ff2bb,var(--acc) 55%,var(--acc2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 12px rgba(46,230,166,.35));overflow:hidden;white-space:pre}
@@ -265,15 +266,37 @@ footer{color:var(--mut);margin:36px 0 28px;font-size:12px;border-top:1px solid v
 .tile small{display:block;color:var(--mut);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
 .tile strong{color:var(--soft);font-size:12.5px;word-break:break-word}
 @media(max-width:899px){
-  .hero-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-main,.hero-side{min-width:0;max-width:100%}
   .hero-side{flex-direction:row;justify-content:center;flex-wrap:wrap}
   .hero-side .trace{height:120px}
 }
-@media(max-width:560px){.live{display:none}.terminal-title{margin-left:0}}
-@media(max-width:480px){
-  .terminal-body{padding:16px}.terminal-title{margin-left:0;text-align:right}
+@media(max-width:640px){
+  .wrap{padding-inline:12px}
+  .hero{padding:18px 0 14px}
+  .terminal-body{padding:16px 14px;gap:10px}
+  .terminal-title{margin-left:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .terminal-body{container-type:inline-size}
+  .banner{display:block;width:100%;max-width:100%;overflow:hidden;letter-spacing:0;font-size:min(13px,calc((100vw - 52px)/44));font-size:min(13px,2.25cqw)}
+  .hero-title{font-size:clamp(1.45rem,7vw,2rem);overflow-wrap:anywhere}
+  .hero-desc{font-size:13px;line-height:1.55}
+  .chips{gap:6px}.chip{font-size:11px;padding:3px 10px}
+  .hero-side{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:8px 16px;padding:12px}
+  .hero-side .trace{height:92px}
+  .ring-wrap{width:88px;height:88px}.ring{width:88px;height:88px}
+  .side-label{grid-column:1/-1}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+  .stat{padding:12px}.stat b{font-size:22px}
+  .meta-tiles{grid-template-columns:1fr;gap:8px;margin-top:12px}
+  .toolbar{padding:10px;gap:6px}
+  .filter{padding:6px 12px;font-size:12px}
+  .search{flex:1 1 100%;order:10;padding:8px 14px}
+  .sort{padding:6px 10px;font-size:12px}
   .card{padding:14px}.avatar{width:44px;height:44px}
+  .cardstats{flex-wrap:wrap;gap:8px 14px}
+  .top{flex-wrap:wrap}
 }
+@media(max-width:560px){.live{display:none}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}
@@ -317,7 +340,7 @@ __GLYPHS__
       <div class="terminal-body">
         <div class="hero-grid">
           <div class="hero-main">
-            <pre class="banner" aria-hidden="true">__BANNER__</pre>
+            <div class="banner" aria-hidden="true">__BANNER__</div>
             <p class="t-line"><span class="t-prompt">xravm13@recon:~$</span><span>scan __USERNAMES__</span></p>
             <h1 class="hero-title">Rastro de <span class="accent">__TITLE__</span></h1>
             <svg class="underline" viewBox="0 0 440 8" preserveAspectRatio="none" aria-hidden="true">
@@ -510,13 +533,62 @@ var shell = new ActiveXObject("WScript.Shell");
 var fso = new ActiveXObject("Scripting.FileSystemObject");
 
 /**
+ * ✕ Escapa texto externo para HTML/HTA.
+ * @param {*} value Valor qualquer.
+ * @returns {string} Texto seguro para innerHTML.
+ */
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/**
+ * ⚿ Só abre URL HTTP/HTTPS ou caminho local conhecido da GUI.
+ * @param {string} target URL ou caminho.
+ * @returns {boolean} Se o alvo é aceitável.
+ */
+function safeTarget(target) {
+  return /^https?:\/\//i.test(target) || target === DATA.folder;
+}
+
+/**
  * ➜ Abre um caminho local ou URL com o programa padrão do Windows.
  * @param {string} target Caminho ou URL.
  * @returns {void}
  */
 function openTarget(target) {
-  try { shell.Run('explorer.exe "' + target + '"', 1, false); }
-  catch (e) { try { shell.Run('"' + target + '"', 1, false); } catch (e2) {} }
+  if (!safeTarget(target)) { return; }
+  var quoted = '"' + String(target).replace(/"/g, "") + '"';
+  try { shell.Run("explorer.exe " + quoted, 1, false); }
+  catch (e) { try { shell.Run(quoted, 1, false); } catch (e2) {} }
+}
+
+/**
+ * ▤ Abre o resultado pelo índice, sem interpolar URL em onclick.
+ * @param {number} index Índice em DATA.results.
+ * @returns {void}
+ */
+function openResult(index) {
+  if (DATA.results[index]) { openTarget(DATA.results[index].url); }
+}
+
+/**
+ * ⎇ Copia pivot pelo índice, sem interpolar handle em onclick.
+ * @param {number} index Índice em DATA.pivots.
+ * @returns {void}
+ */
+function copyPivot(index) {
+  if (DATA.pivots[index] != null) { copyText(DATA.pivots[index]); }
+}
+
+/**
+ * ▤ Abre arquivo pelo índice, sem interpolar nome em onclick.
+ * @param {number} index Índice em DATA.files.
+ * @returns {void}
+ */
+function openListedFile(index) {
+  if (DATA.files[index]) { openFile(DATA.files[index]); }
 }
 window.onerror = function () { return true; };
 
@@ -526,7 +598,11 @@ window.onerror = function () { return true; };
  * @returns {void}
  */
 function openFile(name) {
-  openTarget(fso.BuildPath(DATA.folder, name));
+  if (!/^[A-Za-z0-9._-]+$/.test(name)) { return; }
+  var path = fso.BuildPath(DATA.folder, name);
+  var quoted = '"' + String(path).replace(/"/g, "") + '"';
+  try { shell.Run("explorer.exe " + quoted, 1, false); }
+  catch (e) { try { shell.Run(quoted, 1, false); } catch (e2) {} }
 }
 
 /**
@@ -547,29 +623,29 @@ function render() {
   window.resizeTo(1220, 860);
   window.moveTo((screen.width - 1220) / 2, (screen.height - 860) / 2);
   document.getElementById("context").innerHTML =
-    "@" + DATA.usernames.join(", @") + " &middot; scan " + DATA.scan +
-    " &middot; " + DATA.sitesChecked + " sites &middot; " + DATA.generatedAt +
-    " &middot; caso " + DATA.caseId;
+    "@" + esc(DATA.usernames.join(", @")) + " &middot; scan " + esc(DATA.scan) +
+    " &middot; " + esc(DATA.sitesChecked) + " sites &middot; " + esc(DATA.generatedAt) +
+    " &middot; caso " + esc(DATA.caseId);
   var names = ["Found", "Possible", "Blocked", "Inconclusive", "NotFound", "Error"];
   var classes = ["", "amber", "pink", "", "", ""];
   var cards = "";
   for (var i = 0; i < names.length; i++) {
-    cards += "<td class='card " + classes[i] + "'><b>" + DATA.counts[names[i]] +
+    cards += "<td class='card " + classes[i] + "'><b>" + esc(DATA.counts[names[i]] || 0) +
       "</b><span>" + names[i].toUpperCase() + "</span></td>";
   }
   document.getElementById("cards").innerHTML = "<table class='cards'><tr>" + cards + "</tr></table>";
   renderRows("achados");
   var pivots = "";
   for (var p = 0; p < DATA.pivots.length; p++) {
-    pivots += "<span class='pivot' onclick=\"copyText('" + DATA.pivots[p] + "')\">⎇ " +
-      DATA.pivots[p] + "</span>";
+    pivots += "<span class='pivot' onclick='copyPivot(" + p + ")'>⎇ " +
+      esc(DATA.pivots[p]) + "</span>";
   }
   document.getElementById("pivots").innerHTML =
     pivots || "<span class='muted'>nenhum pivot encontrado</span>";
   var files = "";
   for (var f = 0; f < DATA.files.length; f++) {
-    files += "<a href='#' onclick=\"openFile('" + DATA.files[f] + "'); return false;\">▤ " +
-      DATA.files[f] + "</a>";
+    files += "<a href='#' onclick='openListedFile(" + f + "); return false;'>▤ " +
+      esc(DATA.files[f]) + "</a>";
   }
   document.getElementById("files").innerHTML = files;
 }
@@ -594,10 +670,10 @@ function renderRows(filter) {
       filter === status;
     if (!ok) { continue; }
     shown++;
-    html += "<tr><td>" + r.site + "<br><span class='muted'>@" + r.username +
-      " &middot; " + r.category + "</span></td>" +
-      "<td><span class='badge " + status + "'>" + r.status + " " + r.confidence + "%</span></td>" +
-      "<td><a href='#' onclick=\"openTarget('" + r.url + "'); return false;\">" + r.url + "</a></td></tr>";
+    html += "<tr><td>" + esc(r.site) + "<br><span class='muted'>@" + esc(r.username) +
+      " &middot; " + esc(r.category) + "</span></td>" +
+      "<td><span class='badge " + esc(status) + "'>" + esc(r.status) + " " + esc(r.confidence) + "%</span></td>" +
+      "<td><a href='#' onclick='openResult(" + i + "); return false;'>" + esc(r.url) + "</a></td></tr>";
   }
   html += "</table>";
   document.getElementById("rows").innerHTML =

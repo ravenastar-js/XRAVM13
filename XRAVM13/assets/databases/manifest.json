@@ -1,0 +1,77 @@
+{
+  "schema": "xravm13-database-manifest/1",
+  "generatedAt": "2026-12-26T15:50:09.6003321Z",
+  "toolVersion": "1.0.0",
+  "counts": {
+    "all": {
+      "total": 30025,
+      "nonNsfw": 29597,
+      "nsfw": 428
+    },
+    "fast": {
+      "total": 117,
+      "nonNsfw": 113,
+      "nsfw": 4
+    },
+    "cacada": {
+      "total": 1172,
+      "nonNsfw": 1098,
+      "nsfw": 74
+    },
+    "m13": {
+      "total": 30025,
+      "nonNsfw": 29597,
+      "nsfw": 428
+    }
+  },
+  "sources": [
+    {
+      "name": "fonte-1",
+      "sites": 394
+    },
+    {
+      "name": "fonte-2",
+      "sites": 566
+    },
+    {
+      "name": "fonte-3",
+      "sites": 28475
+    },
+    {
+      "name": "fonte-4",
+      "sites": 485
+    },
+    {
+      "name": "xravm13",
+      "sites": 105
+    }
+  ],
+  "files": {
+    "xravm13.json": {
+      "sha256": "36c723fc9db1372465558c4a5390affc07180f72c1468694a4f2fb46c54bb667",
+      "bytes": 21290488,
+      "total": 30025,
+      "nonNsfw": 29597,
+      "nsfw": 428
+    },
+    "rapido.json": {
+      "sha256": "42959998ec93a8c5f5390bb684ce59ce0417ee65d9fb889cac5a895109a223e4",
+      "bytes": 61169,
+      "total": 117,
+      "nonNsfw": 113,
+      "nsfw": 4
+    },
+    "medio.json": {
+      "sha256": "39972f68bb0523eed29c90b1e63dd03fea10adaf5e660709aa0460a5703245a3",
+      "bytes": 644005,
+      "total": 1172,
+      "nonNsfw": 1098,
+      "nsfw": 74
+    }
+  },
+  "lastUpdate": {
+    "source": "repair",
+    "sourceUrl": "xravm13.json",
+    "sourceSha256": "166f7b1c9f5f3b4c50391125522a7f5b53a545b90d25c7dfd225d9f440173c74"
+  }
+}

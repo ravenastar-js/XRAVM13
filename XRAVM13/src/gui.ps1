@@ -9,10 +9,12 @@
 #>
 function New-ReportGui {
     param($Results, $Meta, [string]$OutDir, $Written)
-    $hits = @($Results | Where-Object { $_.status -in @('Found', 'Possible', 'Blocked', 'Inconclusive') } |
-        Sort-Object @{ Expression = 'confidence'; Descending = $true })
-    $pivots = @($Results | ForEach-Object { @($_.linkedHandles) } |
-        Where-Object { $_ } | Sort-Object -Unique)
+    $hits = @(Get-SortedResults $Results | Where-Object {
+        $_.status -in @('Found', 'Possible', 'Blocked', 'Inconclusive', 'Error', 'Invalid') } |
+        Select-Object -First 2000)
+    $pivots = @($Results | Where-Object { $_.status -in @('Found', 'Possible') } |
+        ForEach-Object { @($_.pivotDetails) } | Where-Object { $_ } |
+        ForEach-Object { "$($_.platform):$($_.handle)" } | Sort-Object -Unique)
     $data = [ordered]@{
         usernames = @($Meta.usernames)
         scan = [string]$Meta.parameters.scan
@@ -30,7 +32,9 @@ function New-ReportGui {
             }
         })
     }
-    $json = ($data | ConvertTo-Json -Depth 6 -Compress).Replace('<', '\u003c').Replace('>', '\u003e')
+    $json = ($data | ConvertTo-Json -Depth 6 -Compress).
+        Replace('&', '\u0026').Replace('<', '\u003c').Replace('>', '\u003e').
+        Replace([string][char]0x2028, '\u2028').Replace([string][char]0x2029, '\u2029')
     $html = Get-GuiTemplate
     $html = $html.Replace('__FINGERPRINT__', (Get-FingerprintSvg))
     foreach ($name in @('search', 'folder', 'markdown', 'code', 'table', 'copy', 'close')) {
@@ -38,7 +42,7 @@ function New-ReportGui {
     }
     $html = $html.Replace('__XRAVM13_DATA__', $json)
     $path = Join-Path $OutDir 'gui.hta'
-    [IO.File]::WriteAllText($path, $html, (New-Object Text.UTF8Encoding($false)))
+    [void](Write-TextAtomic $path $html)
     return $path
 }
 

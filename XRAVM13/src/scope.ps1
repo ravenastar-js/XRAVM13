@@ -50,6 +50,27 @@ function Read-Scope {
             [Globalization.DateTimeStyles]::RoundtripKind)
     }
     if ($expires -lt (Get-Date)) { throw "Escopo expirado em $($scope.expiresAt). Renove a autorização." }
+    $allowedNames = @((Get-Prop $scope 'allowedUsernames' @()) |
+        ForEach-Object { ([string]$_).Trim() } | Where-Object { $_ })
+    if ($allowedNames.Count -eq 0) { throw "Escopo incompleto: allowedUsernames vazio em $Path" }
+    foreach ($allowedName in $allowedNames) {
+        if ($allowedName -ne '*' -and $allowedName -notmatch '^[A-Za-z0-9][A-Za-z0-9\._\-]{0,63}$') {
+            throw "Escopo inválido: username permitido fora do formato suportado: $allowedName"
+        }
+    }
+    foreach ($numericField in @('maxRatePerSecond', 'maxConcurrency')) {
+        $numericValue = Get-Prop $scope $numericField $null
+        if ($null -ne $numericValue) {
+            $parsed = ConvertTo-NumberOrDefault $numericValue -1
+            if ($parsed -lt 1 -or $parsed -gt 1000) {
+                throw "Escopo inválido: $numericField deve ser número entre 1 e 1000"
+            }
+        }
+    }
+    $nsfwValue = Get-Prop $scope 'includeNsfw' $false
+    if ($nsfwValue -is [string] -and $nsfwValue -notmatch '^(?i:true|false)$') {
+        throw 'Escopo inválido: includeNsfw deve ser true ou false (booleano JSON)'
+    }
     $scope | Add-Member -NotePropertyName _path -NotePropertyValue (Resolve-Path -LiteralPath $Path).Path -Force
     $scope | Add-Member -NotePropertyName _sha256 -NotePropertyValue `
         (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() -Force
@@ -65,8 +86,7 @@ function New-AutoScope {
     if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path $OutDir -Force | Out-Null }
     $path = Join-Path $OutDir 'scope-session.json'
     $operator = $AuthorizedBy
-    if (-not $operator) { $operator = $env:USERNAME }
-    if (-not $operator) { $operator = [Environment]::UserName }
+    if (-not $operator) { $operator = 'operador local' }
     $doc = [ordered]@{
         schema = 'xravm13-scope/1'; caseId = "sessão-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
         purpose = $Purpose
@@ -103,35 +123,67 @@ function Select-Sites {
     $selected = @($Sites)
     if ($Category) {
         $cats = @($Category -join ',' -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
-        $selected = @($selected | Where-Object { $cats -contains $_.category })
+        $selected = @($selected | Where-Object { $cats -contains ([string]$_.category).ToLowerInvariant() })
     }
     if ($ExcludeCategory) {
         $cats = @($ExcludeCategory -join ',' -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
-        $selected = @($selected | Where-Object { $cats -notcontains $_.category })
+        $selected = @($selected | Where-Object { $cats -notcontains ([string]$_.category).ToLowerInvariant() })
     }
     if ($Site) {
         $names = @($Site -join ',' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
-        $selected = @($selected | Where-Object {
-            $n = $_.name; @($names | Where-Object { $n -ilike "*$_*" }).Count -gt 0 })
+        $filtered = @()
+        foreach ($site in $selected) {
+            $labels = @($site.name) + @($site.aliases)
+            $match = $false
+            foreach ($needle in $names) {
+                foreach ($label in $labels) {
+                    if ($label.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                        $match = $true; break
+                    }
+                }
+                if ($match) { break }
+            }
+            if ($match) { $filtered += $site }
+        }
+        $selected = @($filtered)
     }
     if ($ExcludeSite) {
         $names = @($ExcludeSite -join ',' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
-        $selected = @($selected | Where-Object {
-            $n = $_.name; @($names | Where-Object { $n -ilike "*$_*" }).Count -eq 0 })
+        $filtered = @()
+        foreach ($site in $selected) {
+            $labels = @($site.name) + @($site.aliases)
+            $match = $false
+            foreach ($needle in $names) {
+                foreach ($label in $labels) {
+                    if ($label.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                        $match = $true; break
+                    }
+                }
+                if ($match) { break }
+            }
+            if (-not $match) { $filtered += $site }
+        }
+        $selected = @($filtered)
     }
     $scopeCats = @((Get-Prop $Scope 'allowedCategories' @()) | ForEach-Object { ([string]$_).ToLowerInvariant() })
     if ($scopeCats.Count -gt 0) {
-        $selected = @($selected | Where-Object { $scopeCats -contains $_.category })
+        $selected = @($selected | Where-Object { $scopeCats -contains ([string]$_.category).ToLowerInvariant() })
     }
     $scopeSites = @((Get-Prop $Scope 'allowedSites' @()) | ForEach-Object { [string]$_ })
     if ($scopeSites.Count -gt 0) {
-        $selected = @($selected | Where-Object { $scopeSites -contains $_.name })
+        $selected = @($selected | Where-Object {
+            $scopeSites -contains $_.name -or
+            @($_.aliases | Where-Object { $scopeSites -contains $_ }).Count -gt 0 })
     }
     $deny = @((Get-Prop $Scope 'denySites' @()) | ForEach-Object { [string]$_ })
     if ($deny.Count -gt 0) {
-        $selected = @($selected | Where-Object { $deny -notcontains $_.name })
+        $selected = @($selected | Where-Object {
+            $deny -notcontains $_.name -and
+            @($_.aliases | Where-Object { $deny -contains $_ }).Count -eq 0 })
     }
-    $nsfwAllowed = $IncludeNsfw -and [bool](Get-Prop $Scope 'includeNsfw' $false)
+    $nsfwAllowed = $IncludeNsfw -and
+        ($null -eq $Scope -or
+         (ConvertTo-BoolStrict (Get-Prop $Scope 'includeNsfw' $false) $false))
     if (-not $nsfwAllowed) {
         $selected = @($selected | Where-Object { -not $_.nsfw })
     }

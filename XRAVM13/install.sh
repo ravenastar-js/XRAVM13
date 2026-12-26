@@ -12,7 +12,11 @@ if ! command -v pwsh >/dev/null 2>&1; then
 fi
 mkdir -p "$DEST" "$BIN"
 if [ "$SRC" != "$DEST" ]; then
-  cp -a "$SRC"/. "$DEST"/
+  # Atualiza código/dados sem apagar relatórios nem estado da instalação.
+  tar --exclude='./reports' --exclude='./.xravm13-state.json' \
+      --exclude='./.xravm13-install.json' --exclude='./assets/databases/backups' \
+      -cf - -C "$SRC" . | tar -xf - -C "$DEST"
+  mkdir -p "$DEST/reports"
 fi
 chmod +x "$DEST"/xravm13 "$DEST"/xm13 "$DEST"/run.sh "$DEST"/install.sh "$DEST"/uninstall.sh 2>/dev/null || true
 ln -sf "$DEST/xravm13" "$BIN/xravm13"
@@ -22,5 +26,5 @@ case ":$PATH:" in
   *":$BIN:"*) ;;
   *) printf '  ⚠ Adicione ao PATH: export PATH="$HOME/.local/bin:$PATH"\n' ;;
 esac
-printf '  ✓ XRAVM13_HOME......... %s\n' "$DEST"
+printf '  ✓ Pasta................ %s\n' "$DEST"
 printf '\033[32m  ✓ Instalação concluída. Rode: xravm13 ravenastar\033[0m\n'

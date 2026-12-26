@@ -33,22 +33,83 @@ function Invoke-SelfTest {
            Mock = @{ status = 404; body = 'no such user' }; Expect = 'NotFound' },
         @{ Name = '200 genérico sem sinais = Inconclusive'; Check = 'status_code'
            Mock = @{ status = 200; body = '<title>Home</title>' }; Expect = 'Inconclusive' }
+
+        @{ Name = '200 + título, captcha genérico no rodapé = Found'; Check = 'status_code'
+           Mock = @{ status = 200; body = '<title>ravenastar - GitHub</title><footer>captcha cloudflare</footer>' }; Expect = 'Found' },
+        @{ Name = 'Client Challenge = Blocked'; Check = 'status_code'
+           Mock = @{ status = 200; body = '<title>Client Challenge</title>' }; Expect = 'Blocked' },
+        @{ Name = '429 = Blocked retomável'; Check = 'status_code'
+           Mock = @{ status = 429; body = 'too many requests'; retryAfterSeconds = 2 }
+           Expect = 'Blocked'; ExpectRetryable = $true },
+        @{ Name = '503 = Error retomável'; Check = 'status_code'
+           Mock = @{ status = 503; body = 'maintenance' }
+           Expect = 'Error'; ExpectRetryable = $true },
+        @{ Name = 'presença + ausência = Possible com teto'; Check = 'message'
+           Presence = @('member since'); Absence = @('user not found')
+           Mock = @{ status = 200; body = 'member since 2020 user not found' }; Expect = 'Possible' },
+        @{ Name = 'canonical exato + título = Found'; Check = 'status_code'
+           Mock = @{ status = 200; body = '<title>@ravenastar</title><link href="https://example.com/@ravenastar" rel="canonical">' }; Expect = 'Found' },
+        @{ Name = 'metadados fora de ordem + pivot estruturado'; Check = 'message'
+           Presence = @('member since')
+           Mock = @{ status = 200; body = '<meta content="ravenastar profile" property="og:title"><meta content="https://example.com/a.png" property="og:image">member since <a rel="me" href="https://github.com/outra-pessoa">gh</a> <a href="https://github.com/login">login</a>' }
+           Expect = 'Found'; ExpectPivot = 'outra-pessoa' },
+        @{ Name = 'URL local recusada sem requisição'; Check = 'status_code'
+           Url = 'http://127.0.0.1/{username}'
+           Mock = @{ status = 200; body = '<title>ravenastar</title>' }; Expect = 'Invalid' },
+        @{ Name = 'redirect para home = PossibleNotFound'; Check = 'status_code'
+           Mock = @{ status = 302; body = ''; finalUrl = 'https://example.com/' }
+           Expect = 'PossibleNotFound' },
+        @{ Name = 'redirect mantendo username = Possible'; Check = 'status_code'
+           Mock = @{ status = 302; body = ''; finalUrl = 'https://example.com/users/ravenastar' }
+           Expect = 'Possible' },
+        @{ Name = 'response_url 200 sem evidência = Possible com teto'; Check = 'response_url'
+           Mock = @{ status = 200; body = '<title>Home</title>' }; Expect = 'Possible' },
+        @{ Name = 'proteção conhecida limita Found fraco'; Check = 'status_code'
+           Protection = 'cloudflare'
+           Mock = @{ status = 200; body = '<title>ravenastar</title>' }; Expect = 'Possible' }
     )
     $passed = 0
     foreach ($case in $cases) {
+        $siteUrl = if ($case.Url) { $case.Url } else { 'https://example.com/{username}' }
         $site = New-SiteRecord -Name 'SelfTestSite' -Category 'test' `
-            -Url 'https://example.com/{username}' -Check $case.Check `
-            -Presence @($case.Presence) -Absence @($case.Absence)
+            -Url $siteUrl -Check $case.Check `
+            -Presence @($case.Presence) -Absence @($case.Absence) `
+            -Protection ([string]$case.Protection)
         $mockJson = $case.Mock | ConvertTo-Json -Compress
         $r = & $script:Worker ($site | ConvertTo-Json -Compress -Depth 6) 'ravenastar' 5 'selftest' '' $false $mockJson
         $ok = ($r.status -eq $case.Expect)
+        if ($null -ne $case.ExpectRetryable) {
+            $ok = $ok -and ([bool]$r.retryable -eq [bool]$case.ExpectRetryable)
+        }
+        if ($case.ExpectPivot) {
+            $ok = $ok -and (@($r.linkedHandles) -contains $case.ExpectPivot) -and
+                (@($r.pivotDetails).Count -gt 0)
+        }
         if ($ok) { $passed++ }
         $mark = if ($ok) { '✓ ' } else { '[FALHA]' }
         Write-C "  $mark $($case.Name) -> $($r.status) $($r.confidence)%" $(if ($ok) { 'Green' } else { 'Red' })
     }
+    $unitCases = @(
+        @{ Name = 'CSV neutraliza fórmula'; Ok = ((ConvertTo-CsvSafeText '=2+2') -eq "'=2+2") },
+        @{ Name = 'Markdown escapa pipe'; Ok = ((ConvertTo-MarkdownSafe 'a|b') -eq 'a\|b') },
+        @{ Name = 'URL privada recusada'; Ok = (-not (Test-SafePublicUrl 'http://192.168.0.1/{username}').Ok) },
+        @{ Name = 'URL pública aceita'; Ok = (Test-SafePublicUrl 'https://example.com/{username}').Ok },
+        @{ Name = 'GUI escapa dados externos'; Ok = ((Get-GuiTemplate) -match 'function esc') },
+        @{ Name = 'HTML mantém template original'; Ok = ((Get-ReportTemplate) -match '__CARDS__' -and (Get-ReportTemplate) -notmatch '__OMITTED__') }
+    )
+    $duplicateA = Normalize-SiteRecord (New-SiteRecord -Name 'A' -Url 'https://example.com/{username}' -Check 'message' -Presence @('member'))
+    $duplicateB = Normalize-SiteRecord (New-SiteRecord -Name 'B' -Url 'https://example.com/{username}/' -Check 'status_code')
+    $deduped = Dedupe-SiteRecords @($duplicateA, $duplicateB)
+    $unitCases += @{ Name = 'dedupe por URL de sondagem'; Ok = (@($deduped.Sites).Count -eq 1 -and $deduped.DuplicateCount -eq 1) }
+    foreach ($unit in $unitCases) {
+        if ($unit.Ok) { $passed++ }
+        $mark = if ($unit.Ok) { '✓ ' } else { '[FALHA]' }
+        Write-C "  $mark $($unit.Name)" $(if ($unit.Ok) { 'Green' } else { 'Red' })
+    }
+    $totalCases = $cases.Count + $unitCases.Count
     Write-Host ''
-    Write-C "  Resultado: $passed/$($cases.Count) testes aprovados." $(if ($passed -eq $cases.Count) { 'Green' } else { 'Red' })
-    if ($passed -ne $cases.Count) { exit 1 }
+    Write-C "  Resultado: $passed/$totalCases testes aprovados." $(if ($passed -eq $totalCases) { 'Green' } else { 'Red' })
+    if ($passed -ne $totalCases) { exit 1 }
 }
 
 <#
@@ -112,6 +173,33 @@ function Invoke-Bootstrap {
     }
 
 
+    $manifest = Get-DatabaseManifest
+    if ($manifest -and $manifest.files) {
+        $manifestOk = $true; $manifestDetail = 'hashes dos arquivos conferem'
+        foreach ($name in @('xravm13.json', 'rapido.json', 'medio.json')) {
+            $entry = Get-Prop $manifest.files $name $null
+            $filePath = Join-Path $script:DatabasesDir $name
+            if (-not $entry -or -not (Test-Path -LiteralPath $filePath) -or
+                (Get-FileSha256 $filePath) -ne [string]$entry.sha256) {
+                $manifestOk = $false; $manifestDetail = "$name diverge do manifesto"
+            }
+        }
+        & $addCheck 'Manifesto da base' $manifestOk $manifestDetail
+        if ($manifest.counts) {
+            & $addCheck 'Contagens' $true `
+                "Fast $($manifest.counts.fast.nonNsfw) · Caçada $($manifest.counts.cacada.nonNsfw) · M13 $($manifest.counts.m13.nonNsfw) sem NSFW"
+        }
+    } else {
+        & $addCheck 'Manifesto da base' $false 'manifest.json ausente; rode -RepairDatabase'
+    }
+    try {
+        $probePath = Join-Path (Join-Path $script:ScriptDir 'reports') '.xravm13-write-test.tmp'
+        [IO.File]::WriteAllText($probePath, 'ok')
+        Remove-Item -LiteralPath $probePath -Force
+        & $addCheck 'Relatórios graváveis' $true 'reports aceita escrita'
+    } catch {
+        & $addCheck 'Relatórios graváveis' $false $_.Exception.Message
+    }
     $pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue
     & $addCheck 'PowerShell 7' $true `
         $(if ($pwshCmd) { 'pwsh detectado' } else { 'opcional, não instalado' })

@@ -13,7 +13,7 @@ abaixo; o resto se adapta sozinho.
 | Símbolos e ícones | `assets/symbols.json`, `assets/glifo.json`, `assets/fingerprint.json` |
 | Velocidade padrão | `assets/config.json` → `defaults` |
 | Níveis de scan | `assets/config.json` → `scan` |
-| Base de sites | `assets/databases/xravm13.json` |
+| Base de sites | `assets/databases/xravm13.json` + `manifest.json` gerado |
 | Detecção e pontuação | `src/worker.ps1` |
 | Relatórios | `src/reports.ps1`, modelo em `src/templates.ps1` |
 | GUI | `src/gui.ps1`, modelo em `src/templates.ps1` |
@@ -48,6 +48,23 @@ XRAVM13/
 ## Fluxo
 
 1. `xravm13`/`xm13` chama `XRAVM13.ps1`, que lê `assets/config.json` e carrega `src/`.
-2. Informado o username, a consulta começa: seleção de sites, verificações em
-   paralelo, relatórios em `reports/<username>_<data-hora>/`.
-3. Ao final, a GUI abre no Windows; o `report.html` é o relatório completo.
+2. Informado o username, a consulta começa: seleção de sites, scheduler com
+   janela limitada, teto global de taxa, teto por host e retry somente para
+   falha transitória.
+3. Cada resultado concluído é anexado ao journal `results.ndjson`; `-Resume`
+   valida o fingerprint do scan e não repete verificações concluídas.
+4. Relatórios completos vão para `reports/<username>_<data-hora>/`; HTML é
+   limitado aos resultados relevantes, JSON/NDJSON/CSV preservam tudo.
+5. Ao final, a GUI abre no Windows; o `report.html` é o relatório visual.
+
+## Base e evidência
+
+- Dedupe por método + URL de sondagem + payload, fundindo fontes, aliases e
+  marcadores sem apagar a proveniência.
+- `manifest.json` guarda contagens e SHA-256; subconjunto divergente não é
+  confiável e a leitura volta à base completa filtrada.
+- Headers de credencial/impersonação são descartados na normalização e de
+  novo no worker. Cookies ficam desligados.
+- Confiança tem tetos por tipo de evidência: status/redirect isolado não vira
+  `Found`; presença + ausência vira `Possible`; bloqueio é inconclusivo.
+- Pivots só vêm de `rel="me"` ou descrição pública, nunca de navegação/rodapé.
