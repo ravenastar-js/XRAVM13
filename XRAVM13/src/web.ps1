@@ -17,25 +17,46 @@ function Start-WebInterface {
     $page = @'
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XRAVM13</title><style>
-body{background:#04140a;color:#c8ffd8;font-family:Consolas,monospace;margin:0;padding:24px}
-.card{max-width:560px;margin:40px auto;border:1px solid #1f7a45;border-radius:16px;padding:28px;background:#061f10}
-h1{color:#6effa8;margin:0 0 6px}label{display:block;margin:16px 0 6px;color:#8fe6ae}
-input,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #1f7a45;background:#04140a;color:#c8ffd8;font:inherit}
-button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;background:#6effa8;color:#04140a;font:inherit;font-weight:bold;cursor:pointer}
+<title>XRAVM13 · OSINT por username</title><style>
+*{box-sizing:border-box}body{background:#020a05;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',monospace;margin:0;padding:20px;background-image:radial-gradient(900px 500px at 50% -10%,#0a2e18 0%,#020a05 60%)}
+.wrap{max-width:640px;margin:24px auto}
+.term{border:1px solid #1f7a45;border-radius:18px;background:#04140acc;box-shadow:0 0 40px #6effa822;overflow:hidden}
+.bar-top{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #1f7a4555;background:#061f10}
+.dot{width:12px;height:12px;border-radius:50%}.r{background:#ff6e6e}.y{background:#ffd76e}.g{background:#6effa8}
+.bar-top span{color:#8fe6ae;font-size:13px;margin-left:8px}
+.body{padding:26px}
+h1{color:#6effa8;margin:0;font-size:34px;letter-spacing:2px;text-shadow:0 0 18px #6effa866}
+.sub{color:#8fe6ae;margin:6px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1px solid #1f7a45;border-radius:999px;padding:5px 12px;font-size:13px;color:#c8ffd8;background:#061f10}
+.chip b{color:#6effa8}
+label{display:block;margin:16px 0 6px;color:#8fe6ae}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit}
+input:focus,select:focus{outline:2px solid #6effa8}
+.check{display:flex;align-items:center;gap:10px}.check input{width:auto}
+button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:10px;background:#6effa8;color:#04140a;font:inherit;font-weight:bold;cursor:pointer}
+button svg{vertical-align:-3px;margin-right:8px}
+#stop{background:#ff6e6e;display:none}
 #status{margin-top:16px;color:#8fe6ae;min-height:1.2em;display:flex;align-items:center;gap:10px}
 .spinner{width:18px;height:18px;border:3px solid #1f7a45;border-top-color:#6effa8;border-radius:50%;animation:spin .8s linear infinite;display:none;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{height:6px;border-radius:3px;background:#0a2e18;margin-top:12px;overflow:hidden;display:none}
 .bar i{display:block;height:100%;width:40%;background:#6effa8;border-radius:3px;animation:slide 1.2s ease-in-out infinite alternate}
 @keyframes slide{from{margin-left:0}to{margin-left:60%}}
-button svg{vertical-align:-3px;margin-right:8px}
-</style></head><body><div class="card">
-<h1>⌕ XRAVM13</h1><div>OSINT por username · somente localhost</div>
+.foot{text-align:center;color:#4d7a5c;font-size:12px;margin-top:16px}
+</style></head><body><div class="wrap"><div class="term">
+<div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local</span></div>
+<div class="body">
+<h1>⌕ XRAVM13</h1><div class="sub">OSINT por username · somente localhost · superfícies públicas</div>
+<div class="chips"><span class="chip">Fast <b>113</b></span><span class="chip">Caçada <b>1.098</b></span><span class="chip">M13 <b>29.597</b></span><span class="chip">versão <b>1.0.0</b></span></div>
 <label>Username</label><input id="u" placeholder="ravenastar" autocomplete="off">
 <label>Modo</label><select id="scan"><option>Fast</option><option selected>Caçada</option><option>M13</option></select>
-<label><input type="checkbox" id="nsfw" style="width:auto"> Incluir NSFW</label>
-<button id="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3a6.5 6.5 0 0 1 5.13 10.53l4.87 4.87-1.41 1.41-4.87-4.87A6.5 6.5 0 1 1 9.5 3m0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg>Buscar</button><button id="stop" style="display:none;background:#ff6e6e"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>Cancelar</button><div class="bar" id="bar"><i></i></div><div id="status"><span class="spinner" id="spin"></span><span id="msg"></span></div></div>
+<label class="check"><input type="checkbox" id="nsfw"> Incluir NSFW</label>
+<button id="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3a6.5 6.5 0 0 1 5.13 10.53l4.87 4.87-1.41 1.41-4.87-4.87A6.5 6.5 0 1 1 9.5 3m0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg>Buscar</button>
+<button id="stop"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>Cancelar</button>
+<div class="bar" id="bar"><i></i></div>
+<div id="status"><span class="spinner" id="spin"></span><span id="msg"></span></div>
+</div></div><div class="foot">127.0.0.1 · nada exposto na rede · Ctrl+C no terminal encerra</div></div>
 <script>
 const st=document.getElementById('msg'),spin=document.getElementById('spin'),bar=document.getElementById('bar');
 const go=document.getElementById('go'),stop=document.getElementById('stop');
@@ -52,12 +73,13 @@ go.onclick=async()=>{
  if(!r.ok){idle();st.textContent='Erro: '+(await r.text());return;}
  poll=setInterval(async()=>{
   const s=await (await fetch('/status')).json();
-  if(s.state==='running'){st.textContent='Escaneando '+document.getElementById('u').value.trim()+' · '+document.getElementById('scan').value+' · '+(s.done||0)+'/'+(s.total||'?')+' · '+s.elapsed+'s';}
+  if(s.state==='running'){st.textContent='Escaneando '+u+' · '+document.getElementById('scan').value+' · '+(s.done||0)+'/'+(s.total||'?')+' · '+s.elapsed+'s';}
   else if(s.state==='done'){clearInterval(poll);location.href='/report';}
   else if(s.state==='error'){clearInterval(poll);idle();st.textContent='Erro no scan: '+s.error;}
   else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
  },1000);
 };
+document.getElementById('u').addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
 </script></body></html>
 '@
     try {
