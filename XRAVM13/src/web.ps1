@@ -18,7 +18,7 @@ function Start-WebInterface {
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XRAVM13 · OSINT por username</title><style>
-*{box-sizing:border-box}body{background:#020a05;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',monospace;margin:0;padding:20px;background-image:radial-gradient(900px 500px at 50% -10%,#0a2e18 0%,#020a05 60%)}
+*{box-sizing:border-box}body{background:#04140a;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',monospace;margin:0;padding:20px;}
 .wrap{max-width:640px;margin:24px auto}
 .term{border:1px solid #1f7a45;border-radius:18px;background:#04140acc;box-shadow:0 0 40px #6effa822;overflow:hidden}
 .bar-top{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #1f7a4555;background:#061f10}
