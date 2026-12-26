@@ -254,14 +254,16 @@ footer{color:var(--mut);margin:36px 0 28px;font-size:12px;border-top:1px solid v
     transition-duration:.01ms!important}
 }
 @media print{
-  @page{margin:10mm}
+  @page{size:A4;margin:14mm 12mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#04100c !important}
   body::after,.topbar,.toolbar,#toTop,.copy-btn,.empty{display:none !important}
-  .card{display:flex !important;box-shadow:none;break-inside:avoid}
-  .stat,.terminal{box-shadow:none;break-inside:avoid}
-  .card a,.card p,.card .title,.extra{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;word-break:break-all}
-  .grid{grid-template-columns:1fr 1fr}
+  .wrap{max-width:none;padding:0}
+  .card{display:flex !important;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .stat,.terminal,.tile,.hero{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  h2{break-after:avoid;page-break-after:avoid}
+  .card a,.card p,.card .title{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;word-break:break-all}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
 }
 </style>
 </head>
