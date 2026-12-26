@@ -23,30 +23,36 @@ body{background:#04140a;color:#c8ffd8;font-family:Consolas,monospace;margin:0;pa
 h1{color:#6effa8;margin:0 0 6px}label{display:block;margin:16px 0 6px;color:#8fe6ae}
 input,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #1f7a45;background:#04140a;color:#c8ffd8;font:inherit}
 button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;background:#6effa8;color:#04140a;font:inherit;font-weight:bold;cursor:pointer}
-#status{margin-top:16px;color:#8fe6ae;min-height:1.2em}
+#status{margin-top:16px;color:#8fe6ae;min-height:1.2em;display:flex;align-items:center;gap:10px}
+.spinner{width:18px;height:18px;border:3px solid #1f7a45;border-top-color:#6effa8;border-radius:50%;animation:spin .8s linear infinite;display:none;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:6px;border-radius:3px;background:#0a2e18;margin-top:12px;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:40%;background:#6effa8;border-radius:3px;animation:slide 1.2s ease-in-out infinite alternate}
+@keyframes slide{from{margin-left:0}to{margin-left:60%}}
+button svg{vertical-align:-3px;margin-right:8px}
 </style></head><body><div class="card">
 <h1>⌕ XRAVM13</h1><div>OSINT por username · somente localhost</div>
 <label>Username</label><input id="u" placeholder="ravenastar" autocomplete="off">
 <label>Modo</label><select id="scan"><option>Fast</option><option selected>Caçada</option><option>M13</option></select>
 <label><input type="checkbox" id="nsfw" style="width:auto"> Incluir NSFW</label>
-<button id="go">Buscar</button><button id="stop" style="display:none;background:#ff6e6e">Cancelar</button><div id="status"></div></div>
+<button id="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3a6.5 6.5 0 0 1 5.13 10.53l4.87 4.87-1.41 1.41-4.87-4.87A6.5 6.5 0 1 1 9.5 3m0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg>Buscar</button><button id="stop" style="display:none;background:#ff6e6e"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>Cancelar</button><div class="bar" id="bar"><i></i></div><div id="status"><span class="spinner" id="spin"></span><span id="msg"></span></div></div>
 <script>
-const st=document.getElementById('status');
+const st=document.getElementById('msg'),spin=document.getElementById('spin'),bar=document.getElementById('bar');
 const go=document.getElementById('go'),stop=document.getElementById('stop');
 let poll=null;
-function idle(){go.disabled=false;go.style.opacity=1;stop.style.display='none';}
+function idle(){go.disabled=false;go.style.opacity=1;stop.style.display='none';spin.style.display='none';bar.style.display='none';}
 stop.onclick=async()=>{await fetch('/cancel',{method:'POST',body:''});};
 go.onclick=async()=>{
  const u=document.getElementById('u').value.trim();
  if(!u){st.textContent='Informe um username.';return;}
- go.disabled=true;go.style.opacity=.5;stop.style.display='block';st.textContent='Iniciando scan...';
+ go.disabled=true;go.style.opacity=.5;stop.style.display='block';spin.style.display='block';bar.style.display='block';st.textContent='Iniciando scan...';
  const r=await fetch('/scan',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({username:u,scan:document.getElementById('scan').value,
    nsfw:document.getElementById('nsfw').checked})});
  if(!r.ok){idle();st.textContent='Erro: '+(await r.text());return;}
  poll=setInterval(async()=>{
   const s=await (await fetch('/status')).json();
-  if(s.state==='running'){st.textContent='Escaneando... '+s.elapsed+'s';}
+  if(s.state==='running'){st.textContent='Escaneando '+document.getElementById('u').value.trim()+' · '+document.getElementById('scan').value+' · '+s.elapsed+'s';}
   else if(s.state==='done'){clearInterval(poll);location.href='/report';}
   else if(s.state==='error'){clearInterval(poll);idle();st.textContent='Erro no scan: '+s.error;}
   else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
