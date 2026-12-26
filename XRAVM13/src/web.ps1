@@ -52,7 +52,7 @@ go.onclick=async()=>{
  if(!r.ok){idle();st.textContent='Erro: '+(await r.text());return;}
  poll=setInterval(async()=>{
   const s=await (await fetch('/status')).json();
-  if(s.state==='running'){st.textContent='Escaneando '+document.getElementById('u').value.trim()+' · '+document.getElementById('scan').value+' · '+s.elapsed+'s';}
+  if(s.state==='running'){st.textContent='Escaneando '+document.getElementById('u').value.trim()+' · '+document.getElementById('scan').value+' · '+(s.done||0)+'/'+(s.total||'?')+' · '+s.elapsed+'s';}
   else if(s.state==='done'){clearInterval(poll);location.href='/report';}
   else if(s.state==='error'){clearInterval(poll);idle();st.textContent='Erro no scan: '+s.error;}
   else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
@@ -118,7 +118,10 @@ go.onclick=async()=>{
                     try { $proc = Start-Process @startParams } catch {
                         & $send "Falha ao iniciar o scan: $($_.Exception.Message)" 'text/plain' 500; break
                     }
-                    $script:WebJob = @{ Process = $proc; OutDir = $outDir; Start = Get-Date; Log = $logPath }
+                    $total = switch ($scan) { 'Rapido' { if ($payload.nsfw) { 117 } else { 113 } }
+                        'Completo' { if ($payload.nsfw) { 30025 } else { 29597 } }
+                        default { if ($payload.nsfw) { 1172 } else { 1098 } } }
+                    $script:WebJob = @{ Process = $proc; OutDir = $outDir; Start = Get-Date; Log = $logPath; Total = $total }
                     & $send '{"state":"running"}' 'application/json'
                 }
                 '/cancel' {
@@ -135,7 +138,13 @@ go.onclick=async()=>{
                     if ($script:WebJob.Cancelled) {
                         & $send '{"state":"cancelled"}' 'application/json'
                     } elseif (-not $script:WebJob.Process.HasExited) {
-                        & $send "{`"state`":`"running`",`"elapsed`":$elapsed}" 'application/json'
+                        $journal = Join-Path $script:WebJob.OutDir 'results.ndjson'
+                        $done = 0
+                        if (Test-Path -LiteralPath $journal) {
+                            $done = @(Get-Content -LiteralPath $journal -ErrorAction SilentlyContinue).Count
+                        }
+                        & $send (@{ state = 'running'; elapsed = $elapsed; done = $done
+                            total = $script:WebJob.Total } | ConvertTo-Json -Compress) 'application/json'
                     } elseif (Test-Path -LiteralPath (Join-Path $script:WebJob.OutDir 'report.html')) {
                         & $send '{"state":"done"}' 'application/json'
                     } else {
