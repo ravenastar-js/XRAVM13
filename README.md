@@ -128,7 +128,9 @@ Pronto. O instalador não pede administrador, não baixa nada e não mexe no sis
 
 Sem instalar, também funciona: dois cliques em **`run.cmd`** abre o PowerShell do Windows já em UTF-8 com a ferramenta em execução.
 
-**Windows (PowerShell 5.1 ou 7):** a mesma ferramenta roda no Windows, sem admin: <img src="https://api.iconify.design/mdi/arrow-right.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-WINDOWS.md](XRAVM13/docs/md/GUIA-WINDOWS.md)
+**Windows (PowerShell 5.1 ou 7):** a mesma ferramenta roda no Windows, sem admin:
+
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-WINDOWS.md](XRAVM13/docs/md/GUIA-WINDOWS.md)
 
 ```powershell
 cd $HOME
@@ -138,7 +140,9 @@ cd XRAVM13\XRAVM13
 xravm13 ravenastar
 ```
 
-**Linux (PowerShell 7):** a mesma ferramenta roda no Linux com `pwsh` instalado, sem sudo: <img src="https://api.iconify.design/mdi/arrow-right.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-LINUX.md](XRAVM13/docs/md/GUIA-LINUX.md)
+**Linux (PowerShell 7):** a mesma ferramenta roda no Linux com `pwsh` instalado, sem sudo:
+
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-LINUX.md](XRAVM13/docs/md/GUIA-LINUX.md)
 
 ```bash
 cd ~
@@ -150,7 +154,9 @@ xravm13 ravenastar
 
 Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`. No Windows, o equivalente é `xravm13 install windows` (ou dois cliques em `install.cmd`). `xravm13 home` e `xravm13 del` funcionam nos dois sistemas; a GUI HTA é exclusiva do Windows, no Linux o `report.html` abre no navegador.
 
-**Termux (Android, sem root):** via `proot-distro` com Debian. <img src="https://api.iconify.design/mdi/arrow-right.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-TERMUX.md](XRAVM13/docs/md/GUIA-TERMUX.md)
+**Termux (Android, sem root):** via `proot-distro` com Debian.
+
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-TERMUX.md](XRAVM13/docs/md/GUIA-TERMUX.md)
 
 ```bash
 # Termux
