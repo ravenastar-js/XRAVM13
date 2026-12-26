@@ -272,7 +272,7 @@ if ($isBlockedCode -or ($blockedHit -and -not $presenceHit -and $statusCode -ne 
         if ($finalUrl -match '/(login|signin|sign-in|signup|register)([/?#]|$)') {
             $result.status = 'Blocked'; $score = 0; $signals += 'redirect para login'
         } elseif ($finalUrl.ToLowerInvariant().Contains($userLower)) {
-            $score = 62; $signals += 'redirect mantendo o username'
+            $score = 38; $signals += 'redirect mantendo o username (sinal fraco)'
         } else {
             $score = -45; $signals += 'redirect sem o username'
         }
@@ -294,6 +294,8 @@ if ($result.status -ne 'Blocked') {
         $protection = [string](Get-P $site 'protection' '')
         if ($protection) { $score -= 12; $signals += "proteção anti-bot conhecida: $protection" }
     }
+    $hasUserEvidence = $presenceHit -or ($result.title -and $result.title.ToLowerInvariant().Contains($userLower)) -or ($result.canonical -and $result.canonical.ToLowerInvariant().Contains($userLower)) -or ($result.description -and $result.description.ToLowerInvariant().Contains($userLower))
+    if ($score -gt 39 -and -not $hasUserEvidence) { $score = 39; $signals += 'sem evidência do username no conteúdo (teto aplicado)' }
     if ($score -ge 70) { $result.status = 'Found' }
     elseif ($score -ge 40) { $result.status = 'Possible' }
     elseif ($score -le -60) { $result.status = 'NotFound' }
