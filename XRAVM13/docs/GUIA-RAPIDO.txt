@@ -108,5 +108,7 @@ TERMUX (ANDROID, SEM ROOT)
     xravm13 ravenastar
   No Termux, os padrões ficam mais leves (concorrência 8, teto 5 req/s);
   ajuste com -Concurrency e -RatePerSecond se quiser.
-  Para abrir o report.html no navegador do celular, rode uma vez no
-  Termux (fora do Debian): termux-setup-storage, e use -OpenReport.
+  report.html no celular: rode uma vez no Termux (fora do Debian)
+  termux-setup-storage. Depois disso, ao fim de cada scan a ferramenta
+  copia o report.html para Download/XRAVM13 no armazenamento do celular;
+  abra esse arquivo no navegador ou gerenciador de arquivos.

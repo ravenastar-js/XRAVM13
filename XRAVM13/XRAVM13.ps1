@@ -744,6 +744,30 @@ try {
         $uri = 'file:///' + ($f -replace '\\', '/')
         Write-Link "    $(Get-Symbol 'ui' 'report') $f" $uri 'DarkGray'
     }
+    # Android/Termux (proot): o navegador não enxerga o rootfs do Debian.
+    # Copia o report.html para o armazenamento compartilhado, se acessível.
+    $htmlForShare = Join-Path $outDir 'report.html'
+    $sharedBase = if ($env:XRAVM13_SHARED_DIR) { $env:XRAVM13_SHARED_DIR }
+                  elseif (Test-Path -LiteralPath '/sdcard/Download') { '/sdcard/Download' }
+                  elseif (Test-Path -LiteralPath '/storage/emulated/0/Download') { '/storage/emulated/0/Download' }
+                  else { $null }
+    if ($sharedBase -and (Test-Path -LiteralPath $htmlForShare)) {
+        try {
+            $sharedDir = Join-Path $sharedBase 'XRAVM13'
+            New-Item -ItemType Directory -Path $sharedDir -Force | Out-Null
+            $sharedFile = Join-Path $sharedDir ("{0}-report.html" -f (Split-Path $outDir -Leaf))
+            Copy-Item -LiteralPath $htmlForShare -Destination $sharedFile -Force
+            Write-C "  ▤ report.html copiado para o armazenamento do celular:" 'Green'
+            Write-C "    $sharedFile" 'DarkGray'
+            Write-C "    Abra pela pasta Download/XRAVM13 no navegador ou gerenciador de arquivos." 'DarkGray'
+            if (Get-Command 'termux-open' -ErrorAction SilentlyContinue) {
+                Start-Process 'termux-open' -ArgumentList "`"$sharedFile`""
+            }
+        } catch {
+            Write-C "  ⚠ Não consegui copiar o report.html para $sharedBase : $($_.Exception.Message)" 'Yellow'
+            Write-C "    No Termux, rode uma vez: termux-setup-storage" 'Yellow'
+        }
+    }
     if ($OpenReport) {
         $htmlReport = Join-Path $outDir 'report.html'
         if (Test-Path -LiteralPath $htmlReport) {
