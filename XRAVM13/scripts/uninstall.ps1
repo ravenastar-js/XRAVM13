@@ -124,7 +124,8 @@ Set-Location $env:TEMP
 $delShims = ($shims | ForEach-Object { "del /q `"$_`"" }) -join ' & '
 $delDocs = ($rootDocs | ForEach-Object { "del /q `"$_`"" }) -join ' & '
 if ($delDocs) { $delDocs = " & $delDocs" }
-$cleanup = "ping 127.0.0.1 -n 3 >nul & $delShims$delDocs & rmdir /s /q `"$InstallDir`""
+$delParent = if ($rootDocs) { " & rmdir `"$parentDir`"" } else { '' }
+$cleanup = "ping 127.0.0.1 -n 3 >nul & $delShims$delDocs & rmdir /s /q `"$InstallDir`"$delParent"
 Start-Process 'cmd.exe' -ArgumentList "/c $cleanup" -WindowStyle Hidden
 Write-Step 'Comandos' 'xravm13 e xm13 removidos em instantes'
 Write-Step 'Pasta' 'removida em instantes'

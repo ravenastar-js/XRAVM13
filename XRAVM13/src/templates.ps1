@@ -481,8 +481,10 @@ var fso = new ActiveXObject("Scripting.FileSystemObject");
  * @returns {void}
  */
 function openTarget(target) {
-  shell.Run('"' + target + '"', 1, false);
+  try { shell.Run('explorer.exe "' + target + '"', 1, false); }
+  catch (e) { try { shell.Run('"' + target + '"', 1, false); } catch (e2) {} }
 }
+window.onerror = function () { return true; };
 
 /**
  * ▤ Abre um arquivo da pasta do relatório pelo nome.
