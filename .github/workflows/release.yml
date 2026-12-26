@@ -117,16 +117,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -x
           TAG="${{ steps.version.outputs.tag }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "♻️ Release $TAG já existe, atualizando arquivos e notas."
-            gh release upload "$TAG" "XRAVM13-main.zip" "SHA256SUMS.txt" --clobber
-            gh release edit "$TAG" --title "🌱 $TAG" --notes-file .github/release/body.md
-          else
-            gh release create "$TAG" \
-              --target "${{ github.sha }}" \
-              --title "🌱 $TAG" \
-              --notes-file .github/release/body.md \
-              "XRAVM13-main.zip" \
-              "SHA256SUMS.txt"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "♻️ Release $TAG já existe, apagando para republicar atualizada."
+            gh release delete "$TAG" --repo "${{ github.repository }}" --yes --cleanup-tag
           fi
+          gh release create "$TAG" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "🌱 $TAG" \
+            --notes-file .github/release/body.md \
+            "XRAVM13-main.zip" \
+            "SHA256SUMS.txt"
+          gh release view "$TAG" --repo "${{ github.repository }}"
