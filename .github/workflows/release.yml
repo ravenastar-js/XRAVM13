@@ -1,0 +1,124 @@
+name: 🚀 XRAVM13 - Build & Release
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*.*.*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🛠️ Checkout repository
+        uses: actions/checkout@v6
+
+      - name: 📦 Montar XRAVM13-main.zip
+        run: |
+          zip -r XRAVM13-main.zip README.md LICENSE LEGAL.md .gitignore .gitattributes XRAVM13 \
+            -x "XRAVM13/reports/*" "XRAVM13/scope.json" "XRAVM13/.xravm13-state.json" "XRAVM13/.xravm13-install.json"
+          zip -g XRAVM13-main.zip XRAVM13/reports/.gitkeep
+          ls -lh XRAVM13-main.zip
+          unzip -l XRAVM13-main.zip | head -40
+
+      - name: 🏷️ Resolve release version
+        id: version
+        run: |
+          RAW_TAG="${{ github.ref_name }}"
+          VERSION="${RAW_TAG#v}"
+          if [ -z "$VERSION" ] || [ "$VERSION" = "main" ]; then
+            VERSION="dev-${GITHUB_SHA::7}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "📋 Versão resolvida: $VERSION"
+
+      - name: 🔐 Generate SHA-256 checksums
+        id: checksums
+        run: |
+          ZIP_SHA=$(sha256sum XRAVM13-main.zip | awk '{print $1}')
+          echo "zip_sha=$ZIP_SHA" >> "$GITHUB_OUTPUT"
+          sha256sum XRAVM13-main.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: 📝 Generate release body file
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP_SHA: ${{ steps.checksums.outputs.zip_sha }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir -p .github/release
+          cat > .github/release/body.md <<EOF
+          ## 🚀 XRAVM13 publicado!
+
+          **🕵️ OSINT por username em mais de 20k plataformas públicas 💚**
+
+          ---
+
+          ## ⬇️ Download direto
+
+          **[📥 Clique aqui para baixar o XRAVM13-main.zip](https://github.com/ravenastar-js/XRAVM13/releases/download/v${VERSION}/XRAVM13-main.zip)**
+
+          ---
+
+          ## 📥 Como instalar
+
+          1. Extraia o \`XRAVM13-main.zip\`.
+          2. Abra a pasta \`XRAVM13\` e dê dois cliques em \`install.cmd\` (Windows) ou rode \`./install.sh\` (Linux, com PowerShell 7).
+          3. Use de qualquer terminal: \`xravm13 ravenastar\` ou \`xm13 ravenastar\`.
+          4. Sem instalar: dois cliques em \`run.cmd\` / \`./run.sh\`.
+
+          Modos de busca: **Fast** (113 sites) · **Caçada** (1.406, padrão) · **M13** (29.996).
+
+          ---
+
+          ## 🔐 Verificação de integridade (SHA-256)
+
+          \`\`\`
+          Arquivo: XRAVM13-main.zip
+          SHA-256: ${ZIP_SHA}
+          \`\`\`
+
+          **Windows (PowerShell):**
+          \`\`\`powershell
+          Get-FileHash .\\XRAVM13-main.zip -Algorithm SHA256
+          \`\`\`
+
+          **Linux/macOS:**
+          \`\`\`bash
+          sha256sum XRAVM13-main.zip
+          \`\`\`
+
+          ---
+
+          **🌱 Versão:** ${VERSION}
+          **🔖 Tag:** ${TAG}
+          **⚡ Publicado automaticamente via GitHub Actions**
+          EOF
+          cat .github/release/body.md
+
+      - name: 📤 Upload build artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: XRAVM13-main
+          path: |
+            XRAVM13-main.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: 🎉 Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            --title "🌱 v${{ steps.version.outputs.version }}" \
+            --notes-file .github/release/body.md \
+            "XRAVM13-main.zip" \
+            "SHA256SUMS.txt"

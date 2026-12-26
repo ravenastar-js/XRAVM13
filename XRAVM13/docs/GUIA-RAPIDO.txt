@@ -7,7 +7,7 @@ que você quer verificar.
 
 1) INSTALAR
 -----------
-1. Extraia o XRAVM13.zip.
+1. Extraia o XRAVM13-main.zip.
 2. Abra a pasta XRAVM13.
 3. Dê dois cliques em install.cmd.
 4. Espere "Instalação concluída".
