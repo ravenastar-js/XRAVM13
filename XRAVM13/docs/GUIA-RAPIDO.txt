@@ -85,19 +85,25 @@ se existirem. Pede confirmação antes de apagar.
 
 Detalhes: README.md · Bases legais: LEGAL.md
 
+
 TERMUX (ANDROID, SEM ROOT)
   O PowerShell não instala direto no Termux (biblioteca C diferente).
-  Rode via proot-distro com Debian:
-    pkg update && pkg install proot-distro git
+  Rode via proot-distro com Debian. No Termux:
+    pkg update && pkg install proot-distro
     proot-distro install debian
     proot-distro login debian
-  Dentro do Debian:
-    apt update && apt install -y curl tar libicu-dev
+  Dentro do Debian (instale tudo aqui dentro; comandos do Termux não
+  funcionam neste ambiente):
+    apt update && apt install -y curl tar git libicu-dev
     curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-arm64.tar.gz
     mkdir -p /opt/pwsh && tar -xzf powershell-7.6.6-linux-arm64.tar.gz -C /opt/pwsh
     chmod +x /opt/pwsh/pwsh && ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
     git clone https://github.com/ravenastar-js/XRAVM13
     cd XRAVM13/XRAVM13 && bash install.sh
+  Se o instalador avisar sobre o PATH, adicione e persista:
+    export PATH="$HOME/.local/bin:$PATH"
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+  Confira e rode:
     xravm13 -Doctor
     xravm13 ravenastar
   No Termux, os padrões ficam mais leves (concorrência 8, teto 5 req/s);
