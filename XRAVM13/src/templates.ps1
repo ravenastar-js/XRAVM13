@@ -178,6 +178,8 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
   padding:2px 10px;font-size:11px;font-weight:700}
 .possible .badge{background:var(--amber)}.blocked .badge{background:var(--magenta)}
 .inconclusive .badge{background:#8aa79a}
+.notfound .badge,.possiblenotfound .badge{background:#5b6b63;color:#dff7ea}
+.error .badge,.invalid .badge{background:#ff6b6b}
 .meta,.signals{color:var(--mut);font-size:12px;margin:5px 0;word-break:break-word}
 .extra{margin-top:10px;padding:10px 12px;border:1px solid rgba(46,230,166,.18);border-radius:12px;background:rgba(46,230,166,.05);display:grid;gap:6px}
 .extra .row{display:flex;justify-content:space-between;gap:14px;font-size:12px}
