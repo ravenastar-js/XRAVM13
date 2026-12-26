@@ -320,6 +320,21 @@ Documento completo, com a origem de cada fundamento: [`LEGAL.md`](LEGAL.md), a p
 
 ---
 
+<h2>
+  <img src="https://api.iconify.design/mdi/star.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  Star History
+</h2>
+
+<a href="https://www.star-history.com/?repos=ravenastar-js%2FXRAVM13&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ravenastar-js/XRAVM13&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ravenastar-js/XRAVM13&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=ravenastar-js/XRAVM13&type=date&legend=top-left" />
+ </picture>
+</a>
+
+---
+
 <div align="center">
 
 <h2>
