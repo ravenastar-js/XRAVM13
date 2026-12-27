@@ -25,7 +25,7 @@ function Start-WebInterface {
 .dot{width:12px;height:12px;border-radius:50%}.r{background:#ff6e6e}.y{background:#ffd76e}.g{background:#6effa8}
 .bar-top span{color:#8fe6ae;font-size:13px;margin-left:8px}
 .body{padding:26px}
-h1{color:#6effa8;margin:0;font-size:34px;letter-spacing:2px;text-shadow:0 0 18px #6effa866}
+h1{color:#6effa8;margin:0;font-size:38px;letter-spacing:2px;text-shadow:0 0 18px #6effa866}
 .sub{color:#8fe6ae;margin:6px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .chip{border:1px solid #1f7a45;border-radius:999px;padding:5px 12px;font-size:13px;color:#c8ffd8;background:#061f10}
@@ -34,7 +34,7 @@ label{display:block;margin:16px 0 6px;color:#8fe6ae}
 input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit}
 input:focus,select:focus{outline:2px solid #6effa8}
 .check{display:flex;align-items:center;gap:10px}.check input{width:auto}
-button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:10px;background:#6effa8;color:#04140a;font:inherit;font-weight:bold;cursor:pointer}
+button{width:100%;margin-top:20px;padding:16px;font-size:16px;transition:filter .15s,transform .15s;border:0;border-radius:10px;background:#6effa8;color:#04140a;font:inherit;font-weight:bold;cursor:pointer}
 button svg{vertical-align:-3px;margin-right:8px}
 #stop{background:#ff6e6e;display:none}
 #status{margin-top:16px;color:#8fe6ae;min-height:1.2em;display:flex;align-items:center;gap:10px}
@@ -46,7 +46,7 @@ button svg{vertical-align:-3px;margin-right:8px}
 .foot{text-align:center;color:#4d7a5c;font-size:12px;margin-top:16px}
 .nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto 18px}
 .nav .brand{color:#6effa8;font-weight:bold;font-size:20px}
-.nav button{width:auto;margin:0;padding:9px 14px;background:#061f10;color:#c8ffd8;border:1px solid #1f7a45;font-weight:normal}
+.nav button{width:auto;margin:0;padding:9px 14px;border-radius:10px;cursor:pointer;background:#061f10;color:#c8ffd8;border:1px solid #1f7a45;font-weight:normal}
 textarea{width:100%;min-height:96px;padding:13px;border-radius:10px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit;resize:vertical}
 textarea:focus{outline:2px solid #6effa8}
 .seg{display:flex;gap:0;margin-top:14px}.seg button{width:auto;margin:0;border-radius:0;background:#061f10;color:#c8ffd8;border:1px solid #1f7a45;font-weight:normal}
@@ -54,12 +54,9 @@ textarea:focus{outline:2px solid #6effa8}
 .seg button.sel{background:#6effa8;color:#04140a;font-weight:bold}
 .panel{display:none;margin-top:16px;border:1px solid #1f7a45;border-radius:12px;padding:16px;background:#061f10}
 .panel a{color:#6effa8}.panel li{margin:8px 0}
-body.light{background:#eef7f0;color:#0b2e18}body.light .term{background:#ffffffcc}body.light input,body.light select,body.light textarea{background:#fff;color:#0b2e18}
-body.light .chip,body.light .nav button,body.light .seg button,body.light .panel{background:#fff;color:#0b2e18}
-body.light .seg button.sel{background:#6effa8;color:#04140a}
 </style></head><body><div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>
 <button id="navNew">Nova busca</button> <button id="navHist">Histórico</button>
-<button id="navTheme">Tema claro/escuro</button> <button id="navCfg">⚙ Configurações</button></span></div>
+<button id="navCfg">⚙ Configurações</button></span></div>
 <div class="wrap"><div class="term">
 <div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local</span></div>
 <div class="body">
@@ -107,7 +104,6 @@ document.querySelectorAll('.chip[data-mode]').forEach(c=>c.onclick=()=>{sel.valu
 sel.onchange=syncChips;syncChips();
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{sel.value=b.dataset.mode;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('sel',x===b));syncChips();});
 document.getElementById('navNew').onclick=()=>{document.getElementById('u').value='';document.getElementById('u').focus();};
-document.getElementById('navTheme').onclick=()=>document.body.classList.toggle('light');
 document.getElementById('navCfg').onclick=()=>{const c=document.getElementById('cfg');c.style.display=c.style.display==='block'?'none':'block';};
 document.getElementById('navHist').onclick=async()=>{const h=document.getElementById('hist');h.style.display=h.style.display==='block'?'none':'block';
  const items=await (await fetch('/history')).json();
