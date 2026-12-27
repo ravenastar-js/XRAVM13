@@ -150,7 +150,7 @@ function Show-Help {
 function Write-Link {
     param([string]$Text, [string]$Uri, [string]$Color = 'Cyan')
     $enabled = $script:UseColor -and $script:Config.terminal.clickableLinks -and
-        ($env:WT_SESSION -or $env:TERM_PROGRAM -in @('vscode', 'iTerm.app', 'WezTerm') -or $env:XRAVM13_LINKS -eq '1')
+        ($env:WT_SESSION -or $env:WSL_DISTRO_NAME -or $env:TERM_PROGRAM -in @('vscode', 'iTerm.app', 'WezTerm') -or $env:XRAVM13_LINKS -eq '1')
     if ($env:XRAVM13_LINKS -eq '0') { $enabled = $false }
     if (-not $enabled -or $Quiet) { Write-C $Text $Color; return }
     $esc = $script:Esc

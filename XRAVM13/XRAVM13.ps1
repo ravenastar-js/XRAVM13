@@ -744,7 +744,9 @@ try {
     if (-not $NoGui) { Open-ReportGui $guiPath }
     $ordered = @($written | Sort-Object { if ($_ -like '*report.html') { 0 } else { 1 } })
     foreach ($f in $ordered) {
-        $uri = 'file:///' + ($f -replace '\\', '/')
+        $uri = if ($env:WSL_DISTRO_NAME) {
+            'file://wsl.localhost/' + $env:WSL_DISTRO_NAME + ($f -replace '\\', '/')
+        } else { 'file:///' + ($f -replace '\\', '/') }
         Write-Link "    $(Get-Symbol 'ui' 'report') $f" $uri 'DarkGray'
     }
     # Android/Termux (proot): o navegador não enxerga o rootfs do Debian.
@@ -768,12 +770,16 @@ try {
             Write-C "    No Termux, rode uma vez: termux-setup-storage" 'Yellow'
         }
     }
-    if ($OpenReport) {
-        $htmlReport = Join-Path $outDir 'report.html'
-        if (Test-Path -LiteralPath $htmlReport) {
-            if (Get-Command 'termux-open' -ErrorAction SilentlyContinue) { Start-Process 'termux-open' -ArgumentList "`"$htmlReport`"" }
-            else { Start-Process $htmlReport }
+    $htmlReport = Join-Path $outDir 'report.html'
+    if (($OpenReport -or ($env:WSL_DISTRO_NAME -and -not $NonInteractive)) -and
+        (Test-Path -LiteralPath $htmlReport)) {
+        if ($env:WSL_DISTRO_NAME -and (Get-Command 'explorer.exe' -ErrorAction SilentlyContinue)) {
+            $winPath = (& wslpath -w $htmlReport 2>$null)
+            if ($winPath) { Start-Process 'explorer.exe' -ArgumentList "`"$winPath`"" }
         }
+        elseif (Get-Command 'termux-open' -ErrorAction SilentlyContinue) { Start-Process 'termux-open' -ArgumentList "`"$htmlReport`"" }
+        elseif (Get-Command 'xdg-open' -ErrorAction SilentlyContinue) { Start-Process 'xdg-open' -ArgumentList "`"$htmlReport`"" }
+        else { Start-Process $htmlReport }
     }
     exit 0
 } catch {
