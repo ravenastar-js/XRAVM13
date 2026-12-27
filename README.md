@@ -109,7 +109,7 @@ O **XRAVM13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 
 > [!TIP]
 > <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" />
-> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Guias por sistema em [`XRAVM13/docs/md/`](XRAVM13/docs/md/).
+> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Guias por sistema em [`XRAVM13/docs/guias/`](XRAVM13/docs/guias/).
 
 <h3>
   <img src="https://api.iconify.design/mdi/download.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
@@ -130,7 +130,7 @@ Sem instalar, também funciona: dois cliques em **`run.cmd`** abre o PowerShell 
 
 **Windows (PowerShell 5.1 ou 7):** a mesma ferramenta roda no Windows, sem admin:
 
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-WINDOWS.md](XRAVM13/docs/md/GUIA-WINDOWS.md)
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/guias/WINDOWS.md](XRAVM13/docs/guias/WINDOWS.md)
 
 ```powershell
 cd $HOME
@@ -142,9 +142,9 @@ xravm13 ravenastar
 
 **Linux (PowerShell 7):** a mesma ferramenta roda no Linux com `pwsh` instalado, sem sudo:
 
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-LINUX.md](XRAVM13/docs/md/GUIA-LINUX.md)
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/guias/LINUX.md](XRAVM13/docs/guias/LINUX.md)
 
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-KALI-WSL.md](XRAVM13/docs/md/GUIA-KALI-WSL.md)
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/guias/KALI-WSL.md](XRAVM13/docs/guias/KALI-WSL.md)
 
 ```bash
 cd ~
@@ -158,7 +158,7 @@ Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`
 
 **Termux (Android, sem root):** via `proot-distro` com Debian.
 
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/md/GUIA-TERMUX.md](XRAVM13/docs/md/GUIA-TERMUX.md)
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/guias/TERMUX.md](XRAVM13/docs/guias/TERMUX.md)
 
 ```bash
 # Termux
