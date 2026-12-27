@@ -82,6 +82,12 @@ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(1
 input{accent-color:#6effa8}
 html{scrollbar-color:#1f7a45 transparent;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.term{position:relative}
+.term::before,.term::after{content:"";position:absolute;width:22px;height:22px;border:2px solid #6effa8;pointer-events:none;z-index:2}
+.term::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.term::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.brand::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#6effa8;margin-left:10px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;box-shadow:0 0 0 6px #6effa822}}
 @media(max-width:560px){body{padding:12px}.body{padding:18px}.seg .btn{min-width:100%}.nav{justify-content:center}}
 </style></head><body><div class="wrap">
 <div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>

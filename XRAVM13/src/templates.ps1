@@ -327,6 +327,10 @@ footer{color:var(--mut);margin:36px 0 28px;font-size:12px;border-top:1px solid v
 }
 
 /* modern-web-guidance + ui-ux-pro-max: camada cirúrgica */
+.card{position:relative}
+.card::after{content:"";position:absolute;top:-1px;right:-1px;width:16px;height:16px;
+border-top:2px solid var(--acc2);border-right:2px solid var(--acc2);border-top-right-radius:14px;pointer-events:none}
+.badge{letter-spacing:.06em;text-transform:uppercase}
 .toolbar{position:sticky;top:10px;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--line);border-radius:14px;padding:10px}
 .grid{container-type:inline-size}
