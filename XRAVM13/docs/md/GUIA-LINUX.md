@@ -112,6 +112,22 @@ cd ~/XRAVM13 && git pull
 cd XRAVM13 && bash install.sh
 ```
 
+Se o `git pull` reclamar de alteração local, força a sincronização:
+
+```bash
+cd ~/XRAVM13 && git fetch origin
+```
+
+```bash
+git reset --hard origin/main
+```
+
+```bash
+cd XRAVM13 && bash install.sh
+```
+
+Como root, `~` é `/root`: se o clone estiver em outra pasta, usa o caminho completo, por exemplo `cd /home/Kali/XRAVM13`.
+
 <h2>
   <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Desinstalar
