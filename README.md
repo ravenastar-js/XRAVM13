@@ -322,7 +322,7 @@ Os status são honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleN
 
 `assets/databases/manifest.json` registra contagens, versão da ferramenta e SHA-256 de `xravm13.json`, `rapido.json` e `medio.json`. Subconjuntos só são usados quando o hash confere; divergência faz a ferramenta voltar à base completa filtrada. Atualização externa nunca é presumida: `-UpdateDatabase` exige `-DatabaseUrl` HTTPS explícito, valida tamanho/hash/registros e cria backup antes de fundir.
 
-O mapa de manutenção está em [`XRAVM13/docs/md/ARCHITECTURE.md`](XRAVM13/docs/md/ARCHITECTURE.md).
+> 🗺️ **Mapa de manutenção** 🛠️ · arquitetura, módulos e onde mexer: [`XRAVM13/docs/md/ARCHITECTURE.md`](XRAVM13/docs/md/ARCHITECTURE.md) 💚
 
 ```text
 XRAVM13-main.zip
@@ -339,8 +339,8 @@ XRAVM13-main.zip
    ├─ assets/                   dados: config, banner, símbolos, bases
    ├─ src/                      código, um módulo por responsabilidade
    ├─ scripts/                  instalador e desinstalador
-   ├─ docs/txt/                 guia rápido em texto
-│  └─ docs/md/                  guias por sistema e arquitetura
+   ├─ docs/guias/               guias por sistema e comandos
+   ├─ docs/md/                  arquitetura
    └─ reports/                  saída gerada, nunca código
 ```
 
