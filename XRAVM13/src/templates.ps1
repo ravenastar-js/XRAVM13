@@ -421,6 +421,8 @@ __GLYPHS__
       var show = okStatus && okText;
       card.style.display = show ? "" : "none";
       if (show) { count++; }
+      var delBtn = card.querySelector(".board-btn.danger");
+      if (delBtn) { delBtn.style.display = current === "quadro" ? "" : "none"; }
     });
     shown.textContent = count + " resultado(s)";
     document.getElementById("empty").style.display = count ? "none" : "block";
@@ -477,8 +479,8 @@ __GLYPHS__
     var bar = document.createElement("div"); bar.className = "board-bar";
     var pin = document.createElement("button"); pin.className = "board-btn";
     var del = document.createElement("button"); del.className = "board-btn danger";
-    function label() { pin.innerHTML = pinSvg + (card.classList.contains("pinned") ? " no quadro" : " fixar no quadro"); }
-    label(); del.innerHTML = trashSvg + " remover";
+    function label() { pin.innerHTML = pinSvg + (card.classList.contains("pinned") ? " Remover do quadro" : " Adicionar ao quadro"); }
+    label(); del.innerHTML = trashSvg + " Remover card"; del.style.display = "none";
     pin.addEventListener("click", function () {
       card.classList.toggle("pinned");
       state[id] = card.classList.contains("pinned") ? "pinned" : "";
