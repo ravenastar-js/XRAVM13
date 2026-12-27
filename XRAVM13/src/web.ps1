@@ -130,6 +130,7 @@ go.onclick=async()=>{
   else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
  },1000);
 };
+document.getElementById('u').addEventListener('keydown',e=>{if(e.key==='Enter'&&!go.disabled)go.click();});
 document.getElementById('navNew').onclick=()=>{document.getElementById('u').value='';document.getElementById('u').focus();};
 document.getElementById('navCfg').onclick=()=>{const c=document.getElementById('cfg');c.style.display=c.style.display==='block'?'none':'block';};
 document.getElementById('navHist').onclick=async()=>{const h=document.getElementById('hist');h.style.display=h.style.display==='block'?'none':'block';
