@@ -322,7 +322,7 @@ Os status são honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleN
 
 `assets/databases/manifest.json` registra contagens, versão da ferramenta e SHA-256 de `xravm13.json`, `rapido.json` e `medio.json`. Subconjuntos só são usados quando o hash confere; divergência faz a ferramenta voltar à base completa filtrada. Atualização externa nunca é presumida: `-UpdateDatabase` exige `-DatabaseUrl` HTTPS explícito, valida tamanho/hash/registros e cria backup antes de fundir.
 
-> 🗺️ **Mapa de manutenção** 🛠️ · arquitetura, módulos e onde mexer: [`XRAVM13/docs/md/ARCHITECTURE.md`](XRAVM13/docs/md/ARCHITECTURE.md) 💚
+> <img src="https://api.iconify.design/mdi/map.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Mapa de manutenção** <img src="https://api.iconify.design/mdi/wrench.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> arquitetura, módulos e onde mexer: [`XRAVM13/docs/md/ARCHITECTURE.md`](XRAVM13/docs/md/ARCHITECTURE.md)
 
 ```text
 XRAVM13-main.zip
