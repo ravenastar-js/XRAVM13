@@ -1,14 +1,12 @@
-<div align="center">
+<p align="center">
+  <img src="https://api.iconify.design/mdi/scale-balance.svg?color=%236effa8" width="96" height="96" />
+</p>
 
-<h1>
-  <img src="https://api.iconify.design/mdi/scale-balance.svg?color=%236effa8" width="42" height="42" style="vertical-align: middle;" />
-  XRAVM13 · BASES LEGAIS
-</h1>
-<h3>Fundamentos jurídicos e normas de referência para pesquisa OSINT em fontes públicas</h3>
+<h1 align="center">XRAVM13 · BASES LEGAIS</h1>
 
-*💚 Referência: [xrav.win/recon/links](https://xrav.win/recon/links)*
+<p align="center">Fundamentos jurídicos e normas de referência para pesquisa OSINT em fontes públicas</p>
 
-</div>
+<p align="center"><i>Referência: <a href="https://xrav.win/recon/links">xrav.win/recon/links</a></i></p>
 
 ---
 
@@ -18,7 +16,7 @@
 ---
 
 <h2>
-  <img src="https://api.iconify.design/mdi/gavel.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  <img src="https://api.iconify.design/mdi/gavel.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Constituição Federal
 </h2>
 
@@ -28,7 +26,7 @@
 ---
 
 <h2>
-  <img src="https://api.iconify.design/mdi/shield-lock.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  <img src="https://api.iconify.design/mdi/shield-lock.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   LGPD — Lei nº 13.709/2018
 </h2>
 
@@ -39,7 +37,7 @@
 ---
 
 <h2>
-  <img src="https://api.iconify.design/mdi/magnify-scan.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  <img src="https://api.iconify.design/mdi/magnify-scan.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Investigação particular
 </h2>
 
@@ -50,7 +48,7 @@
 ---
 
 <h2>
-  <img src="https://api.iconify.design/mdi/link-variant.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  <img src="https://api.iconify.design/mdi/link-variant.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Cadeia de custódia — CPP
 </h2>
 
@@ -62,7 +60,7 @@
 ---
 
 <h2>
-  <img src="https://api.iconify.design/mdi/certificate.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  <img src="https://api.iconify.design/mdi/certificate.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Normas técnicas de referência
 </h2>
 
