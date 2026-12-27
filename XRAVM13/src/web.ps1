@@ -18,97 +18,111 @@ function Start-WebInterface {
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XRAVM13 · OSINT por username</title><style>
-*{box-sizing:border-box}body{background:#04140a;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',monospace;margin:0;padding:20px;}
-.wrap{max-width:900px;margin:24px auto}
-.term{border:1px solid #1f7a45;border-radius:18px;background:#04140acc;box-shadow:0 0 40px #6effa822;overflow:hidden}
-.bar-top{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #1f7a4555;background:#061f10}
+*{box-sizing:border-box}
+body{background:#020a05;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace;margin:0;padding:20px;
+background-image:radial-gradient(circle at 50% 0,#6effa814,transparent 55%)}
+.wrap{max-width:860px;margin:0 auto}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.brand{color:#6effa8;font-weight:bold;font-size:20px;letter-spacing:1px;text-shadow:0 0 14px #6effa866}
+.btn{position:relative;cursor:pointer;border:1px solid #1f7a45;background:#04140a;color:#c8ffd8;
+padding:10px 16px;font:inherit;border-radius:4px;transition:.25s;
+clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn:hover{border-color:#6effa8;box-shadow:0 0 18px #6effa855,inset 0 0 12px #6effa822;color:#fff}
+.term{border:1px solid #1f7a45;background:#04140ae6;box-shadow:0 0 50px #6effa81f;
+clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.bar-top{display:flex;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid #1f7a4555;background:#061f10}
 .dot{width:12px;height:12px;border-radius:50%}.r{background:#ff6e6e}.y{background:#ffd76e}.g{background:#6effa8}
-.bar-top span{color:#8fe6ae;font-size:13px;margin-left:8px}
-.body{padding:26px}
-h1{color:#6effa8;margin:0;font-size:38px;letter-spacing:2px;text-shadow:0 0 18px #6effa866}
-.sub{color:#8fe6ae;margin:6px 0 18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chip{border:1px solid #1f7a45;border-radius:999px;padding:5px 12px;font-size:13px;color:#c8ffd8;background:#061f10}
-.chip b{color:#6effa8}.chip[data-mode]{cursor:pointer}.chip.sel{background:#6effa8;color:#04140a}.chip.sel b{color:#04140a}
-label{display:block;margin:16px 0 6px;color:#8fe6ae}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit}
-input:focus,select:focus{outline:2px solid #6effa8}
-.check{display:flex;align-items:center;gap:10px}.check input{width:auto}
-button{width:100%;margin-top:20px;padding:16px;font-size:16px;transition:filter .15s,transform .15s;border:0;border-radius:10px;background:#6effa8;color:#04140a;font:inherit;font-weight:bold;cursor:pointer}
-button svg{vertical-align:-3px;margin-right:8px}
-#stop{background:#ff6e6e;display:none}
+.bar-top span{color:#8fe6ae;font-size:13px;margin-left:8px;letter-spacing:1px}
+.body{padding:28px}
+h1{color:#6effa8;margin:0 0 4px;font-size:clamp(28px,6vw,42px);letter-spacing:3px;text-shadow:0 0 22px #6effa877}
+.sub{color:#8fe6ae;margin:0 0 22px;font-size:13px;letter-spacing:1px}
+.field{margin-bottom:20px}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+label{color:#8fe6ae;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+.idx{color:#1f7a45;font-size:12px}
+.prompt{position:relative}
+.prompt::before{content:"➜";position:absolute;left:14px;top:14px;color:#6effa8;font-weight:bold}
+textarea,input{width:100%;padding:14px 14px 14px 40px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit;border-radius:4px}
+textarea{min-height:104px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:#6effa8;box-shadow:0 0 0 2px #6effa833,0 0 18px #6effa833}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg .btn{flex:1;min-width:150px;padding:14px}
+.seg .btn.sel{background:#6effa8;color:#04140a;font-weight:bold;box-shadow:0 0 22px #6effa866}
+.panel{display:none;margin-top:18px;border:1px solid #1f7a45;padding:18px;background:#061f10;border-radius:4px}
+.panel a{color:#6effa8}.panel li{margin:8px 0;word-break:break-all}
+.check{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px}
+.check input{width:auto;padding:0}
+#go{width:100%;margin-top:22px;padding:17px;font-size:17px;font-weight:bold;letter-spacing:2px;
+background:#6effa8;color:#04140a;border:0;cursor:pointer;transition:.25s;
+clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+#go:hover{box-shadow:0 0 30px #6effa888;filter:brightness(1.08)}
+#stop{width:100%;margin-top:12px;padding:15px;background:#ff6e6e;color:#2a0505;border:0;font:inherit;font-weight:bold;cursor:pointer;display:none;border-radius:4px}
 #status{margin-top:16px;color:#8fe6ae;min-height:1.2em;display:flex;align-items:center;gap:10px}
 .spinner{width:18px;height:18px;border:3px solid #1f7a45;border-top-color:#6effa8;border-radius:50%;animation:spin .8s linear infinite;display:none;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.bar{height:6px;border-radius:3px;background:#0a2e18;margin-top:12px;overflow:hidden;display:none}
-.bar i{display:block;height:100%;width:40%;background:#6effa8;border-radius:3px;animation:slide 1.2s ease-in-out infinite alternate}
+.bar{height:6px;background:#0a2e18;margin-top:12px;overflow:hidden;display:none;border-radius:3px}
+.bar i{display:block;height:100%;width:40%;background:#6effa8;animation:slide 1.2s ease-in-out infinite alternate}
 @keyframes slide{from{margin-left:0}to{margin-left:60%}}
-.foot{text-align:center;color:#4d7a5c;font-size:12px;margin-top:16px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto 18px}
-.nav .brand{color:#6effa8;font-weight:bold;font-size:20px}
-.nav button{width:auto;margin:0;padding:9px 14px;border-radius:10px;cursor:pointer;background:#061f10;color:#c8ffd8;border:1px solid #1f7a45;font-weight:normal}
-textarea{width:100%;min-height:96px;padding:13px;border-radius:10px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit;resize:vertical}
-textarea:focus{outline:2px solid #6effa8}
-.seg{display:flex;gap:0;margin-top:14px}.seg button{width:auto;margin:0;border-radius:0;background:#061f10;color:#c8ffd8;border:1px solid #1f7a45;font-weight:normal}
-.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}
-.seg button.sel{background:#6effa8;color:#04140a;font-weight:bold}
-.panel{display:none;margin-top:16px;border:1px solid #1f7a45;border-radius:12px;padding:16px;background:#061f10}
-.panel a{color:#6effa8}.panel li{margin:8px 0}
-</style></head><body><div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>
-<button id="navNew">Nova busca</button> <button id="navHist">Histórico</button>
-<button id="navCfg">⚙ Configurações</button></span></div>
-<div class="wrap"><div class="term">
-<div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local</span></div>
+.foot{text-align:center;color:#4d7a5c;font-size:12px;margin-top:18px;letter-spacing:1px}
+@media(max-width:560px){body{padding:12px}.body{padding:18px}.seg .btn{min-width:100%}.nav{justify-content:center}}
+</style></head><body><div class="wrap">
+<div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>
+<button class="btn" id="navNew">Nova busca</button>
+<button class="btn" id="navHist">Histórico</button>
+<button class="btn" id="navCfg">⚙ Configurações</button></span></div>
+<div class="term">
+<div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local · v1.0.0</span></div>
 <div class="body">
 <h1>⌕ XRAVM13</h1>
-<div class="chips"><span class="chip" data-mode="Fast">Fast <b>113</b></span><span class="chip sel" data-mode="Caçada">Caçada <b>1.098</b></span><span class="chip" data-mode="M13">M13 <b>29.597</b></span><span class="chip">versão <b>1.0.0</b></span></div>
-<label>Usernames para buscar (um por linha ou separados por vírgula)</label>
-<textarea id="u" placeholder="ravenastar"></textarea>
-<div class="seg" id="seg"><button data-mode="Fast">Fast (113 sites)</button><button data-mode="Caçada" class="sel">Caçada (1.098 sites)</button><button data-mode="M13">M13 (29.597 sites)</button></div>
-<select id="scan" style="display:none"><option>Fast</option><option selected>Caçada</option><option>M13</option></select>
-<div class="panel" id="cfg"><b>Configurações</b>
-<label class="check"><input type="checkbox" id="nsfw"> Incluir NSFW</label>
-<label>Top (limite de sites, opcional)</label><input id="top" type="number" min="1" placeholder="sem limite">
-<label>Categoria (opcional)</label><input id="cat" placeholder="social">
-</div>
+<p class="sub">OSINT POR USERNAME · SOMENTE LOCALHOST · SUPERFÍCIES PÚBLICAS</p>
+<div class="field"><div class="label-row"><label>Usernames para buscar</label><span class="idx">01</span></div>
+<div class="prompt"><textarea id="u" placeholder="ravenastar (um por linha ou separados por vírgula)"></textarea></div></div>
+<div class="field"><div class="label-row"><label>Modo de busca</label><span class="idx">02</span></div>
+<div class="seg" id="seg"><button class="btn" data-mode="Fast">Fast · 113 sites</button><button class="btn sel" data-mode="Caçada">Caçada · 1.098 sites</button><button class="btn" data-mode="M13">M13 · 29.597 sites</button></div></div>
+<div class="panel" id="cfg"><b>⚙ Configurações</b>
+<label class="check" style="margin-top:14px"><input type="checkbox" id="nsfw"> Incluir NSFW</label>
+<div class="field" style="margin-top:14px"><div class="label-row"><label>Top (limite de sites)</label><span class="idx">03</span></div>
+<div class="prompt"><input id="top" type="number" min="1" placeholder="sem limite"></div></div>
+<div class="field"><div class="label-row"><label>Categoria</label><span class="idx">04</span></div>
+<div class="prompt"><input id="cat" placeholder="social"></div></div></div>
 <div class="panel" id="hist"><b>Histórico de relatórios</b><ul id="histList"></ul></div>
-<button id="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3a6.5 6.5 0 0 1 5.13 10.53l4.87 4.87-1.41 1.41-4.87-4.87A6.5 6.5 0 1 1 9.5 3m0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg>Buscar</button>
-<button id="stop"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>Cancelar</button>
+<button id="go">⌕ BUSCAR</button>
+<button id="stop">■ Cancelar</button>
 <div class="bar" id="bar"><i></i></div>
 <div id="status"><span class="spinner" id="spin"></span><span id="msg"></span></div>
-</div></div><div class="foot">127.0.0.1 · nada exposto na rede · Ctrl+C no terminal encerra</div></div>
+</div></div>
+<div class="foot">127.0.0.1 · nada exposto na rede · Ctrl+C no terminal encerra</div></div>
 <script>
 const st=document.getElementById('msg'),spin=document.getElementById('spin'),bar=document.getElementById('bar');
 const go=document.getElementById('go'),stop=document.getElementById('stop');
-let poll=null;
+let mode='Caçada',poll=null;
 function idle(){go.disabled=false;go.style.opacity=1;stop.style.display='none';spin.style.display='none';bar.style.display='none';}
 stop.onclick=async()=>{await fetch('/cancel',{method:'POST',body:''});};
+document.querySelectorAll('#seg .btn').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;
+ document.querySelectorAll('#seg .btn').forEach(x=>x.classList.toggle('sel',x===b));});
 go.onclick=async()=>{
  const u=document.getElementById('u').value.trim();
  if(!u){st.textContent='Informe um username.';return;}
  go.disabled=true;go.style.opacity=.5;stop.style.display='block';spin.style.display='block';bar.style.display='block';st.textContent='Iniciando scan...';
  const r=await fetch('/scan',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({username:u,scan:document.getElementById('scan').value,nsfw:document.getElementById('nsfw').checked,top:document.getElementById('top').value,category:document.getElementById('cat').value})});
+  body:JSON.stringify({username:u,scan:mode,nsfw:document.getElementById('nsfw').checked,
+   top:document.getElementById('top').value,category:document.getElementById('cat').value})});
  if(!r.ok){idle();st.textContent='Erro: '+(await r.text());return;}
  poll=setInterval(async()=>{
   const s=await (await fetch('/status')).json();
-  if(s.state==='running'){st.textContent='Escaneando '+u+' · '+document.getElementById('scan').value+' · '+(s.done||0)+'/'+(s.total||'?')+' · '+s.elapsed+'s';}
+  if(s.state==='running'){st.textContent='Escaneando '+u+' · '+mode+' · '+(s.done||0)+'/'+(s.total||'?')+' · '+s.elapsed+'s';}
   else if(s.state==='done'){clearInterval(poll);location.href='/report';}
   else if(s.state==='error'){clearInterval(poll);idle();st.textContent='Erro no scan: '+s.error;}
   else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
  },1000);
 };
-const sel=document.getElementById('scan');
-function syncChips(){document.querySelectorAll('.chip[data-mode]').forEach(c=>c.classList.toggle('sel',c.dataset.mode===sel.value));}
-document.querySelectorAll('.chip[data-mode]').forEach(c=>c.onclick=()=>{sel.value=c.dataset.mode;syncChips();});
-sel.onchange=syncChips;syncChips();
-document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{sel.value=b.dataset.mode;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('sel',x===b));syncChips();});
 document.getElementById('navNew').onclick=()=>{document.getElementById('u').value='';document.getElementById('u').focus();};
 document.getElementById('navCfg').onclick=()=>{const c=document.getElementById('cfg');c.style.display=c.style.display==='block'?'none':'block';};
 document.getElementById('navHist').onclick=async()=>{const h=document.getElementById('hist');h.style.display=h.style.display==='block'?'none':'block';
  const items=await (await fetch('/history')).json();
  document.getElementById('histList').innerHTML=items.length?items.map(i=>'<li><a href="/report?dir='+encodeURIComponent(i)+'">'+i+'</a></li>').join(''):'<li>Nenhum relatório ainda.</li>';};
 </script></body></html>
+
 '@
     try {
         try { [Console]::TreatControlCAsInput = $true } catch {}
