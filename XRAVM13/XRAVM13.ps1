@@ -784,12 +784,11 @@ try {
         # /root não é acessível pelo Windows; copia para pasta pública do Windows.
         if ($script:IsWsl -and (Test-Path -LiteralPath '/mnt/c/Users/Public')) {
             try {
-                $publicDir = '/mnt/c/Users/Public/XRAVM13'
+                $publicDir = Join-Path '/mnt/c/Users/Public/XRAVM13' (Split-Path $outDir -Leaf)
                 New-Item -ItemType Directory -Path $publicDir -Force | Out-Null
-                $publicFile = Join-Path $publicDir ("{0}-report.html" -f (Split-Path $outDir -Leaf))
-                Copy-Item -LiteralPath $htmlReport -Destination $publicFile -Force
-                $htmlReport = $publicFile
-                Write-C "  ▤ report.html copiado para C:\Users\Public\XRAVM13" 'Green'
+                Copy-Item -Path (Join-Path $outDir '*') -Destination $publicDir -Recurse -Force
+                $htmlReport = Join-Path $publicDir 'report.html'
+                Write-C "  ▤ Relatório completo copiado para C:\Users\Public\XRAVM13\$(Split-Path $outDir -Leaf)" 'Green'
             } catch {}
         }
         $explorer = (Get-Command 'explorer.exe' -ErrorAction SilentlyContinue).Source
