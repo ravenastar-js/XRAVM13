@@ -251,11 +251,3 @@ xravm13 ravenastar -Scan Fast
 xravm13 ravenastar -Scan M13
 ```
 
-<h2>
-  <img src="https://api.iconify.design/mdi/web.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Interface web
-</h2>
-
-```bash
-xravm13 -Web
-```
