@@ -325,23 +325,23 @@ Os status são honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleN
 > <img src="https://api.iconify.design/mdi/map.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Mapa de manutenção** <img src="https://api.iconify.design/mdi/wrench.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> arquitetura, módulos e onde mexer: [`XRAVM13/docs/md/ARCHITECTURE.md`](XRAVM13/docs/md/ARCHITECTURE.md)
 
 ```text
-XRAVM13-main.zip
-├─ README.md                 este arquivo
-├─ LICENSE                   licença MIT
-├─ LEGAL.md                  bases legais e normas de referência
-├─ .gitignore / .gitattributes
-└─ XRAVM13/                  a ferramenta
-   ├─ run.cmd / install.cmd / uninstall.cmd
-   ├─ run.sh / install.sh / uninstall.sh
-   ├─ xravm13.cmd / xm13.cmd    comandos globais (Windows)
-   ├─ xravm13 / xm13            comandos globais (Linux)
-   ├─ XRAVM13.ps1               ponto de entrada fino
-   ├─ assets/                   dados: config, banner, símbolos, bases
-   ├─ src/                      código, um módulo por responsabilidade
-   ├─ scripts/                  instalador e desinstalador
-   ├─ docs/guias/               guias por sistema e comandos
-   ├─ docs/md/                  arquitetura
-   └─ reports/                  saída gerada, nunca código
+📦 XRAVM13-main.zip
+├─ 📖 README.md                 este arquivo
+├─ ⚖️ LICENSE                   licença MIT
+├─ 📜 LEGAL.md                  bases legais e normas de referência
+├─ 🙈 .gitignore / .gitattributes
+└─ 🕵️ XRAVM13/                  a ferramenta
+   ├─ 🪟 run.cmd / install.cmd / uninstall.cmd
+   ├─ 🐧 run.sh / install.sh / uninstall.sh
+   ├─ ⌨️ xravm13.cmd / xm13.cmd    comandos globais (Windows)
+   ├─ ⌨️ xravm13 / xm13            comandos globais (Linux)
+   ├─ 🚀 XRAVM13.ps1               ponto de entrada fino
+   ├─ 🗄️ assets/                   dados: config, banner, símbolos, bases
+   ├─ 🧩 src/                      código, um módulo por responsabilidade
+   ├─ 🛠️ scripts/                  instalador e desinstalador
+   ├─ 📚 docs/guias/               guias por sistema e comandos
+   ├─ 🏗️ docs/md/                  arquitetura
+   └─ 📊 reports/                  saída gerada, nunca código
 ```
 
 ---
