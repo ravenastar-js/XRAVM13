@@ -3,7 +3,27 @@
   XRAVM13 no Linux
 </h1>
 
-PowerShell 7 (`pwsh`) instalado. Sem sudo.
+PowerShell 7 (`pwsh`) instalado. Sem sudo para a ferramenta; o `pwsh`, se faltar, instala assim (Debian/Kali/Ubuntu, x64):
+
+```bash
+sudo apt update && sudo apt install -y curl tar libicu-dev
+```
+
+```bash
+curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-x64.tar.gz
+```
+
+```bash
+sudo mkdir -p /opt/pwsh && sudo tar -xzf powershell-7.6.6-linux-x64.tar.gz -C /opt/pwsh
+```
+
+```bash
+sudo chmod +x /opt/pwsh/pwsh && sudo ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
+```
+
+```bash
+pwsh --version
+```
 
 <h2>
   <img src="https://api.iconify.design/mdi/download.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
