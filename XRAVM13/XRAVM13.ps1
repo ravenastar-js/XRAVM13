@@ -781,6 +781,17 @@ try {
     $htmlReport = Join-Path $outDir 'report.html'
     if (($OpenReport -or ($script:IsWsl -and -not $NonInteractive)) -and
         (Test-Path -LiteralPath $htmlReport)) {
+        # /root não é acessível pelo Windows; copia para pasta pública do Windows.
+        if ($script:IsWsl -and (Test-Path -LiteralPath '/mnt/c/Users/Public')) {
+            try {
+                $publicDir = '/mnt/c/Users/Public/XRAVM13'
+                New-Item -ItemType Directory -Path $publicDir -Force | Out-Null
+                $publicFile = Join-Path $publicDir ("{0}-report.html" -f (Split-Path $outDir -Leaf))
+                Copy-Item -LiteralPath $htmlReport -Destination $publicFile -Force
+                $htmlReport = $publicFile
+                Write-C "  ▤ report.html copiado para C:\Users\Public\XRAVM13" 'Green'
+            } catch {}
+        }
         $explorer = (Get-Command 'explorer.exe' -ErrorAction SilentlyContinue).Source
         if (-not $explorer -and (Test-Path -LiteralPath '/mnt/c/Windows/explorer.exe')) {
             $explorer = '/mnt/c/Windows/explorer.exe'
