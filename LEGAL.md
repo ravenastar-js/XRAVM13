@@ -78,9 +78,9 @@
 
 | Norma | Âmbito |
 | :--- | :--- |
-| **[ISO/IEC 27001](https://www.iso27001security.com/html/27001)** | Sistemas de gestão da segurança da informação |
-| **[ISO/IEC 27037](https://www.iso27001security.com/html/27037)** | Diretrizes para identificação, coleta, aquisição e preservação de evidências digitais |
-| **[ISO/IEC 27042](https://www.iso27001security.com/html/27042)** | Diretrizes para análise e interpretação de evidências digitais |
-| **[ISO/IEC 27043](https://www.iso27001security.com/html/27043)** | Diretrizes para investigação de incidentes de segurança da informação |
-| **[NIST IR 8387](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8387.pdf)** | Referência do Instituto Nacional de Padrões e Tecnologia para investigação digital e preservação de evidências |
+| <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **[ISO/IEC 27001](https://www.iso27001security.com/html/27001)** | Sistemas de gestão da segurança da informação |
+| <img src="https://api.iconify.design/mdi/content-save-search.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **[ISO/IEC 27037](https://www.iso27001security.com/html/27037)** | Diretrizes para identificação, coleta, aquisição e preservação de evidências digitais |
+| <img src="https://api.iconify.design/mdi/file-search.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **[ISO/IEC 27042](https://www.iso27001security.com/html/27042)** | Diretrizes para análise e interpretação de evidências digitais |
+| <img src="https://api.iconify.design/mdi/magnify-scan.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **[ISO/IEC 27043](https://www.iso27001security.com/html/27043)** | Diretrizes para investigação de incidentes de segurança da informação |
+| <img src="https://api.iconify.design/mdi/bank.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **[NIST IR 8387](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8387.pdf)** | Referência do Instituto Nacional de Padrões e Tecnologia para investigação digital e preservação de evidências |
 
