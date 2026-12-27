@@ -152,6 +152,28 @@ box-shadow:0 20px 60px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(46,230,166,.3),i
 .dot.r{background:rgba(255,107,107,.35);box-shadow:0 0 12px rgba(255,107,107,.8),inset 0 0 6px rgba(255,107,107,.6)}
 .dot.y{background:rgba(245,196,81,.35);box-shadow:0 0 12px rgba(245,196,81,.8),inset 0 0 6px rgba(245,196,81,.6)}
 .dot.g{background:rgba(46,230,166,.35);box-shadow:0 0 12px rgba(46,230,166,.8),inset 0 0 6px rgba(46,230,166,.6)}
+.term .line-anim{margin:10px 0}.term .line-anim path{animation-duration:2.6s}
+.hero svg{position:relative}
+.fp-scan{position:relative;overflow:hidden;display:inline-block}
+.fp-scan::after{content:"";position:absolute;left:0;right:0;height:34%;top:-40%;
+background:linear-gradient(180deg,transparent,rgba(160,255,215,.45),transparent);
+animation:fpscan 3.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fpscan{to{top:110%}}
+@media(prefers-reduced-motion:reduce){.fp-scan::after{animation:none}}
+
+.term{position:relative}
+.term::after{display:block;content:"";position:absolute;left:0;right:0;height:2px;top:-4px;z-index:1;pointer-events:none;
+background:linear-gradient(90deg,transparent,rgba(46,230,166,.22),transparent);
+animation:scan 7s ease-in-out infinite}
+@keyframes scan{0%{top:-4px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+.fp-scan::after{display:none}
+@media(prefers-reduced-motion:reduce){.term::after{animation:none}}
+.term::after{height:3px;background:linear-gradient(90deg,transparent,rgba(46,230,166,.65),rgba(159,242,207,.9),rgba(46,230,166,.65),transparent);box-shadow:0 0 14px rgba(46,230,166,.55)}.term{clip-path:none;overflow:hidden}.term::after{display:none}.term{box-shadow:0 20px 60px -20px rgba(0,0,0,.8)}.term{box-shadow:none;filter:none}.wrap{box-shadow:none}.term{border-radius:2px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+background:linear-gradient(180deg,#071912,#061a13);border:1px solid #1d5441}
+.term{padding:clamp(18px,3vw,34px)}
+label{letter-spacing:.14em;font-size:11px;color:#80b39c}
+.seg button{transition:all .2s}
+#go{transition:all .2s}#go:hover{filter:brightness(1.08)}
 </style></head><body><div class="wrap">
 <div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>
 <button class="btn" id="navNew">Nova busca</button>
@@ -160,7 +182,7 @@ box-shadow:0 20px 60px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(46,230,166,.3),i
 <div class="term">
 <div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>web local · v1.0.0</span></div>
 <div class="body">
-<div class="hero">__BANNER__<div class="fp">__FINGERPRINT__</div></div>
+<div class="hero">__BANNER__<div class="fp"><span class="fp-scan">__FINGERPRINT__</span></div></div>
 <p class="sub"><svg class="line-anim" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ulGrad" x1="0" x2="1"><stop offset="0" stop-color="#2ee6a6"/><stop offset="1" stop-color="#2ee6a6" stop-opacity="0"/></linearGradient></defs><path d="M2 4 Q 300 0 598 4" fill="none" stroke="url(#ulGrad)" stroke-width="2.5" stroke-linecap="round"/></svg>OSINT POR USERNAME · SOMENTE LOCALHOST · SUPERFÍCIES PÚBLICAS</p>
 <div class="field"><div class="label-row"><label>Username para buscar</label><span class="idx">01</span></div>
 <div class="prompt"><input id="u" placeholder="ravenastar (separe vários por vírgula)"></div></div>
