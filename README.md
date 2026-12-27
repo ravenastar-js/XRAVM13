@@ -148,6 +148,14 @@ xravm13 ravenastar
 
 ```bash
 # Linux
+# Instalar o PowerShell 7 (se faltar)
+sudo apt update && sudo apt install -y curl tar libicu-dev git
+curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-x64.tar.gz
+sudo mkdir -p /opt/pwsh && sudo tar -xzf powershell-7.6.6-linux-x64.tar.gz -C /opt/pwsh
+sudo chmod +x /opt/pwsh/pwsh && sudo ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
+rm powershell-7.6.6-linux-x64.tar.gz
+
+# Instalar a ferramenta
 cd ~
 git clone https://github.com/ravenastar-js/XRAVM13.git
 cd XRAVM13/XRAVM13 && bash install.sh
@@ -158,12 +166,7 @@ xravm13 ravenastar
 cd ~/XRAVM13 && git pull
 cd XRAVM13 && bash install.sh
 
-# Comandos úteis
-xravm13 ravenastar -Scan Fast
-xravm13 ravenastar -Scan M13
-xravm13 -Web
-xravm13 -Doctor
-xravm13 -Help
+# Desinstalar
 xravm13 del
 ```
 
