@@ -98,16 +98,70 @@ button:hover,.seg button:hover{border-color:#2ee6a6;color:#2ee6a6;box-shadow:0 0
 input{background:#04100c;border:1px solid #1d5441;color:#e0f7ed;border-radius:8px}
 input:focus{border-color:#2a7057;box-shadow:0 0 0 3px rgba(46,230,166,.25);outline:none}
 @media(max-width:640px){.term{padding:16px}}
+
+/* CRT verde, sem redundância */
+.nav .brand{display:none}
+.term{position:relative;overflow:hidden;border-radius:clamp(14px,3.4vw,26px)/clamp(12px,2.8vw,22px);
+background:radial-gradient(ellipse at 50% 40%,#06281a 0%,#041a10 60%,#020d08 100%);
+box-shadow:inset 0 0 0 2px #050505,inset 0 0 70px rgba(0,0,0,.9),inset 0 0 22px rgba(46,230,166,.2),0 24px 60px rgba(0,0,0,.7)}
+.term::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%),
+linear-gradient(115deg,rgba(255,255,255,.06),transparent 22%),
+repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.term::after{content:"";position:absolute;left:0;right:0;top:-20%;height:18%;z-index:3;pointer-events:none;
+background:linear-gradient(180deg,transparent,rgba(46,230,166,.07),transparent);animation:crtroll 7s linear infinite}
+@keyframes crtroll{to{transform:translateY(700%)}}
+@media(prefers-reduced-motion:reduce){.term::after{animation:none}}
+
+.wrap{background:linear-gradient(160deg,#3a3a3f,#232326 45%,#141416);border:1px solid #4a4a50;
+border-radius:clamp(18px,4vw,30px);padding:clamp(8px,2.2vw,20px);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 40px rgba(46,230,166,.18)}
+.term{animation:crton .6s cubic-bezier(.2,.8,.2,1) .15s backwards}
+@keyframes crton{0%{transform:scale(.02,.004);filter:brightness(6)}35%{transform:scale(1,.006);filter:brightness(5)}
+70%{transform:scale(1,1.03);filter:brightness(2)}100%{transform:scale(1,1);filter:brightness(1)}}
+.bezel{display:flex;justify-content:space-between;align-items:center;padding:.7rem .4rem .2rem;color:#a8b3c4;font-size:.85rem}
+.knob{display:inline-block;width:18px;height:18px;border-radius:50%;margin-left:.7rem;vertical-align:middle;
+background:conic-gradient(from 30deg,#55555c,#1c1c1f,#55555c,#1c1c1f,#55555c);box-shadow:0 1px 2px rgba(0,0,0,.8)}
+.power{color:#2ee6a6;margin-left:.7rem;filter:drop-shadow(0 0 4px rgba(46,230,166,.8))}
+@media(prefers-reduced-motion:reduce){.term{animation:none}}
+
+.wrap{background:transparent;border:0;box-shadow:none;padding:0}
+body{background-image:none}
+.line-anim{display:block;width:100%;height:2px;margin:14px 0}
+.line-anim path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:drawline 2.4s ease forwards}
+@keyframes drawline{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.line-anim path{stroke-dashoffset:0;animation:none}}
+
+.term{background:#071912;border:1px solid #1d5441;border-radius:10px;
+box-shadow:0 20px 60px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(46,230,166,.3),inset 0 1px 0 rgba(46,230,166,.06)}
+.term::before,.term::after{display:none}
+
+.bar-top{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.line-anim{height:8px;margin:6px 0 10px}
+.line-anim path{stroke-dasharray:600;stroke-dashoffset:600;animation:drawline 1.8s ease .3s forwards}
+@media(max-width:640px){.wrap{max-width:100%}.term{padding:14px}.seg{flex-wrap:wrap}.seg button{flex:1 1 30%}}
+
+.hero{display:flex;align-items:center;gap:18px}
+@media(max-width:720px){.hero{flex-direction:column-reverse;text-align:center}
+.hero svg{margin:0 auto}.banner-canvas{margin:0 auto}}
+
+.dot{box-shadow:inset 0 1px 2px rgba(255,255,255,.45),0 0 8px currentColor}
+.dot.r{background:#ff6b6b;color:#ff6b6b}.dot.y{background:#f5c451;color:#f5c451}.dot.g{background:#2ee6a6;color:#2ee6a6}
+
+.dot{backdrop-filter:blur(2px);border:1px solid currentColor}
+.dot.r{background:rgba(255,107,107,.35);box-shadow:0 0 12px rgba(255,107,107,.8),inset 0 0 6px rgba(255,107,107,.6)}
+.dot.y{background:rgba(245,196,81,.35);box-shadow:0 0 12px rgba(245,196,81,.8),inset 0 0 6px rgba(245,196,81,.6)}
+.dot.g{background:rgba(46,230,166,.35);box-shadow:0 0 12px rgba(46,230,166,.8),inset 0 0 6px rgba(46,230,166,.6)}
 </style></head><body><div class="wrap">
 <div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>
 <button class="btn" id="navNew">Nova busca</button>
 <button class="btn" id="navHist">Histórico</button>
 <button class="btn" id="navCfg">⚙ Configurações</button></span></div>
 <div class="term">
-<div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local · v1.0.0</span></div>
+<div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>web local · v1.0.0</span></div>
 <div class="body">
 <div class="hero">__BANNER__<div class="fp">__FINGERPRINT__</div></div>
-<p class="sub">OSINT POR USERNAME · SOMENTE LOCALHOST · SUPERFÍCIES PÚBLICAS</p>
+<p class="sub"><svg class="line-anim" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ulGrad" x1="0" x2="1"><stop offset="0" stop-color="#2ee6a6"/><stop offset="1" stop-color="#2ee6a6" stop-opacity="0"/></linearGradient></defs><path d="M2 4 Q 300 0 598 4" fill="none" stroke="url(#ulGrad)" stroke-width="2.5" stroke-linecap="round"/></svg>OSINT POR USERNAME · SOMENTE LOCALHOST · SUPERFÍCIES PÚBLICAS</p>
 <div class="field"><div class="label-row"><label>Username para buscar</label><span class="idx">01</span></div>
 <div class="prompt"><input id="u" placeholder="ravenastar (separe vários por vírgula)"></div></div>
 <div class="field"><div class="label-row"><label>Modo de busca</label><span class="idx">02</span></div>
