@@ -417,7 +417,7 @@ __GLYPHS__
     shown.textContent = count + " resultado(s)";
     document.getElementById("empty").style.display = count ? "none" : "block";
   }
-  Array.prototype.forEach.call(document.querySelectorAll(".filter"), function (btn) {
+  Array.prototype.forEach.call(document.querySelectorAll(".filter[data-filter]"), function (btn) {
     btn.addEventListener("click", function () {
       Array.prototype.forEach.call(document.querySelectorAll(".filter"), function (b) {
         b.classList.remove("on");
