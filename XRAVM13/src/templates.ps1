@@ -122,7 +122,7 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .filter{background:var(--panel);color:var(--soft);border:1px solid var(--line2);
   border-radius:999px;padding:7px 16px;transition:all .2s}
 .filter:hover{border-color:var(--acc2);color:var(--acc)}
-.board-bar{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.board-bar{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .board-btn{flex:1;padding:8px;background:transparent;color:var(--soft);border:1px solid var(--line2);border-radius:8px;cursor:pointer;font:inherit;font-size:12px}
 .board-btn:hover{border-color:var(--acc2);color:var(--acc)}
 .board-btn.danger:hover{border-color:#ff6e6e;color:#ff6e6e}
@@ -382,7 +382,7 @@ __GLYPHS__
     <button class="filter" data-filter="blocked">Blocked</button>
     <button class="filter" data-filter="avatar">Avatar</button>
     <button class="filter" data-filter="all">Todos</button>
-    <button class="filter" data-filter="quadro">📌 Quadro investigativo</button>
+    <button class="filter" data-filter="quadro">Quadro investigativo</button>
     <select class="sort" id="sort" aria-label="Ordenar resultados"><option value="conf">maior confiança</option><option value="site">site A-Z</option><option value="status">status</option></select>
     <input class="search" id="search" type="search" placeholder="filtrar por site, categoria ou URL..." aria-label="Filtrar resultados">
     <span class="shown" id="shown"></span>
@@ -468,6 +468,8 @@ __GLYPHS__
   var state = {};
   try { state = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { state = {}; }
   function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+  var pinSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg>';
+  var trashSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
   cards.forEach(function (card, i) {
     var id = card.getAttribute("data-search") || String(i);
     if (state[id] === "pinned") { card.classList.add("pinned"); }
@@ -475,8 +477,8 @@ __GLYPHS__
     var bar = document.createElement("div"); bar.className = "board-bar";
     var pin = document.createElement("button"); pin.className = "board-btn";
     var del = document.createElement("button"); del.className = "board-btn danger";
-    function label() { pin.textContent = card.classList.contains("pinned") ? "📌 no quadro" : "📌 fixar no quadro"; }
-    label(); del.textContent = "✕ remover";
+    function label() { pin.innerHTML = pinSvg + (card.classList.contains("pinned") ? " no quadro" : " fixar no quadro"); }
+    label(); del.innerHTML = trashSvg + " remover";
     pin.addEventListener("click", function () {
       card.classList.toggle("pinned");
       state[id] = card.classList.contains("pinned") ? "pinned" : "";
@@ -486,7 +488,7 @@ __GLYPHS__
       card.classList.add("removed"); card.classList.remove("pinned");
       state[id] = "removed"; save(); apply();
     });
-    bar.appendChild(pin); bar.appendChild(del); card.appendChild(bar);
+    bar.appendChild(pin); bar.appendChild(del); (card.querySelector(".body") || card).appendChild(bar);
   });
   apply();
 })();
