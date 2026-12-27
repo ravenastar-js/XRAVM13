@@ -149,7 +149,7 @@ cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
 xravm13 del
 
 # Remoção total e reinstalar
-xravm13 del; cd $HOME; Remove-Item -Recurse -Force XRAVM13; git clone https://github.com/ravenastar-js/XRAVM13; cd XRAVM13\XRAVM13; .\install.cmd; xravm13 -Web
+xravm13 del; cd $HOME; Remove-Item -Recurse -Force XRAVM13; git clone https://github.com/ravenastar-js/XRAVM13; cd XRAVM13\XRAVM13; .\install.cmd; xravm13
 ```
 
 **Linux (PowerShell 7):** a mesma ferramenta roda no Linux com `pwsh` instalado, sem sudo:
@@ -181,7 +181,7 @@ cd ~/XRAVM13 && git pull && cd XRAVM13 && bash install.sh && xravm13 -Web
 xravm13 del
 
 # Remoção total e reinstalar
-xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13 -Web
+xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13
 ```
 
 Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`. No Windows, o equivalente é `xravm13 install windows` (ou dois cliques em `install.cmd`). `xravm13 home` e `xravm13 del` funcionam nos dois sistemas; a GUI HTA é exclusiva do Windows, no Linux o `report.html` abre no navegador.
@@ -214,7 +214,7 @@ cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 &
 xravm13 del
 
 # Remoção total e reinstalar
-xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13 -Web
+xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13
 ```
 
 Relatório em `Download/XRAVM13`: rode `termux-setup-storage` no Termux, fora do Debian, uma única vez.

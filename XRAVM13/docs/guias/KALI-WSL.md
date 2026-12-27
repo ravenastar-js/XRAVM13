@@ -185,5 +185,5 @@ cd /home/Kali/XRAVM13 && git pull && cd XRAVM13 && bash install.sh && xravm13 -W
 </h2>
 
 ```bash
-xravm13 del; rm -rf /home/Kali/XRAVM13 && cd /home/Kali && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13 -Web
+xravm13 del; rm -rf /home/Kali/XRAVM13 && cd /home/Kali && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13
 ```

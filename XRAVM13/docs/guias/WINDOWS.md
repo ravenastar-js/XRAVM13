@@ -185,5 +185,5 @@ cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
 </h2>
 
 ```powershell
-xravm13 del; cd $HOME; Remove-Item -Recurse -Force XRAVM13; git clone https://github.com/ravenastar-js/XRAVM13; cd XRAVM13\XRAVM13; .\install.cmd; xravm13 -Web
+xravm13 del; cd $HOME; Remove-Item -Recurse -Force XRAVM13; git clone https://github.com/ravenastar-js/XRAVM13; cd XRAVM13\XRAVM13; .\install.cmd; xravm13
 ```

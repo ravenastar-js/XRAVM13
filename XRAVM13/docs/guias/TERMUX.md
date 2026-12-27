@@ -212,5 +212,5 @@ cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 &
 </h2>
 
 ```bash
-xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13 -Web
+xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13
 ```
