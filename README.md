@@ -199,10 +199,18 @@ apt update && apt install -y curl tar git libicu-dev
 curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-arm64.tar.gz
 mkdir -p /opt/pwsh && tar -xzf powershell-7.6.6-linux-arm64.tar.gz -C /opt/pwsh
 chmod +x /opt/pwsh/pwsh && ln -sf /opt/pwsh/pwsh /usr/local/bin/pwsh
+rm powershell-7.6.6-linux-arm64.tar.gz
 git clone https://github.com/ravenastar-js/XRAVM13
 cd XRAVM13/XRAVM13 && bash install.sh
 export PATH="$HOME/.local/bin:$PATH"
 xravm13 ravenastar
+
+# Atualizar
+cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main
+cd XRAVM13 && bash install.sh
+
+# Desinstalar
+xravm13 del
 ```
 
 Relatório em `Download/XRAVM13`: rode `termux-setup-storage` no Termux, fora do Debian, uma única vez.
