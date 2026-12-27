@@ -32,9 +32,13 @@ background-size:auto,48px 48px,48px 48px,48px 48px,12px 12px,12px 12px}
 .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .brand{color:#6effa8;font-weight:bold;font-size:20px;letter-spacing:1px;text-shadow:0 0 14px #6effa866}
 .btn{position:relative;cursor:pointer;border:1px solid #1f7a45;background:#04140a;color:#c8ffd8;
-padding:10px 16px;font:inherit;border-radius:8px;transition:.25s}
+padding:10px 16px;font:inherit;transition:.25s;
+clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+filter:drop-shadow(0 0 1px #1f7a45)}
 .btn:hover{border-color:#6effa8;box-shadow:0 0 18px #6effa855,inset 0 0 12px #6effa822;color:#fff}
-.term{border:1px solid #1f7a45;background:#04140a;border-radius:14px;overflow:hidden;box-shadow:0 0 40px #6effa81a}
+.term{background:#04140a;box-shadow:0 0 40px #6effa81a;
+clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+filter:drop-shadow(0 0 1px #1f7a45)}
 .bar-top{display:flex;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid #1f7a4555;background:#061f10}
 .dot{width:12px;height:12px;border-radius:50%}.r{background:#ff6e6e}.y{background:#ffd76e}.g{background:#6effa8}
 .bar-top span{color:#8fe6ae;font-size:13px;margin-left:8px;letter-spacing:1px}
@@ -58,7 +62,8 @@ textarea:focus,input:focus{outline:none;border-color:#6effa8;box-shadow:0 0 0 2p
 .check{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px}
 .check input{width:auto;padding:0}
 #go{width:100%;margin-top:22px;padding:17px;font-size:17px;font-weight:bold;letter-spacing:2px;
-background:#6effa8;color:#04140a;border:0;cursor:pointer;transition:.25s;border-radius:10px}
+background:#6effa8;color:#04140a;border:0;cursor:pointer;transition:.25s;
+clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 #go:hover{box-shadow:0 0 30px #6effa888;filter:brightness(1.08)}
 #stop{width:100%;margin-top:12px;padding:15px;background:#ff6e6e;color:#2a0505;border:0;font:inherit;font-weight:bold;cursor:pointer;display:none;border-radius:4px}
 #status{margin-top:16px;color:#8fe6ae;min-height:1.2em;display:flex;align-items:center;gap:10px}
