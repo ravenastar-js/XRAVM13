@@ -74,8 +74,10 @@
 
 ---
 
-<div align="center">
+<p align="center">
+  <img src="https://api.iconify.design/mdi/scale-balance.svg?color=%236effa8" width="32" height="32" />
+</p>
 
-**XRAVM13** · XRAV + M13 · BASES LEGAIS a partir de [xrav.win/recon/links](https://xrav.win/recon/links)
+<p align="center"><b>XRAVM13</b> · XRAV + M13 · BASES LEGAIS</p>
 
-</div>
+<p align="center">a partir de <a href="https://xrav.win/recon/links">xrav.win/recon/links</a></p>
