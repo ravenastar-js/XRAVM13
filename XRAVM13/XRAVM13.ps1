@@ -789,6 +789,8 @@ try {
                 Copy-Item -Path (Join-Path $outDir '*') -Destination $publicDir -Recurse -Force
                 $htmlReport = Join-Path $publicDir 'report.html'
                 Write-C "  ▤ Relatório completo copiado para C:\Users\Public\XRAVM13\$(Split-Path $outDir -Leaf)" 'Green'
+                Remove-Item -LiteralPath $outDir -Recurse -Force -ErrorAction SilentlyContinue
+                Write-C "  ✓ Cópia local do WSL removida." 'DarkGray'
             } catch {}
         }
         $explorer = (Get-Command 'explorer.exe' -ErrorAction SilentlyContinue).Source
