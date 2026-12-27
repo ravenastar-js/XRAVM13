@@ -414,6 +414,135 @@ box-shadow:0 0 18px rgba(34,197,94,.45)}
 .filter[data-filter="blocked"].on{background:#eec17c;border-color:#eec17c;box-shadow:0 0 18px rgba(238,193,124,.45)}
 .filter[data-filter="avatar"].on{background:#5fd0ff;border-color:#5fd0ff;box-shadow:0 0 18px rgba(95,208,255,.45)}
 .filter[data-filter="quadro"].on{background:#ff7ab8;border-color:#ff7ab8;box-shadow:0 0 18px rgba(255,122,184,.45)}
+
+/* análise integral do zip: cat-btn + dossier fiéis aos tokens dela */
+.filter{position:relative;overflow:hidden;border-radius:2px;padding:.55rem 1rem;
+font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+color:#a8b3c4;background:rgba(8,12,9,.85);border:1px solid rgba(71,85,105,.7);
+transition:color .2s,border-color .2s,background-color .2s}
+.filter::before{content:"";position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(69,190,108,.2),transparent);
+transform:translateX(-101%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.filter:hover::before,.filter.on::before{transform:translateX(0)}
+.filter:hover{color:#57f287;border-color:rgba(69,190,108,.6);box-shadow:none;background:rgba(8,12,9,.85)}
+.filter.on{background:rgba(69,190,108,.2);border-color:rgba(69,190,108,.55);color:#57f287;box-shadow:none}
+.filter[data-filter="possible"].on{background:rgba(167,139,250,.18);border-color:rgba(167,139,250,.55);color:#c4b5fd}
+.filter[data-filter="blocked"].on{background:rgba(238,193,124,.16);border-color:rgba(238,193,124,.55);color:#eec17c}
+.filter[data-filter="avatar"].on{background:rgba(95,208,255,.15);border-color:rgba(95,208,255,.55);color:#5fd0ff}
+.filter[data-filter="quadro"].on{background:rgba(255,122,184,.15);border-color:rgba(255,122,184,.55);color:#ff7ab8}
+.card{border-radius:2px;border:1px solid color-mix(in srgb,var(--status) 28%,transparent)}
+.card::before{top:-1px;left:-1px;width:14px;height:14px}
+.card::after{bottom:-1px;right:-1px;width:14px;height:14px}
+.card .top{border-bottom:1px dashed rgba(148,163,184,.2)}
+.card img{padding:4px;background:#000}
+.search:focus{box-shadow:0 0 0 3px rgba(69,190,108,.3);outline:none}
+
+.card img{filter:none}
+.filter{display:inline-flex;align-items:center;gap:.5rem}
+.filter .idx{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.58rem;color:#45be6c;opacity:.75}
+.filter .cnt{padding:.05rem .35rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.6rem;
+border:1px solid currentColor;border-radius:2px;opacity:.75}
+.filter svg{width:14px;height:14px;flex:none}
+
+.filter{transition:color .2s,border-color .2s,background-color .2s,transform .2s,box-shadow .2s}
+.filter:hover{transform:translateY(-2px);color:#57f287;border-color:rgba(69,190,108,.75);
+box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 16px rgba(69,190,108,.28)}
+.filter:active{transform:translateY(0)}
+
+.filter:hover{background:#57f287;color:#04120a;border-color:#57f287}
+.filter:hover .idx{color:#04120a}
+.filter.on{box-shadow:0 0 0 1px #57f287,0 0 18px rgba(87,242,135,.28)}
+.toolbar{position:relative}
+.cat-selector{position:absolute;z-index:2;opacity:0;pointer-events:none;
+box-shadow:0 0 18px rgba(87,242,135,.18);
+transition:left .35s cubic-bezier(.16,1,.3,1),top .35s cubic-bezier(.16,1,.3,1),width .35s,height .35s,opacity .2s}
+.cat-selector i{position:absolute;width:8px;height:8px;border:2px solid #57f287}
+.cat-selector i:nth-child(1){top:-4px;left:-4px;border-right:0;border-bottom:0}
+.cat-selector i:nth-child(2){top:-4px;right:-4px;border-left:0;border-bottom:0}
+.cat-selector i:nth-child(3){bottom:-4px;left:-4px;border-right:0;border-top:0}
+.cat-selector i:nth-child(4){bottom:-4px;right:-4px;border-left:0;border-top:0}
+
+.filter{--c:#57f287}
+.filter[data-filter="possible"]{--c:#a78bfa}.filter[data-filter="blocked"]{--c:#eec17c}
+.filter[data-filter="avatar"]{--c:#5fd0ff}.filter[data-filter="quadro"]{--c:#ff7ab8}
+.filter:hover{background:var(--c);border-color:var(--c);color:#04120a}
+.filter.on{background:#050a07;color:var(--c);border-color:var(--c);
+box-shadow:0 0 0 1px var(--c),0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.filter.on .idx{color:var(--c)}
+
+/* padrão networking exato: ativo translúcido, hover varredura */
+.filter:hover{background:rgba(8,12,9,.85);color:var(--c);border-color:color-mix(in srgb,var(--c) 60%,transparent);
+transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.filter:hover .idx{color:var(--c)}
+.filter.on{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);
+border-color:color-mix(in srgb,var(--c) 55%,transparent);
+box-shadow:0 0 18px color-mix(in srgb,var(--c) 22%,transparent)}
+
+.filter:hover{border-color:var(--c);color:var(--c);
+background:color-mix(in srgb,var(--c) 14%,#050a07);
+box-shadow:0 0 0 1px var(--c),0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.cat-selector{box-shadow:0 0 18px color-mix(in srgb,var(--sel,#57f287) 30%,transparent)}
+.cat-selector i{border-color:var(--sel,#57f287)}
+
+.filter::before{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),transparent)}
+.filter.on{background:#050a07}
+
+.sort{background:rgba(8,12,9,.9);color:#a8b3c4;border:1px solid rgba(71,85,105,.7);border-radius:2px;
+padding:.55rem .8rem;font:inherit;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.sort:hover,.sort:focus{border-color:rgba(69,190,108,.65);color:#57f287;outline:none}
+#boardPdf,#boardExport{--c:#ff7ab8}
+
+.toolbar{background:linear-gradient(180deg,rgba(87,242,135,.05),transparent 55%),rgba(6,10,7,.92);
+border:1px solid rgba(69,190,108,.28);border-radius:3px;
+box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+
+.card:hover{transform:translateY(-4px) scale(1.015)}
+.pin{position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;
+background:var(--status);box-shadow:0 0 0 3px #070707,0 0 10px var(--status);z-index:6}
+.card{flex-wrap:wrap}
+.dossier-head{flex:1 1 100%;display:flex;justify-content:space-between;gap:.5rem;padding:.55rem .85rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.66rem;letter-spacing:.06em;color:#94a3b8;
+border-bottom:1px dashed rgba(148,163,184,.2)}
+.dossier-case{color:var(--status)}
+.card .body{position:relative}
+
+/* links.html: legal-card */
+.card{background:#061a13;border:1px solid #123a2c;border-left:3px solid var(--status);border-radius:8px;padding:14px 16px}
+.card .badge{background:color-mix(in srgb,var(--status) 12%,transparent);color:var(--status);
+border:1px solid color-mix(in srgb,var(--status) 35%,transparent);border-radius:4px;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.03em}
+.card .platform{font-family:"Chakra Petch",ui-monospace,Menlo,monospace}
+
+.toolbar{background:#061a13;border:1px solid #123a2c;border-left:3px solid #2ee6a6;border-radius:10px;padding:16px}
+.search{background:#04100c;border:1px solid #1d5441;border-radius:8px;color:#e0f7ed}
+
+.filter{background:#071912;border-color:#1d5441;color:#80b39c}
+.filter:hover{background:color-mix(in srgb,var(--c) 14%,#071912)}
+.filter.on{background:#0a2218}
+#pdfBtn{--c:#ff6b6b}
+
+.filter[data-filter="achados"],.filter[data-filter="found"]{--c:#2ee6a6}
+.filter:hover{box-shadow:0 0 0 1px var(--c),0 0 14px color-mix(in srgb,var(--c) 30%,transparent)}
+.board-bar{margin-top:8px}
+.board-btn{padding:4px 10px;font-size:10px;min-height:28px}
+
+.sort{appearance:none;background:#071912;border:1px solid #1d5441;color:#80b39c;border-radius:8px;
+padding:.55rem 2rem .55rem .8rem;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232ee6a6' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+background-repeat:no-repeat;background-position:right .7rem center}
+.sort:hover,.sort:focus{border-color:#2a7057;color:#9ff2cf}
+.sort option{background:#061a13;color:#e0f7ed}
+
+.filter .idx{background:#04100c;padding:1px 4px;border-radius:2px;opacity:1}
+.filter:hover .idx,.filter.on .idx{color:var(--c);background:#03140d}
+
+body{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(12px,2vw,20px)}
+.filter,.board-btn,.sort{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:640px){.toolbar{position:sticky;top:8px;z-index:20}
+.filter{padding:.5rem .7rem;font-size:.72rem}.filter .idx{display:none}
+.card{padding:12px 14px}.grid{gap:12px}}
+@media(hover:none){.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -472,7 +601,7 @@ __GLYPHS__
   <p class="warn"><strong>⚠︎ Match não prova identidade.</strong> Contas com o mesmo username podem ser de pessoas diferentes. Corrobore nome, foto, bio, links cruzados e histórico antes de concluir.</p>
 
   <div class="toolbar">
-    <button class="filter on" data-filter="achados">✓ Achados</button>
+    <button class="filter on" data-filter="achados">Achados</button>
     <button class="filter" data-filter="found">Found</button>
     <button class="filter" data-filter="possible">Possible</button>
     <button class="filter" data-filter="blocked">Blocked</button>
@@ -566,6 +695,35 @@ __GLYPHS__
       event.preventDefault(); search.focus();
     }
   });
+  document.querySelectorAll(".filter[data-filter]").forEach(function (btn, i) {
+    var f = btn.getAttribute("data-filter");
+    var n = cards.filter(function (c) {
+      var st = c.getAttribute("data-status");
+      return f === "all" || (f === "achados" && (st === "found" || st === "possible")) ||
+        (f === "avatar" && c.getAttribute("data-avatar") === "1") || f === st || f === "quadro";
+    }).length;
+    var icons = {achados:'<path d="M20 6 9 17l-5-5"/>',found:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+      possible:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".5"/>',
+      blocked:'<rect x="5" y="11" width="14" height="9"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      avatar:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+      all:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+      quadro:'<path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/>'};
+    var ico = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (icons[f] || icons.all) + '</svg>';
+    btn.innerHTML = '<span class="idx">0' + (i + 1) + '</span> ' + ico + ' ' + btn.textContent.trim() +
+      ' <span class="cnt">' + String(n).padStart(2, "0") + '</span>';
+  });
+  var toolbar = document.querySelector(".toolbar");
+  var selector = document.createElement("div"); selector.className = "cat-selector";
+  selector.innerHTML = "<i></i><i></i><i></i><i></i>"; toolbar.appendChild(selector);
+  function moveSelector() {
+    var active = toolbar.querySelector(".filter.on"); if (!active) { return; }
+    selector.style.left = active.offsetLeft + "px"; selector.style.top = active.offsetTop + "px";
+    selector.style.width = active.offsetWidth + "px"; selector.style.height = active.offsetHeight + "px";
+    selector.style.opacity = "1";
+    selector.style.setProperty("--sel", getComputedStyle(active).getPropertyValue("--c") || "#57f287");
+  }
+  toolbar.addEventListener("click", function () { setTimeout(moveSelector, 30); });
+  window.addEventListener("resize", moveSelector); setTimeout(moveSelector, 60);
   var key = "xravm13-quadro:" + location.pathname;
   var state = {};
   try { state = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { state = {}; }
@@ -576,6 +734,7 @@ __GLYPHS__
     var id = card.getAttribute("data-search") || String(i);
     if (state[id] === "pinned") { card.classList.add("pinned"); }
     if (state[id] === "removed") { card.classList.add("removed"); }
+    var pinDot = document.createElement("span"); pinDot.className = "pin"; card.appendChild(pinDot);
     var bar = document.createElement("div"); bar.className = "board-bar";
     var pin = document.createElement("button"); pin.className = "board-btn";
     var del = document.createElement("button"); del.className = "board-btn danger";
