@@ -148,21 +148,9 @@ xravm13 ravenastar
 
 ```bash
 cd ~
-```
-
-```bash
 git clone https://github.com/ravenastar-js/XRAVM13.git
-```
-
-```bash
 cd XRAVM13/XRAVM13 && bash install.sh
-```
-
-```bash
 export PATH="$HOME/.local/bin:$PATH"
-```
-
-```bash
 xravm13 ravenastar
 ```
 
@@ -170,9 +158,6 @@ Atualizar:
 
 ```bash
 cd ~/XRAVM13 && git pull
-```
-
-```bash
 cd XRAVM13 && bash install.sh
 ```
 
