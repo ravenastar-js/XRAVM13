@@ -57,9 +57,8 @@ label{color:#8fe6ae;text-transform:uppercase;letter-spacing:2px;font-size:12px}
 .idx{color:#1f7a45;font-size:12px}
 .prompt{position:relative}
 .prompt::before{content:"➜";position:absolute;left:14px;top:14px;color:#6effa8;font-weight:bold}
-textarea,input{width:100%;padding:14px 14px 14px 40px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit;border-radius:4px}
-textarea{min-height:104px;resize:vertical}
-textarea:focus,input:focus{outline:none;border-color:#6effa8;box-shadow:0 0 0 2px #6effa833,0 0 18px #6effa833}
+input{width:100%;padding:14px 14px 14px 40px;border:1px solid #1f7a45;background:#020a05;color:#c8ffd8;font:inherit;border-radius:4px}
+input:focus{outline:none;border-color:#6effa8;box-shadow:0 0 0 2px #6effa833,0 0 18px #6effa833}
 .seg{display:flex;flex-wrap:wrap;gap:10px}
 .seg .btn{flex:1;min-width:150px;padding:14px}
 .seg .btn.sel{background:#6effa8;color:#04140a;font-weight:bold;box-shadow:0 0 22px #6effa866}
@@ -90,8 +89,8 @@ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(1
 <div class="body">
 <div class="hero">__BANNER__<div class="fp">__FINGERPRINT__</div></div>
 <p class="sub">OSINT POR USERNAME · SOMENTE LOCALHOST · SUPERFÍCIES PÚBLICAS</p>
-<div class="field"><div class="label-row"><label>Usernames para buscar</label><span class="idx">01</span></div>
-<div class="prompt"><textarea id="u" placeholder="ravenastar (um por linha ou separados por vírgula)"></textarea></div></div>
+<div class="field"><div class="label-row"><label>Username para buscar</label><span class="idx">01</span></div>
+<div class="prompt"><input id="u" placeholder="ravenastar (separe vários por vírgula)"></div></div>
 <div class="field"><div class="label-row"><label>Modo de busca</label><span class="idx">02</span></div>
 <div class="seg" id="seg"><button class="btn" data-mode="Fast">Fast · 113 sites</button><button class="btn sel" data-mode="Caçada">Caçada · 1.098 sites</button><button class="btn" data-mode="M13">M13 · 29.597 sites</button></div></div>
 <div class="panel" id="cfg"><b>⚙ Configurações</b>
