@@ -19,6 +19,15 @@
 ---
 
 <h2>
+  <img src="https://api.iconify.design/mdi/eye-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  O que é OSINT
+</h2>
+
+**Open Source Intelligence (OSINT)** é um modelo de inteligência que visa encontrar, selecionar e adquirir informações de fontes públicas e analisá-las para que, junto com outras fontes, possam produzir conhecimento. Na comunidade de inteligência (IC), o termo "aberto" refere-se a fontes disponíveis publicamente.
+
+---
+
+<h2>
   <img src="https://api.iconify.design/mdi/gavel.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Constituição Federal
 </h2>
