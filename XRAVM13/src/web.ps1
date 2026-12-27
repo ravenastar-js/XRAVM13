@@ -89,6 +89,15 @@ html{scrollbar-color:#1f7a45 transparent;color-scheme:dark}
 .brand::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#6effa8;margin-left:10px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25;box-shadow:0 0 0 6px #6effa822}}
 @media(max-width:560px){body{padding:12px}.body{padding:18px}.seg .btn{min-width:100%}.nav{justify-content:center}}
+
+body{background:#04100c;background-image:radial-gradient(rgba(46,230,166,.07) 1px,transparent 1.4px);background-size:28px 28px}
+.term{background:#061a13;border:1px solid #123a2c;border-left:3px solid #2ee6a6;border-radius:10px}
+button,.seg button{background:#071912;border:1px solid #1d5441;color:#80b39c;border-radius:2px;text-transform:uppercase;letter-spacing:.08em}
+button:hover,.seg button:hover{border-color:#2ee6a6;color:#2ee6a6;box-shadow:0 0 14px rgba(46,230,166,.3)}
+.seg button.on{background:#0a2218;color:#2ee6a6;border-color:#2ee6a6}
+input{background:#04100c;border:1px solid #1d5441;color:#e0f7ed;border-radius:8px}
+input:focus{border-color:#2a7057;box-shadow:0 0 0 3px rgba(46,230,166,.25);outline:none}
+@media(max-width:640px){.term{padding:16px}}
 </style></head><body><div class="wrap">
 <div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>
 <button class="btn" id="navNew">Nova busca</button>
