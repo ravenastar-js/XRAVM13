@@ -344,6 +344,20 @@ background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(
 ::selection{background:var(--acc);color:var(--ink)}
 .stats>*{text-wrap:balance}
 @media (max-width:640px){.toolbar{top:6px}.filter{flex:1 1 auto;text-align:center}}
+
+/* dossiê HUD (inspiração do anexo): preto profundo, verde vivo, dourado de selo */
+:root{--gold:#eec17c}
+body{background-image:linear-gradient(rgba(87,242,135,.045) 1px,transparent 1px),
+linear-gradient(90deg,rgba(87,242,135,.045) 1px,transparent 1px);background-size:44px 44px}
+.card,.toolbar{border-radius:4px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 42%),#070d0a}
+.card .badge{color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:2px;padding:2px 8px;font-size:11px}
+.cardstats span,.handle,.shown{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.platform{letter-spacing:.02em}
+.filter{border-radius:3px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.filter.on{box-shadow:0 0 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+.warn{border-left:3px solid var(--gold)}
 </style>
 </head>
 <body>
