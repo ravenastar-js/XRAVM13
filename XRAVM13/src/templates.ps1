@@ -508,7 +508,7 @@ __GLYPHS__
     });
     var blob = new Blob([JSON.stringify({ quadroInvestigativo: rows }, null, 2)], { type: "application/json" });
     var link = document.createElement("a");
-    link.href = URL.createObjectURL(blob); link.download = "quadro-investigativo.json"; link.click();
+    link.href = URL.createObjectURL(blob); link.download = "inv-" + rows.length + ".json"; link.click();
     URL.revokeObjectURL(link.href);
   });
   apply();
