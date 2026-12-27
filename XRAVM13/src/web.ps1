@@ -44,6 +44,11 @@ filter:drop-shadow(0 0 1px #1f7a45)}
 .bar-top span{color:#8fe6ae;font-size:13px;margin-left:8px;letter-spacing:1px}
 .body{padding:28px}
 h1{color:#6effa8;margin:0 0 4px;font-size:clamp(28px,6vw,42px);letter-spacing:3px;text-shadow:0 0 22px #6effa877}
+.banner-canvas{display:block;width:100%;max-width:620px;height:auto}
+.fp{width:74px;margin:10px 0 2px;opacity:.9}
+.fp svg{width:100%;height:auto}
+.ridge{opacity:.25;animation:ridge 2.6s ease-in-out infinite alternate}
+@keyframes ridge{from{opacity:.18}to{opacity:.95}}
 .sub{color:#8fe6ae;margin:0 0 22px;font-size:13px;letter-spacing:1px}
 .field{margin-bottom:20px}
 .label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
@@ -82,7 +87,7 @@ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(1
 <div class="term">
 <div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local · v1.0.0</span></div>
 <div class="body">
-<h1>⌕ XRAVM13</h1>
+__BANNER__<div class="fp">__FINGERPRINT__</div>
 <p class="sub">OSINT POR USERNAME · SOMENTE LOCALHOST · SUPERFÍCIES PÚBLICAS</p>
 <div class="field"><div class="label-row"><label>Usernames para buscar</label><span class="idx">01</span></div>
 <div class="prompt"><textarea id="u" placeholder="ravenastar (um por linha ou separados por vírgula)"></textarea></div></div>
@@ -133,6 +138,7 @@ document.getElementById('navHist').onclick=async()=>{const h=document.getElement
 </script></body></html>
 
 '@
+    $page = $page.Replace('__BANNER__', (Get-BannerCanvas)).Replace('__FINGERPRINT__', (Get-FingerprintSvg))
     try {
         try { [Console]::TreatControlCAsInput = $true } catch {}
         while ($listener.IsListening) {
