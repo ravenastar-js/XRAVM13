@@ -170,6 +170,14 @@ try {
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 }
 try { Add-Type -AssemblyName System.Net.Http -ErrorAction SilentlyContinue } catch {}
+$script:WslDistro = $env:WSL_DISTRO_NAME
+$script:IsWsl = [bool]$script:WslDistro -or
+    ((Test-Path -LiteralPath '/proc/version') -and
+     ((Get-Content -LiteralPath '/proc/version' -Raw -ErrorAction SilentlyContinue) -match 'Microsoft|WSL'))
+if ($script:IsWsl -and -not $script:WslDistro -and (Get-Command 'wslpath' -ErrorAction SilentlyContinue)) {
+    $probe = (& wslpath -w '/' 2>$null)
+    if ($probe -match '\\\\wsl(?:\.localhost)?\\([^\\]+)') { $script:WslDistro = $Matches[1] }
+}
 foreach ($module in @('console', 'core', 'database', 'worker', 'scope', 'checks', 'templates', 'reports', 'gui', 'diagnostics', 'web')) {
     . (Join-Path $script:ScriptDir "src\$module.ps1")
 }
@@ -744,8 +752,8 @@ try {
     if (-not $NoGui) { Open-ReportGui $guiPath }
     $ordered = @($written | Sort-Object { if ($_ -like '*report.html') { 0 } else { 1 } })
     foreach ($f in $ordered) {
-        $uri = if ($env:WSL_DISTRO_NAME) {
-            'file://wsl.localhost/' + $env:WSL_DISTRO_NAME + ($f -replace '\\', '/')
+        $uri = if ($script:IsWsl -and $script:WslDistro) {
+            'file://wsl.localhost/' + $script:WslDistro + ($f -replace '\\', '/')
         } else { 'file:///' + ($f -replace '\\', '/') }
         Write-Link "    $(Get-Symbol 'ui' 'report') $f" $uri 'DarkGray'
     }
@@ -771,11 +779,15 @@ try {
         }
     }
     $htmlReport = Join-Path $outDir 'report.html'
-    if (($OpenReport -or ($env:WSL_DISTRO_NAME -and -not $NonInteractive)) -and
+    if (($OpenReport -or ($script:IsWsl -and -not $NonInteractive)) -and
         (Test-Path -LiteralPath $htmlReport)) {
-        if ($env:WSL_DISTRO_NAME -and (Get-Command 'explorer.exe' -ErrorAction SilentlyContinue)) {
+        $explorer = (Get-Command 'explorer.exe' -ErrorAction SilentlyContinue).Source
+        if (-not $explorer -and (Test-Path -LiteralPath '/mnt/c/Windows/explorer.exe')) {
+            $explorer = '/mnt/c/Windows/explorer.exe'
+        }
+        if ($script:IsWsl -and $explorer -and (Get-Command 'wslpath' -ErrorAction SilentlyContinue)) {
             $winPath = (& wslpath -w $htmlReport 2>$null)
-            if ($winPath) { Start-Process 'explorer.exe' -ArgumentList "`"$winPath`"" }
+            if ($winPath) { Start-Process $explorer -ArgumentList "`"$winPath`"" }
         }
         elseif (Get-Command 'termux-open' -ErrorAction SilentlyContinue) { Start-Process 'termux-open' -ArgumentList "`"$htmlReport`"" }
         elseif (Get-Command 'xdg-open' -ErrorAction SilentlyContinue) { Start-Process 'xdg-open' -ArgumentList "`"$htmlReport`"" }
