@@ -159,15 +159,6 @@ xravm13 -SelfTest
 xravm13 -Help
 ```
 
-| Resultado | Significado |
-| :--- | :--- |
-| Found | evidência forte de perfil público |
-| Possible | evidência parcial, corroborar |
-| Blocked | login, captcha ou anti-bot, sem bypass |
-| Inconclusive | não deu para concluir |
-| NotFound | ausência indicada pela plataforma |
-
-Match de username não prova identidade.
 
 <h2>
   <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
