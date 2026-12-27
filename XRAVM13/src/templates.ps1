@@ -386,6 +386,24 @@ background:linear-gradient(160deg,rgba(46,230,166,.07),transparent 45%),linear-g
 .card .handle{color:var(--mut)}
 .conf{height:5px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
 .conf i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+
+/* networking ao vivo: dossiê HUD */
+body{background-image:radial-gradient(rgba(74,222,128,.07) 1px,transparent 1.4px);background-size:28px 28px}
+.card{--status:var(--acc);border-radius:3px;background:#0c100e}
+.card.found{--status:#22c55e}.card.possible{--status:#a78bfa}.card.blocked{--status:#eec17c}
+.card.notfound,.card.possiblenotfound{--status:#6b7280}.card.error,.card.invalid{--status:#f87171}.card.inconclusive{--status:#5fd0ff}
+.card{border:1px solid rgba(255,255,255,.08);border-top:2px solid var(--status)}
+.card:hover{border-color:var(--status);transform:translateY(-4px);
+box-shadow:0 0 28px color-mix(in srgb,var(--status) 35%,transparent),inset 0 0 40px color-mix(in srgb,var(--status) 8%,transparent)}
+.card::before,.card::after{content:"";position:absolute;width:18px;height:18px;pointer-events:none;opacity:1;background:none}
+.card::before{top:-1px;left:-1px;border-top:2px solid var(--status);border-left:2px solid var(--status)}
+.card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--status);border-right:2px solid var(--status);border-radius:0}
+.card .badge{background:var(--status);color:#04120a;border:0;font-weight:800}
+.card img{filter:grayscale(1) contrast(1.05);border:1px solid color-mix(in srgb,var(--status) 55%,transparent)}
+.filter{border-radius:999px}
+.search{border-radius:999px}
+.board-btn{border-radius:2px;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.board-btn:hover{background:var(--status);color:#04120a;border-color:var(--status)}
 </style>
 </head>
 <body>
