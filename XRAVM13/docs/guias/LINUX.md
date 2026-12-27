@@ -108,29 +108,8 @@ pkill -f "XRAVM13.ps1 -Web"
 </h2>
 
 ```bash
-cd XRAVM13 && git pull
+cd ~/XRAVM13 && git pull && cd XRAVM13 && bash install.sh && xravm13
 ```
-
-```bash
-cd XRAVM13 && bash install.sh
-```
-
-Se o `git pull` reclamar de alteração local, força a sincronização:
-
-```bash
-cd XRAVM13 && git fetch origin
-```
-
-```bash
-git reset --hard origin/main
-```
-
-```bash
-cd XRAVM13 && bash install.sh
-```
-
-Roda a partir da pasta onde o clone está. Como root, `~` é `/root` e pode não ser onde você clonou: nesse caso usa o caminho completo, por exemplo `cd /home/Kali/XRAVM13`.
-
 
 <h2>
   <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
@@ -141,14 +120,6 @@ Roda a partir da pasta onde o clone está. Como root, `~` é `/root` e pode não
 xravm13 del
 ```
 
-<h2>
-  <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Atualizar e abrir
-</h2>
-
-```bash
-cd ~/XRAVM13 && git pull && cd XRAVM13 && bash install.sh && xravm13
-```
 
 <h2>
   <img src="https://api.iconify.design/mdi/delete-forever.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />

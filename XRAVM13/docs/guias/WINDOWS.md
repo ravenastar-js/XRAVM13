@@ -95,23 +95,6 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe'"
 cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13
 ```
 
-```powershell
-cd $HOME\XRAVM13
-```
-
-```powershell
-git pull
-```
-
-```powershell
-cd XRAVM13
-```
-
-```powershell
-.\install.cmd
-```
-
-
 <h2>
   <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Desinstalar
@@ -121,14 +104,6 @@ cd XRAVM13
 xravm13 del
 ```
 
-<h2>
-  <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Atualizar e abrir
-</h2>
-
-```powershell
-cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13
-```
 
 <h2>
   <img src="https://api.iconify.design/mdi/delete-forever.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />

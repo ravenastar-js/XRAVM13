@@ -125,19 +125,8 @@ pkill -f "XRAVM13.ps1 -Web"
 </h2>
 
 ```bash
-cd ~/XRAVM13 && git fetch origin
+cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 && bash install.sh && xravm13
 ```
-
-```bash
-git reset --hard origin/main
-```
-
-```bash
-cd XRAVM13 && bash install.sh
-```
-
-O `reset --hard` evita o erro de alteração local fantasma que o git do proot enxerga nos arquivos. Relatórios ficam na cópia instalada, não no clone.
-
 
 <h2>
   <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
@@ -148,14 +137,6 @@ O `reset --hard` evita o erro de alteração local fantasma que o git do proot e
 xravm13 del
 ```
 
-<h2>
-  <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Atualizar e abrir
-</h2>
-
-```bash
-cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 && bash install.sh && xravm13
-```
 
 <h2>
   <img src="https://api.iconify.design/mdi/delete-forever.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
