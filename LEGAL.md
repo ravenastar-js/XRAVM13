@@ -82,5 +82,5 @@
 | **ISO/IEC 27037** | Diretrizes para identificação, coleta, aquisição e preservação de evidências digitais |
 | **ISO/IEC 27042** | Diretrizes para análise e interpretação de evidências digitais |
 | **ISO/IEC 27043** | Diretrizes para investigação de incidentes de segurança da informação |
-| **NIST IR 8387** | Referência do Instituto Nacional de Padrões e Tecnologia para investigação digital e preservação de evidências |
+| **[NIST IR 8387](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8387.pdf)** | Referência do Instituto Nacional de Padrões e Tecnologia para investigação digital e preservação de evidências |
 
