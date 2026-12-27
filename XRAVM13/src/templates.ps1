@@ -133,7 +133,7 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
   border:1px solid var(--line2);border-radius:999px;padding:8px 16px;outline:none}
 .search:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,230,166,.15)}
 .shown{color:var(--mut);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
 .card{break-inside:avoid;margin:0 0 16px;width:100%;padding:18px}
 .cardstats{display:flex;gap:18px;margin:10px 0 4px;font-size:13px}
 .cardstats b{color:var(--soft)}
@@ -177,7 +177,8 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .signals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .signals span{border:1px solid var(--line2);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--mut);background:rgba(46,230,166,.04)}
 .card p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-@media print{.card p{display:block;overflow:visible}}
+@media print{.card p{display:block;overflow:visible}
+body.print-board .card:not(.pinned),body.print-board .toolbar,body.print-board .board-bar{display:none!important}}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .top strong{color:var(--soft);word-break:break-word}
 .badge{flex:none;color:var(--ink);background:var(--acc);border-radius:999px;
@@ -383,6 +384,8 @@ __GLYPHS__
     <button class="filter" data-filter="avatar">Avatar</button>
     <button class="filter" data-filter="all">Todos</button>
     <button class="filter" data-filter="quadro">Quadro investigativo</button>
+    <button class="filter" id="boardPdf" style="display:none">PDF do quadro</button>
+    <button class="filter" id="boardExport" style="display:none">Exportar quadro</button>
     <select class="sort" id="sort" aria-label="Ordenar resultados"><option value="conf">maior confiança</option><option value="site">site A-Z</option><option value="status">status</option></select>
     <input class="search" id="search" type="search" placeholder="filtrar por site, categoria ou URL..." aria-label="Filtrar resultados">
     <span class="shown" id="shown"></span>
@@ -421,6 +424,8 @@ __GLYPHS__
       var show = okStatus && okText;
       card.style.display = show ? "" : "none";
       if (show) { count++; }
+      document.getElementById("boardPdf").style.display = current === "quadro" ? "" : "none";
+      document.getElementById("boardExport").style.display = current === "quadro" ? "" : "none";
       var delBtn = card.querySelector(".board-btn.danger");
       if (delBtn) { delBtn.style.display = current === "quadro" ? "" : "none"; }
     });
@@ -491,6 +496,20 @@ __GLYPHS__
       state[id] = "removed"; save(); apply();
     });
     bar.appendChild(pin); bar.appendChild(del); (card.querySelector(".body") || card).appendChild(bar);
+  });
+  document.getElementById("boardPdf").addEventListener("click", function () {
+    document.body.classList.add("print-board"); window.print();
+    setTimeout(function () { document.body.classList.remove("print-board"); }, 500);
+  });
+  document.getElementById("boardExport").addEventListener("click", function () {
+    var rows = cards.filter(function (c) { return c.classList.contains("pinned"); }).map(function (c) {
+      var a = c.querySelector("a.platform");
+      return { site: a ? a.textContent.trim() : "", url: a ? a.href : "", status: c.getAttribute("data-status") };
+    });
+    var blob = new Blob([JSON.stringify({ quadroInvestigativo: rows }, null, 2)], { type: "application/json" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob); link.download = "quadro-investigativo.json"; link.click();
+    URL.revokeObjectURL(link.href);
   });
   apply();
 })();
