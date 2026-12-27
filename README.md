@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="XRAVM13/assets/img/logo.png" alt="XRAV M13" width="220" />
+<img src="XRAVM13/assets/img/logo-flat.jpg" alt="XRAV M13" width="220" />
 
 <h1>
   <img src="https://api.iconify.design/mdi/account-search.svg?color=%236effa8" width="42" height="42" style="vertical-align: middle;" />
@@ -11,7 +11,7 @@
   OSINT por username em mais de 20k plataformas públicas
 </h3>
 
-<img src="XRAVM13/assets/img/bg-1mb.png" alt="XRAVM13" width="100%" />
+<img src="XRAVM13/assets/img/logo.jpg" alt="XRAVM13" width="100%" />
 
 [![Windows PowerShell](https://img.shields.io/badge/Windows_PowerShell_5.1%2B-000000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzZlZmZhOCIgZD0iTTMsNS41VjExSDEwLjVWM0g3LjVWNS41SDNNMywxOC41VjExSDEwLjVWMjFINy41VjE4LjVIM00xMS41LDIxVjEzSDIxVjIxSDExLjVNMTEuNSwzVjExSDIxVjNIMTEuNVoiLz48L3N2Zz4=&logoColor=6effa8&labelColor=0c1a13)](https://learn.microsoft.com/pt-br/powershell/scripting/install/install-powershell)
 [![Windows](https://img.shields.io/badge/Windows_10%2F11-000000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzZlZmZhOCIgZD0iTTMgNS41IDEwLjUgNC41djdIM3pNMTEuNSA0LjQgMjEgM3Y4LjVoLTkuNXpNMyAxMi41aDcuNXY3TDMgMTguNXpNMTEuNSAxMi41SDIxVjIxbC05LjUtMS40eiIvPjwvc3ZnPg==&logoColor=6effa8&labelColor=0c1a13)](#)
@@ -142,14 +142,14 @@ cd XRAVM13\XRAVM13
 .\install.cmd
 xravm13 ravenastar
 
-# Atualizar
-cd $HOME\XRAVM13
-git pull
-cd XRAVM13
-.\install.cmd
+# Atualizar e abrir a web
+cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
 
 # Desinstalar
 xravm13 del
+
+# Remoção total e reinstalar
+xravm13 del; cd $HOME; Remove-Item -Recurse -Force XRAVM13; git clone https://github.com/ravenastar-js/XRAVM13; cd XRAVM13\XRAVM13; .\install.cmd; xravm13 -Web
 ```
 
 **Linux (PowerShell 7):** a mesma ferramenta roda no Linux com `pwsh` instalado, sem sudo:
@@ -174,12 +174,14 @@ cd XRAVM13/XRAVM13 && bash install.sh
 export PATH="$HOME/.local/bin:$PATH"
 xravm13 ravenastar
 
-# Atualizar
-cd ~/XRAVM13 && git pull
-cd XRAVM13 && bash install.sh
+# Atualizar e abrir a web
+cd ~/XRAVM13 && git pull && cd XRAVM13 && bash install.sh && xravm13 -Web
 
 # Desinstalar
 xravm13 del
+
+# Remoção total e reinstalar
+xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13 -Web
 ```
 
 Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`. No Windows, o equivalente é `xravm13 install windows` (ou dois cliques em `install.cmd`). `xravm13 home` e `xravm13 del` funcionam nos dois sistemas; a GUI HTA é exclusiva do Windows, no Linux o `report.html` abre no navegador.
@@ -205,12 +207,14 @@ cd XRAVM13/XRAVM13 && bash install.sh
 export PATH="$HOME/.local/bin:$PATH"
 xravm13 ravenastar
 
-# Atualizar
-cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main
-cd XRAVM13 && bash install.sh
+# Atualizar e abrir a web
+cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 && bash install.sh && xravm13 -Web
 
 # Desinstalar
 xravm13 del
+
+# Remoção total e reinstalar
+xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13 -Web
 ```
 
 Relatório em `Download/XRAVM13`: rode `termux-setup-storage` no Termux, fora do Debian, uma única vez.
