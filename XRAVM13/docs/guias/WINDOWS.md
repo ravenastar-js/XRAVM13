@@ -169,3 +169,21 @@ xravm13 -Help
 ```powershell
 xravm13 del
 ```
+
+<h2>
+  <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Atualizar e abrir a web
+</h2>
+
+```powershell
+cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
+```
+
+<h2>
+  <img src="https://api.iconify.design/mdi/delete-forever.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Remoção total e reinstalar
+</h2>
+
+```powershell
+xravm13 del; cd $HOME; Remove-Item -Recurse -Force XRAVM13; git clone https://github.com/ravenastar-js/XRAVM13; cd XRAVM13\XRAVM13; .\install.cmd; xravm13 -Web
+```

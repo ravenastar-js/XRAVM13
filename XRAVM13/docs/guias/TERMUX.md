@@ -196,3 +196,21 @@ xravm13 -Help
 ```bash
 xravm13 del
 ```
+
+<h2>
+  <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Atualizar e abrir a web
+</h2>
+
+```bash
+cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 && bash install.sh && xravm13 -Web
+```
+
+<h2>
+  <img src="https://api.iconify.design/mdi/delete-forever.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Remoção total e reinstalar
+</h2>
+
+```bash
+xravm13 del; cd ~ && rm -rf XRAVM13 && git clone https://github.com/ravenastar-js/XRAVM13 && cd XRAVM13/XRAVM13 && bash install.sh && xravm13 -Web
+```
