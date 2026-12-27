@@ -133,11 +133,21 @@ Sem instalar, também funciona: dois cliques em **`run.cmd`** abre o PowerShell 
 <img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/guias/WINDOWS.md](XRAVM13/docs/guias/WINDOWS.md)
 
 ```powershell
+# Windows
 cd $HOME
 git clone https://github.com/ravenastar-js/XRAVM13.git
 cd XRAVM13\XRAVM13
-.\install.cmd          # ou: xravm13 install windows
+.\install.cmd
 xravm13 ravenastar
+
+# Atualizar
+cd $HOME\XRAVM13
+git pull
+cd XRAVM13
+.\install.cmd
+
+# Desinstalar
+xravm13 del
 ```
 
 **Linux (PowerShell 7):** a mesma ferramenta roda no Linux com `pwsh` instalado, sem sudo:
