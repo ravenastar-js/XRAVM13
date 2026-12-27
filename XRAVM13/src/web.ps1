@@ -19,12 +19,12 @@ function Start-WebInterface {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XRAVM13 · OSINT por username</title><style>
 *{box-sizing:border-box}
-body{background:#020a05;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace;margin:0;padding:20px;
+body{background:#04140a;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace;margin:0;padding:20px;
 background-image:
 radial-gradient(circle at 50% 0,#6effa814,transparent 55%),
-radial-gradient(circle,#6effa833 1.5px,transparent 1.6px),
-linear-gradient(#1f7a4522 1px,transparent 1px),
-linear-gradient(90deg,#1f7a4522 1px,transparent 1px),
+radial-gradient(circle,#6effa855 1.5px,transparent 1.6px),
+linear-gradient(#1f7a4540 1px,transparent 1px),
+linear-gradient(90deg,#1f7a4540 1px,transparent 1px),
 linear-gradient(#1f7a4514 1px,transparent 1px),
 linear-gradient(90deg,#1f7a4514 1px,transparent 1px);
 background-size:auto,48px 48px,48px 48px,48px 48px,12px 12px,12px 12px}
@@ -36,7 +36,7 @@ padding:10px 16px;font:inherit;transition:.25s;
 clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
 filter:drop-shadow(0 0 1px #1f7a45)}
 .btn:hover{border-color:#6effa8;box-shadow:0 0 18px #6effa855,inset 0 0 12px #6effa822;color:#fff}
-.term{background:#04140a;box-shadow:0 0 40px #6effa81a;
+.term{background:#061f10;
 clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
 filter:drop-shadow(0 0 1px #1f7a45)}
 .bar-top{display:flex;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid #1f7a4555;background:#061f10}
@@ -45,7 +45,8 @@ filter:drop-shadow(0 0 1px #1f7a45)}
 .body{padding:28px}
 h1{color:#6effa8;margin:0 0 4px;font-size:clamp(28px,6vw,42px);letter-spacing:3px;text-shadow:0 0 22px #6effa877}
 .banner-canvas{display:block;width:100%;max-width:620px;height:auto}
-.fp{width:74px;margin:10px 0 2px;opacity:.9}
+.hero{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.fp{width:84px;flex:none;opacity:.95}
 .fp svg{width:100%;height:auto}
 .ridge{opacity:.25;animation:ridge 2.6s ease-in-out infinite alternate}
 @keyframes ridge{from{opacity:.18}to{opacity:.95}}
@@ -87,7 +88,7 @@ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(1
 <div class="term">
 <div class="bar-top"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>xravm13 · web local · v1.0.0</span></div>
 <div class="body">
-__BANNER__<div class="fp">__FINGERPRINT__</div>
+<div class="hero">__BANNER__<div class="fp">__FINGERPRINT__</div></div>
 <p class="sub">OSINT POR USERNAME · SOMENTE LOCALHOST · SUPERFÍCIES PÚBLICAS</p>
 <div class="field"><div class="label-row"><label>Usernames para buscar</label><span class="idx">01</span></div>
 <div class="prompt"><textarea id="u" placeholder="ravenastar (um por linha ou separados por vírgula)"></textarea></div></div>
