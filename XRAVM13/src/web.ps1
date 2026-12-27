@@ -174,7 +174,15 @@ background:linear-gradient(180deg,#071912,#061a13);border:1px solid #1d5441}
 label{letter-spacing:.14em;font-size:11px;color:#80b39c}
 .seg button{transition:all .2s}
 #go{transition:all .2s}#go:hover{filter:brightness(1.08)}
-</style></head><body><div class="wrap">
+
+.term{background:#071912;border:1px solid #1d5441;border-radius:10px;clip-path:none;overflow:hidden;position:relative;
+box-shadow:0 20px 60px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(46,230,166,.3),inset 0 1px 0 rgba(46,230,166,.06)}
+.bar-top{background:#05140e;border-bottom:1px solid #123a2c;padding:11px 14px;margin:-34px -34px 20px}
+.dot{width:10px;height:10px}
+.dot.r{background:linear-gradient(180deg,#ff7a73,#e04840)}
+.dot.y{background:linear-gradient(180deg,#ffcb4d,#e0a019)}
+.dot.g{background:linear-gradient(180deg,#46f0b3,#1cb882)}
+.bar-top{margin:0 0 20px;border-radius:8px}</style></head><body><div class="wrap">
 <div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>
 <button class="btn" id="navNew">Nova busca</button>
 <button class="btn" id="navHist">Histórico</button>
