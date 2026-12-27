@@ -404,6 +404,16 @@ box-shadow:0 0 28px color-mix(in srgb,var(--status) 35%,transparent),inset 0 0 4
 .search{border-radius:999px}
 .board-btn{border-radius:2px;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
 .board-btn:hover{background:var(--status);color:#04120a;border-color:var(--status)}
+
+.filter{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);color:#d1d5db;
+padding:8px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em}
+.filter:hover{border-color:rgba(74,222,128,.6);color:#fff;background:rgba(74,222,128,.08)}
+.filter.on{background:#22c55e;border-color:#22c55e;color:#04120a;font-weight:800;
+box-shadow:0 0 18px rgba(34,197,94,.45)}
+.filter[data-filter="possible"].on{background:#a78bfa;border-color:#a78bfa;box-shadow:0 0 18px rgba(167,139,250,.45)}
+.filter[data-filter="blocked"].on{background:#eec17c;border-color:#eec17c;box-shadow:0 0 18px rgba(238,193,124,.45)}
+.filter[data-filter="avatar"].on{background:#5fd0ff;border-color:#5fd0ff;box-shadow:0 0 18px rgba(95,208,255,.45)}
+.filter[data-filter="quadro"].on{background:#ff7ab8;border-color:#ff7ab8;box-shadow:0 0 18px rgba(255,122,184,.45)}
 </style>
 </head>
 <body>
