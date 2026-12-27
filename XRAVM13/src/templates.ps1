@@ -588,7 +588,7 @@ __GLYPHS__
               </svg>
               <div class="ring-num"><b>__HITS__</b><span>achados</span></div>
             </div>
-            <span class="side-label">Found + Possible<br>de __SITES__ sites</span>
+            <span class="side-label">Encontrados + Possíveis<br>de __SITES__ sites</span>
           </aside>
         </div>
         <div class="meta-tiles">__TILES__</div>
@@ -602,10 +602,10 @@ __GLYPHS__
 
   <div class="toolbar">
     <button class="filter on" data-filter="achados">Achados</button>
-    <button class="filter" data-filter="found">Found</button>
-    <button class="filter" data-filter="possible">Possible</button>
-    <button class="filter" data-filter="blocked">Blocked</button>
-    <button class="filter" data-filter="avatar">Avatar</button>
+    <button class="filter" data-filter="found">Encontrados</button>
+    <button class="filter" data-filter="possible">Possíveis</button>
+    <button class="filter" data-filter="blocked">Bloqueados</button>
+    <button class="filter" data-filter="avatar">Com avatar</button>
     <button class="filter" data-filter="all">Todos</button>
     <button class="filter" data-filter="quadro">Quadro investigativo</button>
     <button class="filter" id="boardPdf" style="display:none">PDF do quadro</button>
@@ -1014,9 +1014,9 @@ function renderRows(filter) {
   <h2>&gt; ACHADOS</h2>
   <div class="filter" id="filters">
     <button data-filter="achados" onclick="renderRows('achados')">Achados</button>
-    <button data-filter="found" onclick="renderRows('found')">Found</button>
-    <button data-filter="possible" onclick="renderRows('possible')">Possible</button>
-    <button data-filter="blocked" onclick="renderRows('blocked')">Blocked</button>
+    <button data-filter="found" onclick="renderRows('found')">Encontrados</button>
+    <button data-filter="possible" onclick="renderRows('possible')">Possíveis</button>
+    <button data-filter="blocked" onclick="renderRows('blocked')">Bloqueados</button>
     <button data-filter="all" onclick="renderRows('all')">Todos</button>
   </div>
   <div id="rows"></div>
