@@ -16,26 +16,12 @@
 ---
 
 <h2>
-  <img src="https://api.iconify.design/mdi/format-list-bulleted.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Índice
-</h2>
-
-- Constituição Federal
-- LGPD — Lei nº 13.709/2018
-- Investigação particular
-- Cadeia de custódia — CPP
-- Normas técnicas de referência
-- Uso responsável e limites
-
----
-
-<h2>
   <img src="https://api.iconify.design/mdi/gavel.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Constituição Federal
 </h2>
 
-- **CF/88, art. 5º, XXXIII** – Direito de acesso a informações de interesse público.
-- **CF/88, art. 5º, X** – Inviolabilidade da intimidade, da vida privada, da honra e da imagem.
+- <img src="https://api.iconify.design/mdi/bank.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **CF/88, art. 5º, XXXIII** – Direito de acesso a informações de interesse público.
+- <img src="https://api.iconify.design/mdi/bank.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **CF/88, art. 5º, X** – Inviolabilidade da intimidade, da vida privada, da honra e da imagem.
 
 ---
 
@@ -44,9 +30,9 @@
   LGPD — Lei nº 13.709/2018
 </h2>
 
-- **Art. 6º** – Princípios da finalidade, adequação e necessidade no tratamento de dados.
-- **Art. 7º, §3º** – O tratamento de dados de acesso público deve considerar finalidade, boa-fé e interesse público.
-- **Art. 7º, §7º** – O uso posterior dos dados exige propósito legítimo e específico.
+- <img src="https://api.iconify.design/mdi/shield-lock.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **Art. 6º** – Princípios da finalidade, adequação e necessidade no tratamento de dados.
+- <img src="https://api.iconify.design/mdi/shield-lock.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **Art. 7º, §3º** – O tratamento de dados de acesso público deve considerar finalidade, boa-fé e interesse público.
+- <img src="https://api.iconify.design/mdi/shield-lock.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **Art. 7º, §7º** – O uso posterior dos dados exige propósito legítimo e específico.
 
 ---
 
@@ -55,7 +41,7 @@
   Investigação particular
 </h2>
 
-- **Lei nº 13.432/2017, arts. 2º e 10** – O profissional de investigação particular restringe-se à coleta de dados de natureza não criminal; é vedada a participação direta em diligências policiais.
+- <img src="https://api.iconify.design/mdi/magnify.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **Lei nº 13.432/2017, arts. 2º e 10** – O profissional de investigação particular restringe-se à coleta de dados de natureza não criminal; é vedada a participação direta em diligências policiais.
 
 > Ferramenta de produção de inteligência e suporte técnico, sem usurpação de função pública.
 
@@ -66,8 +52,8 @@
   Cadeia de custódia — CPP
 </h2>
 
-- **Arts. 158-A a 158-F** – Cadeia de custódia da prova digital: identificação, coleta, acondicionamento, transporte, armazenamento e descarte.
-- **Art. 159, §4º** – Assistência técnica em perícias digitais quando a infração deixar vestígios de natureza cibernética.
+- <img src="https://api.iconify.design/mdi/link-variant.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **Arts. 158-A a 158-F** – Cadeia de custódia da prova digital: identificação, coleta, acondicionamento, transporte, armazenamento e descarte.
+- <img src="https://api.iconify.design/mdi/shield-lock.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> **Art. 159, §4º** – Assistência técnica em perícias digitais quando a infração deixar vestígios de natureza cibernética.
 
 É por isso que cada relatório do xravm13 traz `audit.jsonl`, `manifest.json` com hashes SHA-256, data/hora com fuso e proveniência da sessão.
 
@@ -85,21 +71,6 @@
 | **ISO/IEC 27042** | Diretrizes para análise e interpretação de evidências digitais |
 | **ISO/IEC 27043** | Diretrizes para investigação de incidentes de segurança da informação |
 | **NIST IR 8387** | Referência do Instituto Nacional de Padrões e Tecnologia para investigação digital e preservação de evidências |
-
----
-
-<h2>
-  <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Uso responsável e limites
-</h2>
-
-- Somente superfícies públicas, sem login, cookies ou credenciais.
-- Sem contornar CAPTCHA, paywall, anti-bot ou parede de login.
-- Sem interagir com os perfis encontrados.
-- Match de username não prova que as contas são da mesma pessoa.
-- Minimização: colete só o necessário, guarde com finalidade e descarte o excedente.
-- Preserve proveniência: URL, data/hora com fuso e hash do relatório.
-- Diante de dúvida, não faça: pare, registre e busque orientação.
 
 ---
 
