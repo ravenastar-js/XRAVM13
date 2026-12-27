@@ -373,6 +373,19 @@ background:linear-gradient(160deg,rgba(46,230,166,.07),transparent 45%),linear-g
 .filter[data-filter="blocked"]:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 40%,transparent)}
 .filter[data-filter="avatar"]:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px color-mix(in srgb,var(--cyan) 40%,transparent)}
 .filter[data-filter="quadro"]:hover{border-color:#ff7ab8;color:#ff7ab8;box-shadow:0 0 14px rgba(255,122,184,.4)}
+
+.filter:hover{box-shadow:none}
+.filter[data-filter="found"].on,.filter[data-filter="achados"].on{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.filter[data-filter="possible"].on{background:var(--lilac);border-color:var(--lilac);color:#160b2e}
+.filter[data-filter="blocked"].on{background:var(--gold);border-color:var(--gold);color:#2a1d05}
+.filter[data-filter="avatar"].on{background:var(--cyan);border-color:var(--cyan);color:#04222e}
+.filter[data-filter="quadro"].on{background:#ff7ab8;border-color:#ff7ab8;color:#2e0a1c}
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.35)}
+.card .top{border-bottom:1px dashed color-mix(in srgb,var(--line2) 70%,transparent);padding-bottom:10px;margin-bottom:2px}
+.card .display{font-size:17px;font-weight:700;letter-spacing:.01em}
+.card .handle{color:var(--mut)}
+.conf{height:5px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.conf i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
 </style>
 </head>
 <body>
