@@ -4,9 +4,12 @@
 
 <h1 align="center">XRAVM13 · BASES LEGAIS</h1>
 
-<p align="center">Fundamentos jurídicos e normas de referência para pesquisa OSINT em fontes públicas</p>
+<p align="center"><b>Fundamentos jurídicos e normas de referência</b><br />para pesquisa OSINT em fontes públicas</p>
 
-<p align="center"><i>Referência: <a href="https://xrav.win/recon/links">xrav.win/recon/links</a></i></p>
+<p align="center">
+  <img src="https://api.iconify.design/mdi/link-variant.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" />
+  <i>Referência: <a href="https://xrav.win/recon/links">xrav.win/recon/links</a></i>
+</p>
 
 ---
 
