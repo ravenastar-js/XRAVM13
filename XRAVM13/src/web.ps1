@@ -78,6 +78,11 @@ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(1
 .bar i{display:block;height:100%;width:40%;background:#6effa8;animation:slide 1.2s ease-in-out infinite alternate}
 @keyframes slide{from{margin-left:0}to{margin-left:60%}}
 .foot{text-align:center;color:#4d7a5c;font-size:12px;margin-top:18px;letter-spacing:1px}
+:focus-visible{outline:2px solid #6effa8;outline-offset:2px}
+.btn,#go{min-height:44px;cursor:pointer}
+input{accent-color:#6effa8}
+html{scrollbar-color:#1f7a45 transparent;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:560px){body{padding:12px}.body{padding:18px}.seg .btn{min-width:100%}.nav{justify-content:center}}
 </style></head><body><div class="wrap">
 <div class="nav"><span class="brand">⌕ XRAVM13 Web</span><span>

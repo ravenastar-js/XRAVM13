@@ -127,6 +127,12 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .board-btn:hover{border-color:var(--acc2);color:var(--acc)}
 .board-btn.danger:hover{border-color:#ff6e6e;color:#ff6e6e}
 .card.pinned{outline:2px solid var(--acc2);outline-offset:-2px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.filter,.board-btn{min-height:40px;cursor:pointer}
+html{scrollbar-color:var(--acc2) transparent;color-scheme:dark}
+h1,h2{text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .filter.on{background:var(--acc);color:var(--ink);font-weight:700;border-color:var(--acc);
   box-shadow:0 0 18px rgba(46,230,166,.35)}
 .search{flex:1;min-width:min(100%,240px);background:#020a07;color:var(--text);
@@ -424,11 +430,11 @@ __GLYPHS__
       var show = okStatus && okText;
       card.style.display = show ? "" : "none";
       if (show) { count++; }
-      document.getElementById("boardPdf").style.display = current === "quadro" ? "" : "none";
-      document.getElementById("boardExport").style.display = current === "quadro" ? "" : "none";
       var delBtn = card.querySelector(".board-btn.danger");
       if (delBtn) { delBtn.style.display = current === "quadro" ? "" : "none"; }
     });
+    document.getElementById("boardPdf").style.display = current === "quadro" ? "" : "none";
+    document.getElementById("boardExport").style.display = current === "quadro" ? "" : "none";
     shown.textContent = count + " resultado(s)";
     document.getElementById("empty").style.display = count ? "none" : "block";
   }
