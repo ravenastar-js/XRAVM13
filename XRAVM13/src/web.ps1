@@ -20,7 +20,14 @@ function Start-WebInterface {
 <title>XRAVM13 · OSINT por username</title><style>
 *{box-sizing:border-box}
 body{background:#020a05;color:#c8ffd8;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace;margin:0;padding:20px;
-background-image:radial-gradient(circle at 50% 0,#6effa814,transparent 55%)}
+background-image:
+radial-gradient(circle at 50% 0,#6effa814,transparent 55%),
+radial-gradient(circle,#6effa833 1.5px,transparent 1.6px),
+linear-gradient(#1f7a4522 1px,transparent 1px),
+linear-gradient(90deg,#1f7a4522 1px,transparent 1px),
+linear-gradient(#1f7a4514 1px,transparent 1px),
+linear-gradient(90deg,#1f7a4514 1px,transparent 1px);
+background-size:auto,48px 48px,48px 48px,48px 48px,12px 12px,12px 12px}
 .wrap{max-width:860px;margin:0 auto}
 .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .brand{color:#6effa8;font-weight:bold;font-size:20px;letter-spacing:1px;text-shadow:0 0 14px #6effa866}
