@@ -122,6 +122,11 @@ a{color:var(--acc)}button,input{font:inherit;color:inherit}button{cursor:pointer
 .filter{background:var(--panel);color:var(--soft);border:1px solid var(--line2);
   border-radius:999px;padding:7px 16px;transition:all .2s}
 .filter:hover{border-color:var(--acc2);color:var(--acc)}
+.board-bar{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.board-btn{flex:1;padding:8px;background:transparent;color:var(--soft);border:1px solid var(--line2);border-radius:8px;cursor:pointer;font:inherit;font-size:12px}
+.board-btn:hover{border-color:var(--acc2);color:var(--acc)}
+.board-btn.danger:hover{border-color:#ff6e6e;color:#ff6e6e}
+.card.pinned{outline:2px solid var(--acc2);outline-offset:-2px}
 .filter.on{background:var(--acc);color:var(--ink);font-weight:700;border-color:var(--acc);
   box-shadow:0 0 18px rgba(46,230,166,.35)}
 .search{flex:1;min-width:min(100%,240px);background:#020a07;color:var(--text);
@@ -377,6 +382,7 @@ __GLYPHS__
     <button class="filter" data-filter="blocked">Blocked</button>
     <button class="filter" data-filter="avatar">Avatar</button>
     <button class="filter" data-filter="all">Todos</button>
+    <button class="filter" data-filter="quadro">📌 Quadro investigativo</button>
     <select class="sort" id="sort" aria-label="Ordenar resultados"><option value="conf">maior confiança</option><option value="site">site A-Z</option><option value="status">status</option></select>
     <input class="search" id="search" type="search" placeholder="filtrar por site, categoria ou URL..." aria-label="Filtrar resultados">
     <span class="shown" id="shown"></span>
@@ -406,7 +412,9 @@ __GLYPHS__
     cards.forEach(function (card) {
       var status = card.getAttribute("data-status");
       if (current === "avatar" && card.getAttribute("data-avatar") !== "1") { card.style.display = "none"; return; }
+      if (card.classList.contains("removed")) { card.style.display = "none"; return; }
       var okStatus = current === "all" || current === "avatar" ||
+        (current === "quadro" && card.classList.contains("pinned")) ||
         (current === "achados" && (status === "found" || status === "possible")) ||
         current === status;
       var okText = !needle || card.getAttribute("data-search").indexOf(needle) >= 0;
@@ -455,6 +463,30 @@ __GLYPHS__
     if (event.key === "/" && document.activeElement !== search) {
       event.preventDefault(); search.focus();
     }
+  });
+  var key = "xravm13-quadro:" + location.pathname;
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+  cards.forEach(function (card, i) {
+    var id = card.getAttribute("data-search") || String(i);
+    if (state[id] === "pinned") { card.classList.add("pinned"); }
+    if (state[id] === "removed") { card.classList.add("removed"); }
+    var bar = document.createElement("div"); bar.className = "board-bar";
+    var pin = document.createElement("button"); pin.className = "board-btn";
+    var del = document.createElement("button"); del.className = "board-btn danger";
+    function label() { pin.textContent = card.classList.contains("pinned") ? "📌 no quadro" : "📌 fixar no quadro"; }
+    label(); del.textContent = "✕ remover";
+    pin.addEventListener("click", function () {
+      card.classList.toggle("pinned");
+      state[id] = card.classList.contains("pinned") ? "pinned" : "";
+      save(); label(); apply();
+    });
+    del.addEventListener("click", function () {
+      card.classList.add("removed"); card.classList.remove("pinned");
+      state[id] = "removed"; save(); apply();
+    });
+    bar.appendChild(pin); bar.appendChild(del); card.appendChild(bar);
   });
   apply();
 })();
