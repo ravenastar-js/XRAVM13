@@ -148,10 +148,32 @@ xravm13 ravenastar
 
 ```bash
 cd ~
+```
+
+```bash
 git clone https://github.com/ravenastar-js/XRAVM13.git
-cd XRAVM13/XRAVM13
-./install.sh          # ou: xravm13 install linux
+```
+
+```bash
+cd XRAVM13/XRAVM13 && bash install.sh
+```
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+```bash
 xravm13 ravenastar
+```
+
+Atualizar:
+
+```bash
+cd ~/XRAVM13 && git pull
+```
+
+```bash
+cd XRAVM13 && bash install.sh
 ```
 
 Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`. No Windows, o equivalente é `xravm13 install windows` (ou dois cliques em `install.cmd`). `xravm13 home` e `xravm13 del` funcionam nos dois sistemas; a GUI HTA é exclusiva do Windows, no Linux o `report.html` abre no navegador.
