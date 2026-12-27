@@ -147,6 +147,7 @@ xravm13 ravenastar
 <img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="18" height="18" style="vertical-align: middle;" /> [XRAVM13/docs/guias/KALI-WSL.md](XRAVM13/docs/guias/KALI-WSL.md)
 
 ```bash
+# Linux
 cd ~
 git clone https://github.com/ravenastar-js/XRAVM13.git
 cd XRAVM13/XRAVM13 && bash install.sh
@@ -156,6 +157,14 @@ xravm13 ravenastar
 # Atualizar
 cd ~/XRAVM13 && git pull
 cd XRAVM13 && bash install.sh
+
+# Comandos úteis
+xravm13 ravenastar -Scan Fast
+xravm13 ravenastar -Scan M13
+xravm13 -Web
+xravm13 -Doctor
+xravm13 -Help
+xravm13 del
 ```
 
 Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`. No Windows, o equivalente é `xravm13 install windows` (ou dois cliques em `install.cmd`). `xravm13 home` e `xravm13 del` funcionam nos dois sistemas; a GUI HTA é exclusiva do Windows, no Linux o `report.html` abre no navegador.
