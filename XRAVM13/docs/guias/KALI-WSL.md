@@ -1,36 +1,17 @@
-<p align="center">
-  <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="96" height="96" />
-</p>
 
-<h1 align="center">XRAVM13 · Kali Linux via WSL</h1>
-
-Guia do XRAVM13 no Kali Linux rodando via WSL, dentro do Windows. Ao concluir um scan, o relatório completo vai para `C:\Users\Public\XRAVM13`, abre no navegador do Windows e a cópia local do WSL é removida.
-
-
-<h2>
-  <img src="https://api.iconify.design/mdi/stethoscope.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Diagnóstico completo
-</h2>
-
-```bash
-xravm13 -Doctor; xravm13 -SelfTest
-```
-
-<h2>
-  <img src="https://api.iconify.design/mdi/magnify.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Busca rápida
-</h2>
-
-```bash
-xravm13 ravenastar -Scan Fast
-```
-
-<h2>
-  <img src="https://api.iconify.design/mdi/radar.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Busca completa
-</h2>
-
-```bash
-xravm13 ravenastar -Scan M13
-```
-
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-bur-kbur8200064-BUR 1798368764 1011696209</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
