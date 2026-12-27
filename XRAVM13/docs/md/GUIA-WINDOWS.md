@@ -1,7 +1,8 @@
-<h1>
-  <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
-  XRAVM13 no Windows
-</h1>
+<p align="center">
+  <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="96" height="96" />
+</p>
+
+<h1 align="center">XRAVM13 no Windows</h1>
 
 Windows 10/11, PowerShell 5.1 ou 7. Sem administrador.
 

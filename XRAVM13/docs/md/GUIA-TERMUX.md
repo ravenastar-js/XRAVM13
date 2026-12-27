@@ -1,7 +1,8 @@
-<h1>
-  <img src="https://api.iconify.design/mdi/android.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
-  XRAVM13 no Termux (Android)
-</h1>
+<p align="center">
+  <img src="https://api.iconify.design/mdi/android.svg?color=%236effa8" width="96" height="96" />
+</p>
+
+<h1 align="center">XRAVM13 no Termux (Android)</h1>
 
 Sem root, via `proot-distro` com Debian.
 

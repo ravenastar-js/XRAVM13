@@ -1,7 +1,8 @@
-<h1>
-  <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
-  XRAVM13 · Kali Linux via WSL
-</h1>
+<p align="center">
+  <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="96" height="96" />
+</p>
+
+<h1 align="center">XRAVM13 · Kali Linux via WSL</h1>
 
 Guia do XRAVM13 no Kali Linux rodando via WSL, dentro do Windows. Ao concluir um scan, o relatório completo vai para `C:\Users\Public\XRAVM13`, abre no navegador do Windows e a cópia local do WSL é removida.
 
