@@ -191,9 +191,7 @@ Instala em `~/.local/share/XRAVM13`, comandos `xravm13`/`xm13` em `~/.local/bin`
 pkg update && pkg install proot-distro
 proot-distro install debian
 proot-distro login debian
-```
 
-```bash
 # Dentro do Debian
 apt update && apt install -y curl tar git libicu-dev
 curl -LO https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/powershell-7.6.6-linux-arm64.tar.gz
