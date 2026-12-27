@@ -142,8 +142,8 @@ cd XRAVM13\XRAVM13
 .\install.cmd
 xravm13 ravenastar
 
-# Atualizar e abrir a web
-cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
+# Atualizar e abrir
+cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13
 
 # Desinstalar
 xravm13 del
@@ -174,8 +174,8 @@ cd XRAVM13/XRAVM13 && bash install.sh
 export PATH="$HOME/.local/bin:$PATH"
 xravm13 ravenastar
 
-# Atualizar e abrir a web
-cd ~/XRAVM13 && git pull && cd XRAVM13 && bash install.sh && xravm13 -Web
+# Atualizar e abrir
+cd ~/XRAVM13 && git pull && cd XRAVM13 && bash install.sh && xravm13
 
 # Desinstalar
 xravm13 del
@@ -207,8 +207,8 @@ cd XRAVM13/XRAVM13 && bash install.sh
 export PATH="$HOME/.local/bin:$PATH"
 xravm13 ravenastar
 
-# Atualizar e abrir a web
-cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 && bash install.sh && xravm13 -Web
+# Atualizar e abrir
+cd ~/XRAVM13 && git fetch origin && git reset --hard origin/main && cd XRAVM13 && bash install.sh && xravm13
 
 # Desinstalar
 xravm13 del

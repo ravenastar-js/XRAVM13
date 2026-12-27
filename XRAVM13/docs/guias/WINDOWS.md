@@ -92,7 +92,7 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe'"
 </h2>
 
 ```powershell
-cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
+cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13
 ```
 
 ```powershell
@@ -172,11 +172,11 @@ xravm13 del
 
 <h2>
   <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
-  Atualizar e abrir a web
+  Atualizar e abrir
 </h2>
 
 ```powershell
-cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
+cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13
 ```
 
 <h2>
@@ -231,4 +231,13 @@ xravm13 ravenastar -Scan Fast
 
 ```powershell
 xravm13 ravenastar -Scan M13
+```
+
+<h2>
+  <img src="https://api.iconify.design/mdi/web.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Interface web
+</h2>
+
+```powershell
+xravm13 -Web
 ```
