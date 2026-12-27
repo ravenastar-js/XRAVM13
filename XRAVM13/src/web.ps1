@@ -75,8 +75,7 @@ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(1
 .spinner{width:18px;height:18px;border:3px solid #1f7a45;border-top-color:#6effa8;border-radius:50%;animation:spin .8s linear infinite;display:none;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{height:6px;background:#0a2e18;margin-top:12px;overflow:hidden;display:none;border-radius:3px}
-.bar i{display:block;height:100%;width:40%;background:#6effa8;animation:slide 1.2s ease-in-out infinite alternate}
-@keyframes slide{from{margin-left:0}to{margin-left:60%}}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f7a45,#6effa8);transition:width .6s ease;box-shadow:0 0 12px #6effa866}
 .foot{text-align:center;color:#4d7a5c;font-size:12px;margin-top:18px;letter-spacing:1px}
 :focus-visible{outline:2px solid #6effa8;outline-offset:2px}
 .btn,#go{min-height:44px;cursor:pointer}
@@ -129,7 +128,10 @@ go.onclick=async()=>{
  if(!r.ok){idle();st.textContent='Erro: '+(await r.text());return;}
  poll=setInterval(async()=>{
   const s=await (await fetch('/status')).json();
-  if(s.state==='running'){st.textContent='Escaneando '+u+' · '+mode+' · '+(s.done||0)+'/'+(s.total||'?')+' · '+s.elapsed+'s';}
+  if(s.state==='running'){const d=s.done||0,t=s.total||0,pct=t?Math.round(d/t*100):0;
+   const rate=s.elapsed>0?(d/s.elapsed):0, eta=rate>0?Math.ceil((t-d)/rate):0;
+   document.querySelector('#bar i').style.width=pct+'%';
+   st.textContent='Escaneando '+u+' · '+mode+' · '+d+'/'+t+' sites ('+pct+'%) · '+s.elapsed+'s decorridos'+(eta?' · ~'+eta+'s restantes':'')+' · '+rate.toFixed(1)+' sites/s';}
   else if(s.state==='done'){clearInterval(poll);location.href='/report';}
   else if(s.state==='error'){clearInterval(poll);idle();st.textContent='Erro no scan: '+s.error;}
   else if(s.state==='cancelled'){clearInterval(poll);idle();st.textContent='Scan cancelado.';}
