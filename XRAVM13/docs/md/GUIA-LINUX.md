@@ -1,5 +1,5 @@
 <h1>
-  <img src="https://api.iconify.design/mdi/linux.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  <img src="https://api.iconify.design/logos/linux-tux.svg" width="28" height="28" style="vertical-align: middle;" />
   XRAVM13 no Linux
 </h1>
 
