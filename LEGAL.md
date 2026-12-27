@@ -84,12 +84,3 @@
 | **ISO/IEC 27043** | Diretrizes para investigação de incidentes de segurança da informação |
 | **NIST IR 8387** | Referência do Instituto Nacional de Padrões e Tecnologia para investigação digital e preservação de evidências |
 
----
-
-<p align="center">
-  <img src="https://api.iconify.design/mdi/scale-balance.svg?color=%236effa8" width="32" height="32" />
-</p>
-
-<p align="center"><b>XRAVM13</b> · XRAV + M13 · BASES LEGAIS</p>
-
-<p align="center">a partir de <a href="https://xrav.win/recon/links">xrav.win/recon/links</a></p>
