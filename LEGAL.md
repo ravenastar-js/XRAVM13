@@ -16,6 +16,20 @@
 ---
 
 <h2>
+  <img src="https://api.iconify.design/mdi/format-list-bulleted.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Índice
+</h2>
+
+- Constituição Federal
+- LGPD — Lei nº 13.709/2018
+- Investigação particular
+- Cadeia de custódia — CPP
+- Normas técnicas de referência
+- Uso responsável e limites
+
+---
+
+<h2>
   <img src="https://api.iconify.design/mdi/gavel.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Constituição Federal
 </h2>
@@ -71,6 +85,21 @@
 | **ISO/IEC 27042** | Diretrizes para análise e interpretação de evidências digitais |
 | **ISO/IEC 27043** | Diretrizes para investigação de incidentes de segurança da informação |
 | **NIST IR 8387** | Referência do Instituto Nacional de Padrões e Tecnologia para investigação digital e preservação de evidências |
+
+---
+
+<h2>
+  <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Uso responsável e limites
+</h2>
+
+- Somente superfícies públicas, sem login, cookies ou credenciais.
+- Sem contornar CAPTCHA, paywall, anti-bot ou parede de login.
+- Sem interagir com os perfis encontrados.
+- Match de username não prova que as contas são da mesma pessoa.
+- Minimização: colete só o necessário, guarde com finalidade e descarte o excedente.
+- Preserve proveniência: URL, data/hora com fuso e hash do relatório.
+- Diante de dúvida, não faça: pare, registre e busque orientação.
 
 ---
 
