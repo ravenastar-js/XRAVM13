@@ -89,6 +89,10 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe'"
 <h2>
   <img src="https://api.iconify.design/mdi/history.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Atualizar
+
+```powershell
+cd $HOME\XRAVM13; git pull; cd XRAVM13; .\install.cmd; xravm13 -Web
+```
 </h2>
 
 ```powershell
