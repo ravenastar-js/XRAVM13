@@ -111,6 +111,65 @@ cd XRAVM13 && bash install.sh
 Ao concluir um scan interativo, a pasta completa do relatório é copiada para `C:\Users\Public\XRAVM13`, o `report.html` abre sozinho no navegador do Windows, os caminhos ficam clicáveis no terminal e a cópia local do WSL é removida.
 
 <h2>
+  <img src="https://api.iconify.design/mdi/console.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
+  Comandos úteis
+</h2>
+
+```bash
+xravm13 ravenastar -Scan Fast
+```
+
+```bash
+xravm13 ravenastar -Scan M13
+```
+
+```bash
+xravm13 ravenastar,outro-usuario
+```
+
+```bash
+xravm13 ravenastar -Top 100
+```
+
+```bash
+xravm13 ravenastar -Category social
+```
+
+```bash
+xravm13 ravenastar -Variants
+```
+
+```bash
+xravm13 ravenastar -DomainCheck
+```
+
+```bash
+xravm13 -DryRun ravenastar
+```
+
+```bash
+xravm13 -Doctor
+```
+
+```bash
+xravm13 -SelfTest
+```
+
+```bash
+xravm13 -Help
+```
+
+| Resultado | Significado |
+| :--- | :--- |
+| Found | evidência forte de perfil público |
+| Possible | evidência parcial, corroborar |
+| Blocked | login, captcha ou anti-bot, sem bypass |
+| Inconclusive | não deu para concluir |
+| NotFound | ausência indicada pela plataforma |
+
+Match de username não prova identidade.
+
+<h2>
   <img src="https://api.iconify.design/mdi/delete-outline.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   Desinstalar
 </h2>
