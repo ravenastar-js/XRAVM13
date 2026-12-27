@@ -358,6 +358,15 @@ background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:2px;paddi
 .filter{border-radius:3px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
 .filter.on{box-shadow:0 0 18px color-mix(in srgb,var(--acc) 45%,transparent)}
 .warn{border-left:3px solid var(--gold)}
+
+/* design único: links (vidro, verde #2ee6a6, ciano/lilás) + networking (dossiê, dourado, HUD) */
+.card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+background:linear-gradient(160deg,rgba(46,230,166,.07),transparent 45%),linear-gradient(20deg,rgba(95,208,255,.05),transparent 40%),#070d0ae8}
+.card.found{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.card.possible{border-color:color-mix(in srgb,var(--lilac) 45%,var(--line))}
+.card.blocked{border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+.toolbar{background:linear-gradient(90deg,rgba(46,230,166,.08),rgba(95,208,255,.05),transparent),color-mix(in srgb,var(--panel) 85%,transparent)}
+.stats>*{background:linear-gradient(180deg,rgba(46,230,166,.06),transparent),#070d0a;border:1px solid var(--line);border-radius:4px}
 </style>
 </head>
 <body>
