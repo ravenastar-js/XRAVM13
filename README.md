@@ -109,7 +109,7 @@ O **XRAVM13** é uma CLI **nativa em PowerShell** que procura **rastros digitais
 
 > [!TIP]
 > <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" />
-> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Iniciante total? Abra o [`XRAVM13/docs/txt/GUIA-RAPIDO.txt`](XRAVM13/docs/txt/GUIA-RAPIDO.txt): instalação, execução e uso em linguagem simples.
+> **Ambiente recomendado:** Windows 10/11, qualquer PowerShell. Guias por sistema em [`XRAVM13/docs/md/`](XRAVM13/docs/md/).
 
 <h3>
   <img src="https://api.iconify.design/mdi/download.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
