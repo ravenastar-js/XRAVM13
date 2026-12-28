@@ -67,7 +67,7 @@ A **XRAVM13** é uma ferramenta de linha de comando, nativa em **PowerShell**, q
   'primaryBorderColor': '#95d5b2', 'secondaryColor': '#1e5631', 'tertiaryColor': '#14635d'
 }}}%%
 mindmap
-  root((XRAVM13))
+  root))XRAVM13((
     Busca
       Fast 113
       Caçada 1.098
