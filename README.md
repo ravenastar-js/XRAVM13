@@ -124,7 +124,7 @@ flowchart LR
 </h2>
 
 ```mermaid
-%%{init: {'xyChart': {'width': 760, 'height': 400}, 'themeVariables': {'xyChart': {'plotColorPalette': '#2d6a4f, #95d5b2', 'backgroundColor': 'transparent', 'titleColor': '#74a57f', 'xAxisLabelColor': '#74a57f', 'xAxisTitleColor': '#74a57f', 'xAxisTickColor': '#74a57f', 'xAxisLineColor': '#74a57f', 'yAxisLabelColor': '#74a57f', 'yAxisTitleColor': '#74a57f', 'yAxisTickColor': '#74a57f', 'yAxisLineColor': '#74a57f', 'dataLabelColor': '#95d5b2'}}}}%%
+%%{init: {'xyChart': {'width': 760, 'height': 400}, 'themeVariables': {'xyChart': {'plotColorPalette': '#35dc82', 'backgroundColor': 'transparent', 'titleColor': '#74a57f', 'xAxisLabelColor': '#74a57f', 'xAxisTitleColor': '#74a57f', 'xAxisTickColor': '#74a57f', 'xAxisLineColor': '#74a57f', 'yAxisLabelColor': '#74a57f', 'yAxisTitleColor': '#74a57f', 'yAxisTickColor': '#74a57f', 'yAxisLineColor': '#74a57f', 'dataLabelColor': '#95d5b2'}}}}%%
 xychart-beta
     title "Sondagens por modo, sem NSFW"
     x-axis ["Fast · 113", "Caçada · 1.098", "M13 · 29.597"]
