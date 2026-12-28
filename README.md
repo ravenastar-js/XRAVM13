@@ -56,15 +56,15 @@ A **XRAVM13** é uma ferramenta de linha de comando, nativa em **PowerShell**, q
 
 ```mermaid
 %%{init: {'themeVariables': {
-  'cScale0': '#1d3b2a', 'cScale1': '#24513a', 'cScale2': '#2e6b4f', 'cScale3': '#1a4633',
-  'cScale4': '#356b52', 'cScale5': '#162e21', 'cScale6': '#1c4030', 'cScale7': '#23503c',
-  'cScale8': '#173a2a', 'cScale9': '#2a5741', 'cScale10': '#12291c', 'cScale11': '#3f8a66',
-  'cScaleLabel0': '#e8f5ec', 'cScaleLabel1': '#e8f5ec', 'cScaleLabel2': '#e8f5ec', 'cScaleLabel3': '#e8f5ec',
-  'cScaleLabel4': '#e8f5ec', 'cScaleLabel5': '#e8f5ec', 'cScaleLabel6': '#e8f5ec', 'cScaleLabel7': '#e8f5ec',
-  'cScaleLabel8': '#e8f5ec', 'cScaleLabel9': '#e8f5ec', 'cScaleLabel10': '#e8f5ec', 'cScaleLabel11': '#e8f5ec',
-  'lineColor': '#4da373', 'git0': '#1d3b2a', 'gitBranchLabel0': '#e8f5ec', 'primaryColor': '#12291c',
-  'primaryTextColor': '#e8f5ec', 'primaryBorderColor': '#57b47e', 'secondaryColor': '#1d3b2a', 'tertiaryColor': '#24513a',
-  'textColor': '#e8f5ec', 'mainBkg': '#12291c', 'nodeBorder': '#57b47e'
+  'cScale0': '#1e5631', 'cScale1': '#14635d', 'cScale2': '#4c6440', 'cScale3': '#205c40',
+  'cScale4': '#3a6b35', 'cScale5': '#2d6a4f', 'cScale6': '#0f766e', 'cScale7': '#5b7553',
+  'cScale8': '#40916c', 'cScale9': '#527a3a', 'cScale10': '#1b4332', 'cScale11': '#74c69d',
+  'cScaleLabel0': '#f0f7f0', 'cScaleLabel1': '#f0f7f0', 'cScaleLabel2': '#f0f7f0', 'cScaleLabel3': '#f0f7f0',
+  'cScaleLabel4': '#f0f7f0', 'cScaleLabel5': '#f0f7f0', 'cScaleLabel6': '#f0f7f0', 'cScaleLabel7': '#f0f7f0',
+  'cScaleLabel8': '#f0f7f0', 'cScaleLabel9': '#f0f7f0', 'cScaleLabel10': '#f0f7f0', 'cScaleLabel11': '#f0f7f0',
+  'git0': '#0f2e1f', 'gitBranchLabel0': '#d8f3dc', 'lineColor': '#74a57f', 'textColor': '#f0f7f0',
+  'mainBkg': '#0f2e1f', 'nodeBorder': '#95d5b2', 'primaryColor': '#0f2e1f', 'primaryTextColor': '#d8f3dc',
+  'primaryBorderColor': '#95d5b2', 'secondaryColor': '#1e5631', 'tertiaryColor': '#14635d'
 }}}%%
 mindmap
   root((XRAVM13))
@@ -109,13 +109,13 @@ flowchart LR
     C --> D(Classificação<br/>status e confiança):::classe
     D --> E(report.html<br/>cards e quadro):::saida
     D --> F(JSON, CSV, MD, TXT<br/>grafo e auditoria):::saida2
-    classDef inicio fill:#12291c,stroke:#57b47e,stroke-width:2px,color:#e8f5ec
-    classDef base fill:#1d3b2a,stroke:#57b47e,color:#e8f5ec
-    classDef sondagem fill:#24513a,stroke:#6fc493,color:#e8f5ec
-    classDef classe fill:#2e6b4f,stroke:#8fd0aa,color:#e8f5ec
-    classDef saida fill:#1a4633,stroke:#57b47e,color:#e8f5ec
-    classDef saida2 fill:#356b52,stroke:#8fd0aa,color:#e8f5ec
-    linkStyle default stroke:#4da373,stroke-width:2px
+    classDef inicio fill:#b7d3b0,stroke:#527a3a,stroke-width:2px,color:#12291c
+    classDef base fill:#1b4332,stroke:#74c69d,color:#f0f7f0
+    classDef sondagem fill:#14635d,stroke:#7fb5ad,color:#f0f7f0
+    classDef classe fill:#40916c,stroke:#b7e4c7,color:#ffffff
+    classDef saida fill:#527a3a,stroke:#a9c98a,color:#ffffff
+    classDef saida2 fill:#205c40,stroke:#95d5b2,color:#f0f7f0
+    linkStyle default stroke:#74a57f,stroke-width:2px
 ```
 
 <h2>
@@ -124,12 +124,13 @@ flowchart LR
 </h2>
 
 ```mermaid
-%%{init: {'themeVariables': {'xyChart': {'plotColorPalette': '#3f8a66', 'backgroundColor': 'transparent', 'titleColor': '#4da373', 'xAxisLabelColor': '#4da373', 'xAxisTitleColor': '#4da373', 'xAxisTickColor': '#4da373', 'xAxisLineColor': '#4da373', 'yAxisLabelColor': '#4da373', 'yAxisTitleColor': '#4da373', 'yAxisTickColor': '#4da373', 'yAxisLineColor': '#4da373'}}}}%%
+%%{init: {'themeVariables': {'xyChart': {'plotColorPalette': '#2d6a4f, #95d5b2', 'backgroundColor': 'transparent', 'titleColor': '#74a57f', 'xAxisLabelColor': '#74a57f', 'xAxisTitleColor': '#74a57f', 'xAxisTickColor': '#74a57f', 'xAxisLineColor': '#74a57f', 'yAxisLabelColor': '#74a57f', 'yAxisTitleColor': '#74a57f', 'yAxisTickColor': '#74a57f', 'yAxisLineColor': '#74a57f'}}}}%%
 xychart-beta
     title "Sondagens por modo, sem NSFW"
     x-axis [Fast, "Caçada", M13]
     y-axis "Sondagens" 0 --> 30000
     bar [113, 1098, 29597]
+    line [113, 1098, 29597]
 ```
 
 | <img src="https://api.iconify.design/mdi/database.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Base | <img src="https://api.iconify.design/mdi/magnify.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Sondagens | <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> NSFW |
