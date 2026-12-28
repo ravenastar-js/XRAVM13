@@ -109,7 +109,7 @@ flowchart LR
     C --> D(Classificação<br/>status e confiança):::classe
     D --> E(report.html<br/>cards e quadro):::saida
     D --> F(JSON, CSV, MD, TXT<br/>grafo e auditoria):::saida2
-    classDef inicio fill:#b7d3b0,stroke:#527a3a,stroke-width:2px,color:#12291c
+    classDef inicio fill:#6effa8,stroke:#2d6a4f,stroke-width:2px,color:#0f2e1f
     classDef base fill:#1b4332,stroke:#74c69d,color:#f0f7f0
     classDef sondagem fill:#14635d,stroke:#7fb5ad,color:#f0f7f0
     classDef classe fill:#40916c,stroke:#b7e4c7,color:#ffffff
