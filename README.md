@@ -102,7 +102,7 @@ mindmap
 </h2>
 
 ```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'nodeSpacing': 55, 'rankSpacing': 65, 'padding': 18}, 'themeVariables': {'primaryBorderColor': 'transparent', 'nodeBorder': 'transparent', 'clusterBorder': 'transparent', 'lineColor': '#74a57f'}, 'themeCSS': '.node rect, .node circle, .node ellipse, .node polygon, .node path { filter: none !important; stroke: transparent !important; }'}%%
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'nodeSpacing': 55, 'rankSpacing': 65, 'padding': 18}, 'themeVariables': {'primaryBorderColor': 'transparent', 'nodeBorder': 'transparent', 'clusterBorder': 'transparent', 'lineColor': '#74a57f'}}%%
 flowchart LR
     A([Username]):::inicio --> B(Base xravm13.json<br/>30.025 sondagens):::base
     B --> C(Sondagem pública<br/>sem login):::sondagem
