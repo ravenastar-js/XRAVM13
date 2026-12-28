@@ -102,20 +102,19 @@ mindmap
 </h2>
 
 ```mermaid
-%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'nodeSpacing': 55, 'rankSpacing': 65, 'padding': 18}, 'themeVariables': {'primaryBorderColor': 'transparent', 'nodeBorder': 'transparent', 'clusterBorder': 'transparent', 'lineColor': '#74a57f'}}%%
-flowchart LR
-    A([Username]):::inicio --> B(Base xravm13.json<br/>30.025 sondagens):::base
-    B --> C(Sondagem pública<br/>sem login):::sondagem
-    C --> D(Classificação<br/>status e confiança):::classe
-    D --> E(report.html<br/>cards e quadro):::saida
-    D --> F(JSON, CSV, MD, TXT<br/>grafo e auditoria):::saida2
-    classDef inicio fill:#6effa8,stroke:transparent,stroke-width:0px,color:#0f2e1f
-    classDef base fill:#1b4332,stroke:transparent,stroke-width:0px,color:#f0f7f0
-    classDef sondagem fill:#14635d,stroke:transparent,stroke-width:0px,color:#f0f7f0
-    classDef classe fill:#40916c,stroke:transparent,stroke-width:0px,color:#ffffff
-    classDef saida fill:#527a3a,stroke:transparent,stroke-width:0px,color:#ffffff
-    classDef saida2 fill:#205c40,stroke:transparent,stroke-width:0px,color:#f0f7f0
-    linkStyle default stroke:#74a57f,stroke-width:2px
+%%{init: {'themeVariables': {'git0': '#6effa8', 'gitBranchLabel0': '#0f2e1f', 'primaryColor': '#6effa8', 'primaryTextColor': '#0f2e1f', 'cScale0': '#1b4332', 'cScale1': '#14635d', 'cScale2': '#40916c', 'cScale3': '#527a3a', 'cScale4': '#205c40', 'cScale5': '#2d6a4f', 'cScale6': '#0f766e', 'cScale7': '#3a6b35', 'cScale8': '#1e5631', 'cScale9': '#4c6440', 'cScale10': '#205c40', 'cScale11': '#74c69d', 'cScaleLabel0': '#f0f7f0', 'cScaleLabel1': '#f0f7f0', 'cScaleLabel2': '#ffffff', 'cScaleLabel3': '#ffffff', 'cScaleLabel4': '#f0f7f0', 'cScaleLabel5': '#f0f7f0', 'cScaleLabel6': '#f0f7f0', 'cScaleLabel7': '#ffffff', 'cScaleLabel8': '#f0f7f0', 'cScaleLabel9': '#ffffff', 'cScaleLabel10': '#f0f7f0', 'cScaleLabel11': '#0f2e1f'}}}%%
+mindmap
+  root))Username((
+    1 · Base xravm13.json
+      30.025 sondagens
+    2 · Sondagem pública
+      sem login
+    3 · Classificação
+      status e confiança
+    4 · report.html
+      cards e quadro
+    5 · JSON, CSV, MD, TXT
+      grafo e auditoria
 ```
 
 <h2>
