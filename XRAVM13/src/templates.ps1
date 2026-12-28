@@ -543,6 +543,157 @@ body{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-rig
 .filter{padding:.5rem .7rem;font-size:.72rem}.filter .idx{display:none}
 .card{padding:12px 14px}.grid{gap:12px}}
 @media(hover:none){.card:hover{transform:none}}
+
+/* ===== Quadro investigativo (base INV·BOARD) ===== */
+#invBoard{--inv:#ff7ab8;--inv-ink:#2e0a1c;margin:0 0 18px;border:1px solid color-mix(in srgb,var(--inv) 45%,var(--line));
+border-radius:10px;background:linear-gradient(180deg,rgba(255,122,184,.05),transparent 180px),#06120d;overflow:hidden}
+#invBoard[hidden]{display:none!important}
+.inv-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.inv-head h2{margin:0;padding:0;border:0;font-size:14px;letter-spacing:.14em;color:var(--inv)}
+.inv-head h2::before{content:""}
+.inv-head .inv-sub{color:var(--mut);font-size:11.5px}
+.inv-head .inv-stats{margin-left:auto;color:var(--soft);font-size:11.5px;white-space:nowrap}
+.inv-head .inv-stats b{color:var(--inv)}
+.inv-example{border:1px solid color-mix(in srgb,var(--inv) 55%,transparent);color:var(--inv);border-radius:999px;
+padding:1px 9px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.inv-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line);
+background:rgba(4,16,12,.55)}
+.inv-group{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;padding:3px;border:1px solid var(--line);
+border-radius:8px;background:rgba(255,255,255,.02)}
+.inv-group .inv-gl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:0 4px}
+.inv-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 9px;border:1px solid transparent;
+border-radius:6px;background:transparent;color:#cfe9db;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap;
+touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.inv-btn svg{width:14px;height:14px;flex:none}
+.inv-btn:hover{border-color:color-mix(in srgb,var(--inv) 55%,transparent);color:#fff;background:rgba(255,122,184,.1)}
+.inv-btn[aria-pressed="true"]{background:var(--inv);color:var(--inv-ink);font-weight:700;border-color:var(--inv)}
+.inv-btn:disabled{opacity:.35;cursor:default}
+.inv-btn:disabled:hover{background:transparent;color:#cfe9db;border-color:transparent}
+.inv-btn.danger:hover{border-color:#ff6e6e;color:#ff9b9b;background:rgba(255,110,110,.08)}
+.inv-zoom{min-width:44px;text-align:center;color:var(--soft);font-size:11.5px}
+.inv-select{background:#071912;color:#cfe9db;border:1px solid var(--line2);border-radius:6px;min-height:32px;
+padding:3px 6px;font:inherit;font-size:11.5px;cursor:pointer}
+.inv-dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0;flex:none}
+.inv-dot[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--inv)}
+.inv-stage{position:relative;height:min(72vh,780px);min-height:440px;overflow:hidden;cursor:grab;touch-action:none;
+background:
+ radial-gradient(rgba(255,122,184,.14) 1.2px,transparent 1.6px),
+ radial-gradient(700px 420px at 85% -10%,rgba(255,122,184,.08),transparent 60%),
+ #050d09;
+background-size:24px 24px,auto,auto;background-position:var(--gx,0) var(--gy,0),0 0,0 0}
+.inv-stage.panning{cursor:grabbing}
+.inv-stage.connecting{cursor:crosshair}
+.inv-world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
+.inv-links{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.inv-links path.hit{pointer-events:stroke;cursor:pointer}
+.inv-item{position:absolute;box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}
+.inv-item:focus-visible{outline:2px solid var(--inv);outline-offset:2px}
+.inv-item.sel{outline:2px solid var(--inv);outline-offset:2px;box-shadow:0 0 0 4px rgba(255,122,184,.18),0 16px 36px rgba(0,0,0,.5)}
+.inv-item.link-src{outline:2px dashed var(--inv);outline-offset:3px}
+.inv-item.dim{opacity:.22}
+.inv-item .inv-rz{position:absolute;right:-7px;bottom:-7px;width:16px;height:16px;border-radius:4px;cursor:nwse-resize;
+background:#0a1a12;border:2px solid var(--inv);display:none;z-index:5;touch-action:none}
+.inv-item.sel .inv-rz{display:block}
+.inv-profile{width:262px;background:linear-gradient(160deg,rgba(46,230,166,.07),transparent 45%),#071912;
+border:1px solid var(--line2);border-left:3px solid var(--status,#2ee6a6);border-radius:8px;padding:12px 13px;
+box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.inv-profile::before,.inv-profile::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.inv-profile::before{top:-1px;left:-1px;border-top:2px solid var(--status,#2ee6a6);border-left:2px solid var(--status,#2ee6a6)}
+.inv-profile::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--status,#2ee6a6);border-right:2px solid var(--status,#2ee6a6)}
+.inv-profile .inv-pin{position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;
+background:var(--inv);box-shadow:0 0 0 3px #050d09,0 0 12px var(--inv);z-index:4}
+.inv-p-head{display:flex;align-items:center;gap:9px;border-bottom:1px dashed rgba(148,163,184,.22);padding-bottom:9px}
+.inv-ava{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;
+background:color-mix(in srgb,var(--status,#2ee6a6) 22%,#04100c);border:2px solid color-mix(in srgb,var(--status,#2ee6a6) 60%,transparent);
+color:var(--soft);font-weight:800;font-size:15px}
+.inv-ava img{width:100%;height:100%;object-fit:cover}
+.inv-p-site{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;color:var(--acc);min-width:0;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inv-p-badge{margin-left:auto;flex:none;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+color:var(--status,#2ee6a6);border:1px solid color-mix(in srgb,var(--status,#2ee6a6) 45%,transparent);
+background:color-mix(in srgb,var(--status,#2ee6a6) 12%,transparent);border-radius:4px;padding:2px 7px}
+.inv-p-name{margin-top:9px;font-size:15px;font-weight:700;color:var(--soft);overflow-wrap:anywhere}
+.inv-p-handle{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+.inv-p-conf{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:9px 0 7px}
+.inv-p-conf i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.inv-p-meta{display:flex;gap:14px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.inv-p-meta b{color:var(--soft)}
+.inv-p-url{display:block;margin-top:9px;font-size:11px;color:#7dffd4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-p-url:hover{text-decoration:underline}
+.inv-p-obs{margin-top:9px;padding:8px 10px;border:1px dashed color-mix(in srgb,var(--inv) 45%,transparent);border-radius:6px;
+background:rgba(255,122,184,.06);color:#ffd7ea;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.inv-p-obs::before{content:"OBS · ";font-size:9px;letter-spacing:.14em;color:var(--inv)}
+.inv-note{width:190px;min-height:120px;border-radius:4px 4px 14px 4px;padding:13px 14px;color:#1f1f26;
+box-shadow:0 12px 28px rgba(0,0,0,.45);font-size:13px;line-height:1.5}
+.inv-note::before{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;
+background:#e04840;box-shadow:0 0 0 3px #050d09,0 2px 8px rgba(0,0,0,.5)}
+.inv-node{width:170px;border-radius:999px;padding:10px 18px;text-align:center;color:#1f1f26;font-weight:700;font-size:13px;
+box-shadow:0 10px 24px rgba(0,0,0,.45);overflow-wrap:anywhere}
+.inv-frame{width:440px;height:300px;border:1.5px dashed color-mix(in srgb,var(--inv) 65%,transparent);border-radius:10px;
+background:rgba(255,122,184,.045)}
+.inv-frame .inv-frame-label{position:absolute;top:-13px;left:14px;padding:2px 10px;border-radius:999px;background:#0a1a12;
+border:1px solid color-mix(in srgb,var(--inv) 65%,transparent);color:var(--inv);font-size:10.5px;font-weight:700;
+letter-spacing:.12em;text-transform:uppercase;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inv-edit{width:100%;min-height:70px;resize:vertical;border:1px solid rgba(0,0,0,.35);border-radius:6px;background:rgba(255,255,255,.55);
+color:#1f1f26;font:inherit;font-size:13px;padding:7px}
+.inv-node .inv-edit{min-height:34px;text-align:center}
+.inv-frame .inv-edit{position:absolute;top:8px;left:14px;width:220px;min-height:30px;background:#0a1a12;color:var(--inv);border-color:var(--inv)}
+.inv-empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;
+padding:24px;color:var(--mut);pointer-events:none;z-index:3}
+.inv-empty[hidden]{display:none!important}
+.inv-empty svg{width:44px;height:44px;color:color-mix(in srgb,var(--inv) 70%,transparent)}
+.inv-empty p{margin:0;max-width:42ch;font-size:13px}
+.inv-empty button{pointer-events:auto}
+.inv-hint{position:absolute;top:10px;left:8px;right:8px;width:fit-content;margin-inline:auto;z-index:6;display:none;align-items:center;gap:8px;
+padding:6px 8px 6px 14px;border-radius:999px;background:rgba(6,18,13,.94);border:1px solid var(--inv);color:#ffd7ea;
+font-size:12px;box-shadow:0 10px 26px rgba(0,0,0,.5);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden}
+.inv-hint.on{display:flex}
+.inv-hint button{border:1px solid var(--inv);background:transparent;color:var(--inv);border-radius:999px;padding:2px 10px;cursor:pointer;font:inherit;font-size:11px}
+.inv-find{position:absolute;top:10px;right:10px;z-index:6;display:none;align-items:center;gap:7px;padding:6px 8px;
+border-radius:8px;background:rgba(6,18,13,.95);border:1px solid var(--line2)}
+.inv-find.on{display:flex}
+.inv-find input{background:#020a07;border:1px solid var(--line2);border-radius:6px;color:var(--text);padding:6px 9px;font:inherit;font-size:12px;width:170px}
+.inv-find span{color:var(--mut);font-size:11px;white-space:nowrap}
+.inv-selbar{position:absolute;left:8px;right:8px;bottom:12px;width:fit-content;margin-inline:auto;z-index:6;display:none;flex-wrap:wrap;
+justify-content:center;gap:4px;max-width:calc(100% - 16px);padding:5px;border-radius:10px;background:rgba(6,18,13,.95);
+border:1px solid color-mix(in srgb,var(--inv) 55%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.inv-selbar.on{display:flex}
+.inv-mini{position:absolute;right:10px;bottom:10px;z-index:5;width:150px;height:104px;border:1px solid var(--line2);
+border-radius:8px;background:rgba(4,16,12,.88);overflow:hidden;cursor:pointer}
+.inv-mini svg{width:100%;height:100%;display:block}
+.inv-mini .vp{fill:none;stroke:var(--inv);stroke-width:2}
+.inv-toast{position:absolute;left:12px;bottom:12px;z-index:7;max-width:min(360px,calc(100% - 24px));padding:8px 12px;
+border-radius:8px;background:rgba(6,18,13,.95);border:1px solid var(--line2);color:var(--soft);font-size:12px;
+opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.inv-toast.on{opacity:1;transform:none}
+.inv-marquee{position:absolute;z-index:8;border:1.5px solid var(--inv);background:rgba(255,122,184,.1);pointer-events:none}
+.inv-link-label{position:absolute;transform:translate(-50%,-50%);z-index:2;padding:1px 8px;border-radius:999px;
+background:#06120d;border:1px solid var(--line2);color:var(--soft);font-size:11px;white-space:nowrap;cursor:pointer;max-width:220px;
+overflow:hidden;text-overflow:ellipsis}
+.inv-link-label.sel{border-color:var(--inv);color:#ffd7ea}
+.inv-foot{display:flex;flex-wrap:wrap;gap:6px 16px;padding:9px 14px;border-top:1px solid var(--line);color:var(--mut);font-size:11px}
+.inv-foot b{color:var(--soft);font-weight:600}
+@media(max-width:640px){
+ body.inv-mode .toolbar{position:relative;top:auto}
+ .inv-tools{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+ .inv-group{flex:none;flex-wrap:nowrap}
+ .inv-stage{height:68dvh;min-height:420px}
+ .inv-mini{width:104px;height:76px}
+ .inv-head .inv-stats{margin-left:0}
+ .inv-find{left:10px;right:10px}
+ .inv-find input{flex:1;width:auto;min-width:0}
+ .inv-selbar{bottom:8px}
+ .inv-toast{bottom:96px}
+}
+@media print{
+ body.print-inv .topbar,body.print-inv .hero,body.print-inv .stats,body.print-inv .warn,body.print-inv .toolbar,
+ body.print-inv .grid,body.print-inv .empty,body.print-inv footer,body.print-inv .to-top,
+ body.print-inv .inv-tools,body.print-inv .inv-mini,body.print-inv .inv-selbar,body.print-inv .inv-toast,
+ body.print-inv .inv-hint,body.print-inv .inv-find{display:none!important}
+ body.print-inv #invBoard{display:block!important;border:0}
+ body.print-inv .inv-stage{height:175mm;min-height:0}
+}
+
 </style>
 </head>
 <body>
@@ -615,6 +766,80 @@ __GLYPHS__
     <span class="shown" id="shown"></span>
   </div>
 
+  <section id="invBoard" hidden aria-label="Quadro investigativo">
+    <div class="inv-head">
+      <h2>QUADRO INVESTIGATIVO</h2>
+      <span class="inv-sub">arraste os cards, conecte evidências e anote hipóteses · salvo neste navegador</span>
+      <span class="inv-stats" id="invStats"></span>
+    </div>
+    <div class="inv-tools" role="toolbar" aria-label="Ferramentas do quadro">
+      <span class="inv-group"><span class="inv-gl">Inserir</span>
+        <button class="inv-btn" id="invAddNote" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v3h3"/></svg>Nota</button>
+        <button class="inv-btn" id="invAddNode" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 10.8 16.7 7.2M7.3 13.2l9.4 3.6"/></svg>Nó</button>
+        <button class="inv-btn" id="invAddFrame" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Zona</button>
+      </span>
+      <span class="inv-group"><span class="inv-gl">Ferramenta</span>
+        <button class="inv-btn" id="invToolSelect" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3l14 7-6 2-2 6z"/></svg>Selecionar</button>
+        <button class="inv-btn" id="invToolLink" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7 17 17 7"/></svg>Conectar</button>
+        <button class="inv-btn" id="invSnap" type="button" aria-pressed="false" title="Alinhar à grade de 24px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>Grade</button>
+      </span>
+      <span class="inv-group"><span class="inv-gl">Conexão</span>
+        <select class="inv-select" id="invLinkMode" aria-label="Tipo de conexão">
+          <option value="curve">Curva</option><option value="straight">Reta</option><option value="elbow">Ortogonal</option>
+        </select>
+        <span id="invLinkColors" role="group" aria-label="Cor da conexão"></span>
+        <button class="inv-btn" id="invLinkDash" type="button" aria-pressed="false" title="Linha tracejada">Tracejada</button>
+        <button class="inv-btn" id="invLinkArrow" type="button" aria-pressed="true" title="Seta na ponta">Seta</button>
+      </span>
+      <span class="inv-group"><span class="inv-gl">Visão</span>
+        <button class="inv-btn" id="invZoomOut" type="button" aria-label="Reduzir zoom">−</button>
+        <span class="inv-zoom" id="invZoomLabel">100%</span>
+        <button class="inv-btn" id="invZoomIn" type="button" aria-label="Aumentar zoom">+</button>
+        <button class="inv-btn" id="invFit" type="button">Ajustar</button>
+        <button class="inv-btn" id="invResetView" type="button">Resetar</button>
+      </span>
+      <span class="inv-group"><span class="inv-gl">Quadro</span>
+        <button class="inv-btn" id="invUndo" type="button" title="Desfazer (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button>
+        <button class="inv-btn" id="invRedo" type="button" title="Refazer (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 4 4-4 4"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Refazer</button>
+        <button class="inv-btn" id="invOrganize" type="button">Organizar</button>
+        <button class="inv-btn" id="invFindBtn" type="button" aria-pressed="false">Buscar</button>
+      </span>
+      <span class="inv-group"><span class="inv-gl">Exportar</span>
+        <button class="inv-btn" id="invPdf" type="button">PDF do quadro</button>
+        <button class="inv-btn" id="invExport" type="button">Exportar quadro</button>
+        <button class="inv-btn" id="invImport" type="button">Importar</button>
+        <button class="inv-btn danger" id="invClear" type="button">Limpar</button>
+        <input type="file" id="invImportFile" accept="application/json,.json" hidden>
+      </span>
+    </div>
+    <div class="inv-stage" id="invStage" tabindex="0" aria-label="Área do quadro: arraste para mover a visão, use a roda do mouse ou pinça para zoom">
+      <div class="inv-world" id="invWorld">
+        <svg class="inv-links" id="invLinks" aria-label="Conexões"></svg>
+        <div id="invItems"></div>
+        <div id="invLabels"></div>
+      </div>
+      <div class="inv-empty" id="invEmpty" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg>
+        <p><b>Quadro vazio.</b><br>Adicione cards com “Adicionar ao quadro”, ou traga os achados de uma vez e conecte as evidências.</p>
+        <button class="inv-btn" id="invAddHits" type="button" style="border-color:var(--inv);color:var(--inv)">Adicionar achados ao quadro</button>
+      </div>
+      <div class="inv-hint" id="invHint"><span id="invHintText"></span><button type="button" id="invHintExit">Sair</button></div>
+      <div class="inv-find" id="invFind">
+        <input id="invFindInput" type="search" placeholder="Buscar no quadro..." aria-label="Buscar no quadro">
+        <span id="invFindCount"></span>
+        <button class="inv-btn" id="invFindNext" type="button">Próximo</button>
+      </div>
+      <div class="inv-selbar" id="invSelbar" role="toolbar" aria-label="Ações da seleção"></div>
+      <div class="inv-mini" id="invMini" title="Minimapa: clique para navegar" aria-label="Minimapa"><svg aria-hidden="true"></svg></div>
+      <div class="inv-toast" id="invToast" role="status" aria-live="polite"></div>
+    </div>
+    <div class="inv-foot">
+      <span><b>Arrastar</b> card ou fundo · <b>Ctrl+roda/pinça</b> zoom · <b>Shift+clique</b> seleção múltipla · <b>Shift+arrastar</b> no fundo seleciona área</span>
+      <span><b>2 cliques</b> edita nota/nó/zona · <b>Del</b> exclui seleção · <b>Ctrl+Z</b> desfaz · <b>Ctrl+D</b> duplica</span>
+      <span>JSON exportado abre também no <b>INV·BOARD</b> (ravenastar.com/inv)</span>
+    </div>
+  </section>
+
   <div class="grid" id="grid">__CARDS__</div>
   <div class="empty" id="empty"><svg class="ico"><use href="#i-search"/></svg><p>nenhum resultado neste filtro</p></div>
 
@@ -653,8 +878,9 @@ __GLYPHS__
     });
     document.getElementById("boardPdf").style.display = current === "quadro" ? "" : "none";
     document.getElementById("boardExport").style.display = current === "quadro" ? "" : "none";
-    shown.textContent = count + " resultado(s)";
+    shown.textContent = current === "quadro" ? count + " no quadro" : count + " resultado(s)";
     document.getElementById("empty").style.display = count ? "none" : "block";
+    if (window.__invSync) { window.__invSync(current); }
   }
   Array.prototype.forEach.call(document.querySelectorAll(".filter[data-filter]"), function (btn) {
     btn.addEventListener("click", function () {
@@ -700,7 +926,7 @@ __GLYPHS__
     var n = cards.filter(function (c) {
       var st = c.getAttribute("data-status");
       return f === "all" || (f === "achados" && (st === "found" || st === "possible")) ||
-        (f === "avatar" && c.getAttribute("data-avatar") === "1") || f === st || f === "quadro";
+        (f === "avatar" && c.getAttribute("data-avatar") === "1") || f === st || (f === "quadro" && c.classList.contains("pinned"));
     }).length;
     var icons = {achados:'<path d="M20 6 9 17l-5-5"/>',found:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
       possible:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".5"/>',
@@ -731,7 +957,8 @@ __GLYPHS__
   var pinSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg>';
   var trashSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
   cards.forEach(function (card, i) {
-    var id = card.getAttribute("data-search") || String(i);
+    var id = card.getAttribute("data-card-id") || card.getAttribute("data-search") || String(i);
+    if (!state[id] && state[card.getAttribute("data-search")]) { state[id] = state[card.getAttribute("data-search")]; }
     if (state[id] === "pinned") { card.classList.add("pinned"); }
     if (state[id] === "removed") { card.classList.add("removed"); }
     var pinDot = document.createElement("span"); pinDot.className = "pin"; card.appendChild(pinDot);
@@ -739,23 +966,25 @@ __GLYPHS__
     var pin = document.createElement("button"); pin.className = "board-btn";
     var del = document.createElement("button"); del.className = "board-btn danger";
     function label() { pin.innerHTML = pinSvg + (card.classList.contains("pinned") ? " Remover do quadro" : " Adicionar ao quadro"); }
-    label(); del.innerHTML = trashSvg + " Remover card"; del.style.display = "none";
+    card._pinLabel = label; label(); del.innerHTML = trashSvg + " Remover card"; del.style.display = "none";
     pin.addEventListener("click", function () {
       card.classList.toggle("pinned");
       state[id] = card.classList.contains("pinned") ? "pinned" : "";
-      save(); label(); apply();
+      save(); label(); if (window.__invPinChanged) { window.__invPinChanged(card); } apply();
     });
     del.addEventListener("click", function () {
       card.classList.add("removed"); card.classList.remove("pinned");
-      state[id] = "removed"; save(); apply();
+      state[id] = "removed"; save(); if (window.__invRemoved) { window.__invRemoved(card); } apply();
     });
     bar.appendChild(pin); bar.appendChild(del); (card.querySelector(".body") || card).appendChild(bar);
   });
   document.getElementById("boardPdf").addEventListener("click", function () {
+    if (window.__invPdf) { window.__invPdf(); return; }
     document.body.classList.add("print-board"); window.print();
     setTimeout(function () { document.body.classList.remove("print-board"); }, 500);
   });
   document.getElementById("boardExport").addEventListener("click", function () {
+    if (window.__invExport) { window.__invExport(); return; }
     var rows = cards.filter(function (c) { return c.classList.contains("pinned"); }).map(function (c) {
       var a = c.querySelector("a.platform");
       return { site: a ? a.textContent.trim() : "", url: a ? a.href : "", status: c.getAttribute("data-status") };
@@ -765,6 +994,1147 @@ __GLYPHS__
     link.href = URL.createObjectURL(blob); link.download = "inv-" + rows.length + ".json"; link.click();
     URL.revokeObjectURL(link.href);
   });
+/* ===== Quadro investigativo (base INV·BOARD) ===== */
+  var invBoardEl = document.getElementById("invBoard");
+  var invStage = document.getElementById("invStage");
+  var invWorld = document.getElementById("invWorld");
+  var invItemsEl = document.getElementById("invItems");
+  var invLabelsEl = document.getElementById("invLabels");
+  var invLinksEl = document.getElementById("invLinks");
+  var invPalette = ["#cdb8ff", "#a8e6cf", "#ffc8a2", "#a8d8ff", "#ffb7d1", "#ff9b9b", "#fff0a8"];
+  var invLinkPalette = ["#ff7ab8", "#a8d8ff", "#a8e6cf", "#cdb8ff", "#ffc8a2", "#fff0a8"];
+  var invStatusColor = { found: "#22c55e", possible: "#a78bfa", blocked: "#eec17c",
+    inconclusive: "#5fd0ff", notfound: "#6b7280", possiblenotfound: "#6b7280", error: "#f87171", invalid: "#f87171" };
+  var invKey = "xravm13-quadro-board:" + location.pathname;
+  var B = { items: [], links: [], view: { x: 36, y: 36, z: 1 } };
+  var invHadSaved = false;
+  try {
+    var invSaved = JSON.parse(localStorage.getItem(invKey) || "null");
+    if (invSaved && Array.isArray(invSaved.items) && Array.isArray(invSaved.links)) { B = invSaved; invHadSaved = true; }
+  } catch (e) {}
+  if (!B.view || typeof B.view.z !== "number") { B.view = { x: 36, y: 36, z: 1 }; }
+  var invTool = "select", invLinkFrom = null, invSnapOn = false;
+  var invSel = new Set(), invSelLink = null, invEditing = null, invMode = "achados";
+  var invStyle = { mode: "curve", color: "#ff7ab8", dash: false, arrow: true, width: 2.5 };
+  var invHist = [], invHistI = -1, invToastTimer = null;
+  var invNodes = new Map();
+
+  function invUid() { return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function invEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function invSafeUrl(u) { return /^https?:\/\//i.test(String(u || "")) ? String(u) : ""; }
+  function invItem(id) { return B.items.find(function (i) { return i.id === id; }); }
+  function invCardId(card, i) { return card.getAttribute("data-card-id") || card.getAttribute("data-search") || String(i); }
+  function invToast(msg) {
+    var t = document.getElementById("invToast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(invToastTimer);
+    invToastTimer = setTimeout(function () { t.classList.remove("on"); }, 2600);
+  }
+  function invSave() {
+    try { localStorage.setItem(invKey, JSON.stringify(B)); } catch (e) { invToast("Não foi possível salvar no navegador"); }
+  }
+  function invSnapshot() { return JSON.stringify([B.items, B.links]); }
+  function invTrack() {
+    var s = invSnapshot();
+    if (invHist[invHistI] === s) { return; }
+    invHist = invHist.slice(0, invHistI + 1);
+    invHist.push(s);
+    if (invHist.length > 80) { invHist.shift(); }
+    invHistI = invHist.length - 1;
+    invHistButtons();
+  }
+  function invHistButtons() {
+    document.getElementById("invUndo").disabled = invHistI <= 0;
+    document.getElementById("invRedo").disabled = invHistI >= invHist.length - 1;
+  }
+  function invTravel(dir) {
+    var i = invHistI + dir;
+    if (i < 0 || i >= invHist.length) { invToast(dir < 0 ? "Nada para desfazer" : "Nada para refazer"); return; }
+    invHistI = i;
+    var pair = JSON.parse(invHist[i]);
+    B.items = pair[0]; B.links = pair[1];
+    invSel.clear(); invSelLink = null; invEditing = null;
+    invSyncPinnedFromBoard();
+    invSave(); invRender(); invHistButtons();
+    invToast(dir < 0 ? "Desfeito" : "Refeito");
+  }
+  function invProfileFromCard(card) {
+    var a = card.querySelector("a.platform");
+    var img = card.querySelector("img.avatar");
+    var display = card.querySelector(".display");
+    return {
+      site: card.getAttribute("data-site") || (a ? a.textContent.trim() : ""),
+      status: card.getAttribute("data-status") || "",
+      confidence: Number(card.getAttribute("data-conf") || 0),
+      category: card.getAttribute("data-category") || "",
+      username: card.getAttribute("data-username") || "",
+      title: display ? display.textContent.trim() : "",
+      url: invSafeUrl(card.getAttribute("data-url") || (a ? a.href : "")),
+      photo: img ? invSafeUrl(img.getAttribute("src")) : ""
+    };
+  }
+  function invCols() {
+    var w = invStage.getBoundingClientRect().width || 1200;
+    return Math.max(1, Math.min(4, Math.floor(w / 310)));
+  }
+  function invFreeSpot(w, h) {
+    for (var row = 0; row < 60; row++) {
+      for (var col = 0; col < invCols(); col++) {
+        var x = col * 300, y = row * 240;
+        var clash = B.items.some(function (i) {
+          return i.type !== "frame" && x < i.x + (i.w || 260) + 24 && x + w + 24 > i.x &&
+            y < i.y + (i.h || 190) + 24 && y + h + 24 > i.y;
+        });
+        if (!clash) { return { x: x, y: y }; }
+      }
+    }
+    return { x: B.items.length * 28, y: B.items.length * 28 };
+  }
+  function invAddProfile(card, at) {
+    var cid = invCardId(card, cards.indexOf(card));
+    if (B.items.some(function (i) { return i.type === "card" && i.cardId === cid; })) { return null; }
+    var p = invProfileFromCard(card);
+    var spot = at || invFreeSpot(262, 200);
+    var it = { id: invUid(), type: "card", cardId: cid, x: spot.x, y: spot.y, w: 262,
+      status: p.status, confidence: p.confidence, category: p.category, url: p.url, obs: "",
+      card: { name: p.title, user: p.username, net: p.site.toLowerCase(), netId: "", loc: "", bio: "",
+        email: "", photo: p.photo, extras: [], tools: [], obs: "", joined: "", renames: "",
+        oldUsers: [], group: p.category } };
+    B.items.push(it);
+    return it;
+  }
+  function invRemoveItem(id, silent) {
+    B.items = B.items.filter(function (i) { return i.id !== id; });
+    B.links = B.links.filter(function (l) { return l.a !== id && l.b !== id; });
+    invSel.delete(id);
+    if (!silent) { invTrack(); invSave(); invRender(); }
+  }
+  function invSyncPinnedFromBoard() {
+    var pinnedIds = new Set(B.items.filter(function (i) { return i.type === "card"; })
+      .map(function (i) { return i.cardId; }));
+    cards.forEach(function (card, i) {
+      var cid = invCardId(card, i);
+      if (card.classList.contains("removed")) { return; }
+      var on = pinnedIds.has(cid);
+      card.classList.toggle("pinned", on);
+      state[cid] = on ? "pinned" : "";
+      if (card._pinLabel) { card._pinLabel(); }
+    });
+    save();
+    invUpdateCount();
+  }
+  function invUpdateCount() {
+    var n = cards.filter(function (c) { return c.classList.contains("pinned") && !c.classList.contains("removed"); }).length;
+    var btn = document.querySelector('.filter[data-filter="quadro"] .cnt');
+    if (btn) { btn.textContent = String(n).padStart(2, "0"); }
+    var notes = B.items.filter(function (i) { return i.type !== "card"; }).length;
+    document.getElementById("invStats").innerHTML =
+      "<b>" + n + "</b> card(s) · <b>" + notes + "</b> elemento(s) · <b>" + B.links.length + "</b> conexão(ões)";
+  }
+  window.__invPinChanged = function (card) {
+    if (card.classList.contains("pinned")) {
+      var it = invAddProfile(card);
+      if (it) { invToast("Card adicionado ao quadro"); }
+    } else {
+      var cid = invCardId(card, cards.indexOf(card));
+      var found = B.items.find(function (i) { return i.type === "card" && i.cardId === cid; });
+      if (found) { invRemoveItem(found.id, true); }
+      invToast("Card removido do quadro");
+    }
+    invTrack(); invSave(); invRender();
+  };
+  window.__invRemoved = function (card) {
+    var cid = invCardId(card, cards.indexOf(card));
+    var found = B.items.find(function (i) { return i.type === "card" && i.cardId === cid; });
+    if (found) { invRemoveItem(found.id, true); }
+    invTrack(); invSave(); invRender();
+  };
+  window.__invSync = function (current) {
+    invMode = current;
+    var on = current === "quadro";
+    document.body.classList.toggle("inv-mode", on);
+    invBoardEl.hidden = !on;
+    document.getElementById("grid").style.display = on ? "none" : "";
+    if (on) {
+      document.getElementById("empty").style.display = "none";
+      invRender();
+      if (!invBoardEl._fitted) { invBoardEl._fitted = true; invFit(); }
+      else if (B.items.length) {
+        var r = invStage.getBoundingClientRect(), v = B.view;
+        var anyVisible = B.items.some(function (it) {
+          var b = invRect(it);
+          var x = b.x * v.z + v.x, y = b.y * v.z + v.y;
+          return x + b.w * v.z > 0 && y + b.h * v.z > 0 && x < r.width && y < r.height;
+        });
+        if (!anyVisible) { invFit(); }
+      }
+    }
+    invUpdateCount();
+  };
+
+  function invRect(it) {
+    var n = invNodes.get(it.id);
+    return { x: it.x, y: it.y, w: n ? n.offsetWidth : (it.w || 260), h: n ? n.offsetHeight : (it.h || 180) };
+  }
+  function invEdge(r, tx, ty) {
+    var cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy;
+    var s = Math.min(dx ? r.w / 2 / Math.abs(dx) : Infinity, dy ? r.h / 2 / Math.abs(dy) : Infinity);
+    return [cx + dx * Math.min(s, 1), cy + dy * Math.min(s, 1)];
+  }
+  function invAnchors(a, b, mode) {
+    var ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+    if (mode !== "curve" && mode !== "elbow") { return { p1: invEdge(a, bx, by), p2: invEdge(b, ax, ay) }; }
+    var h = Math.abs(bx - ax) >= Math.abs(by - ay);
+    if (h) { return { h: h, p1: [bx >= ax ? a.x + a.w : a.x, ay], p2: [bx >= ax ? b.x : b.x + b.w, by] }; }
+    return { h: h, p1: [ax, by >= ay ? a.y + a.h : a.y], p2: [bx, by >= ay ? b.y : b.y + b.h] };
+  }
+  function invLinkPath(a, b, mode) {
+    var an = invAnchors(a, b, mode), p1 = an.p1, p2 = an.p2;
+    var dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+    var d = "M" + p1[0] + " " + p1[1] + "L" + p2[0] + " " + p2[1];
+    if (mode === "curve") {
+      d = an.h ? "M" + p1[0] + " " + p1[1] + "C" + (p1[0] + dx / 2) + " " + p1[1] + " " +
+          (p2[0] - dx / 2) + " " + p2[1] + " " + p2[0] + " " + p2[1]
+        : "M" + p1[0] + " " + p1[1] + "C" + p1[0] + " " + (p1[1] + dy / 2) + " " +
+          p2[0] + " " + (p2[1] - dy / 2) + " " + p2[0] + " " + p2[1];
+    }
+    if (mode === "elbow") {
+      d = an.h ? "M" + p1[0] + " " + p1[1] + "H" + (p1[0] + dx / 2) + "V" + p2[1] + "H" + p2[0]
+        : "M" + p1[0] + " " + p1[1] + "V" + (p1[1] + dy / 2) + "H" + p2[0] + "V" + p2[1];
+    }
+    return { d: d, mid: [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2] };
+  }
+  function invDrawLinks() {
+    var defs = "", paths = "", labels = "";
+    B.links.forEach(function (l, idx) {
+      var ia = invItem(l.a), ib = invItem(l.b);
+      if (!ia || !ib) { return; }
+      var geo = invLinkPath(invRect(ia), invRect(ib), l.mode || "curve");
+      var color = /^#[0-9a-f]{6}$/i.test(l.color || "") ? l.color : "#ff7ab8";
+      var marker = "";
+      if (l.arrow !== false) {
+        defs += '<marker id="invArr' + idx + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + color + '"/></marker>';
+        marker = ' marker-end="url(#invArr' + idx + ')"';
+      }
+      var sel = invSelLink === l.id;
+      paths += '<path class="hit" data-link="' + invEsc(l.id) + '" d="' + geo.d + '" fill="none" stroke="transparent" stroke-width="16"/>' +
+        '<path d="' + geo.d + '" fill="none" stroke="' + color + '" stroke-width="' + (sel ? 4 : (l.width || 2.5)) +
+        '" stroke-linecap="round"' + (l.dash ? ' stroke-dasharray="7 6"' : "") + marker +
+        (sel ? ' style="filter:drop-shadow(0 0 6px ' + color + ')"' : "") + "/>";
+      if (l.label) {
+        labels += '<div class="inv-link-label' + (sel ? " sel" : "") + '" data-link="' + invEsc(l.id) +
+          '" style="left:' + geo.mid[0] + "px;top:" + geo.mid[1] + 'px" title="Clique para selecionar a conexão">' +
+          invEsc(l.label) + "</div>";
+      }
+    });
+    invLinksEl.innerHTML = "<defs>" + defs + "</defs>" + paths;
+    invLabelsEl.innerHTML = labels;
+    invLinksEl.querySelectorAll("path.hit").forEach(function (p) {
+      p.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+        invSelectLink(p.getAttribute("data-link"));
+      });
+    });
+    invLabelsEl.querySelectorAll(".inv-link-label").forEach(function (el) {
+      el.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+        invSelectLink(el.getAttribute("data-link"));
+      });
+      el.addEventListener("dblclick", function (e) {
+        e.stopPropagation();
+        invEditLinkLabel(el.getAttribute("data-link"));
+      });
+    });
+  }
+  function invItemHtml(it) {
+    var editing = invEditing === it.id;
+    if (it.type === "card") {
+      var c = it.card || {};
+      var st = it.status || "";
+      var color = invStatusColor[st] || "#2ee6a6";
+      var ava = c.photo && invSafeUrl(c.photo)
+        ? '<span class="inv-ava"><img src="' + invEsc(c.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'
+        : '<span class="inv-ava">' + invEsc((c.net || "?").slice(0, 1).toUpperCase()) + "</span>";
+      return '<span class="inv-pin"></span><div class="inv-p-head">' + ava +
+        '<span class="inv-p-site">' + invEsc(c.net || "perfil") + '</span>' +
+        '<span class="inv-p-badge">' + invEsc(st) + " " + invEsc(it.confidence || 0) + "%</span></div>" +
+        '<div class="inv-p-name">' + invEsc(c.name || c.net || "") + "</div>" +
+        '<div class="inv-p-handle">@' + invEsc(c.user || "") + (it.category ? " · " + invEsc(it.category) : "") + "</div>" +
+        '<div class="inv-p-conf"><i style="width:' + Math.max(0, Math.min(100, it.confidence || 0)) + '%"></i></div>' +
+        '<div class="inv-p-meta"><span><b>' + invEsc(it.confidence || 0) + "%</b> confiança</span><span>" + invEsc(st) + "</span></div>" +
+        (it.url ? '<a class="inv-p-url" href="' + invEsc(it.url) + '" target="_blank" rel="noopener noreferrer">' + invEsc(it.url) + "</a>" : "") +
+        (editing
+          ? '<textarea class="inv-edit" data-edit="' + invEsc(it.id) + '" placeholder="Observação da investigação...">' + invEsc(it.obs || "") + "</textarea>"
+          : (it.obs ? '<div class="inv-p-obs">' + invEsc(it.obs) + "</div>" : ""));
+    }
+    if (it.type === "frame") {
+      return editing
+        ? '<textarea class="inv-edit" data-edit="' + invEsc(it.id) + '">' + invEsc(it.text || "Zona") + "</textarea>"
+        : '<span class="inv-frame-label">' + invEsc(it.text || "Zona") + "</span>";
+    }
+    return editing
+      ? '<textarea class="inv-edit" data-edit="' + invEsc(it.id) + '">' + invEsc(it.text || "") + "</textarea>"
+      : invEsc(it.text || "").replace(/\n/g, "<br>");
+  }
+  function invRender() {
+    invItemsEl.innerHTML = "";
+    invNodes.clear();
+    var ordered = B.items.slice().sort(function (a, b) {
+      return (a.type === "frame" ? 0 : 1) - (b.type === "frame" ? 0 : 1);
+    });
+    ordered.forEach(function (it) {
+      var d = document.createElement("div");
+      d.className = "inv-item " + (it.type === "card" ? "inv-profile" : it.type === "note" ? "inv-note"
+        : it.type === "node" ? "inv-node" : "inv-frame");
+      d.dataset.id = it.id;
+      d.tabIndex = 0;
+      d.style.left = it.x + "px";
+      d.style.top = it.y + "px";
+      if (it.w) { d.style.width = it.w + "px"; }
+      if (it.h && it.type !== "card") { d.style.minHeight = it.h + "px"; if (it.type === "frame") { d.style.height = it.h + "px"; } }
+      if (it.type === "card") { d.style.setProperty("--status", invStatusColor[it.status] || "#2ee6a6"); }
+      if ((it.type === "note" || it.type === "node") && /^#[0-9a-f]{6}$/i.test(it.color || "")) {
+        d.style.background = it.color;
+      }
+      if (invSel.has(it.id)) { d.classList.add("sel"); }
+      if (invLinkFrom === it.id) { d.classList.add("link-src"); }
+      d.innerHTML = invItemHtml(it) + '<span class="inv-rz" data-rz="' + invEsc(it.id) + '" title="Redimensionar"></span>';
+      invItemsEl.appendChild(d);
+      invNodes.set(it.id, d);
+      invBindItem(d, it);
+    });
+    var ed = invItemsEl.querySelector("[data-edit]");
+    if (ed) {
+      ed.focus();
+      ed.setSelectionRange(ed.value.length, ed.value.length);
+      ed.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      ed.addEventListener("input", function () {
+        var item = invItem(ed.getAttribute("data-edit"));
+        if (!item) { return; }
+        if (item.type === "card") { item.obs = ed.value; if (item.card) { item.card.obs = ed.value; } }
+        else { item.text = ed.value; }
+        invSave();
+      });
+      ed.addEventListener("blur", function () { invCommitEdit(ed); });
+      ed.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Escape") { invEditing = null; invRender(); }
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { ed.blur(); }
+      });
+    }
+    document.getElementById("invEmpty").hidden = B.items.length > 0;
+    invApplyView();
+    invDrawLinks();
+    invSelbar();
+    invUpdateCount();
+    invMini();
+  }
+  function invCommitEdit(ed) {
+    var it = invItem(ed.getAttribute("data-edit"));
+    if (!it || invEditing !== it.id) { return; }
+    var v = ed.value.trim();
+    if (it.type === "card") { it.obs = v; if (it.card) { it.card.obs = v; } }
+    else { it.text = v || (it.type === "frame" ? "Zona" : it.type === "node" ? "Ideia" : "Nota"); }
+    invEditing = null;
+    invTrack(); invSave(); invRender();
+  }
+
+  function invApplyView() {
+    var v = B.view;
+    invWorld.style.transform = "translate(" + v.x + "px," + v.y + "px) scale(" + v.z + ")";
+    invStage.style.setProperty("--gx", (v.x % 24) + "px");
+    invStage.style.setProperty("--gy", (v.y % 24) + "px");
+    document.getElementById("invZoomLabel").textContent = Math.round(v.z * 100) + "%";
+    invMini();
+  }
+  function invZoomAt(f, cx, cy) {
+    var v = B.view;
+    var z = Math.min(2.5, Math.max(0.2, v.z * f));
+    v.x = cx - (cx - v.x) * (z / v.z);
+    v.y = cy - (cy - v.y) * (z / v.z);
+    v.z = z;
+    invApplyView(); invSave();
+  }
+  function invZoomCenter(f) {
+    var r = invStage.getBoundingClientRect();
+    invZoomAt(f, r.width / 2, r.height / 2);
+  }
+  function invBounds() {
+    if (!B.items.length) { return null; }
+    var x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+    B.items.forEach(function (it) {
+      var r = invRect(it);
+      x1 = Math.min(x1, r.x); y1 = Math.min(y1, r.y);
+      x2 = Math.max(x2, r.x + r.w); y2 = Math.max(y2, r.y + r.h);
+    });
+    return { x1: x1, y1: y1, x2: x2, y2: y2, w: x2 - x1, h: y2 - y1 };
+  }
+  function invFit() {
+    var b = invBounds();
+    if (!b) { B.view = { x: 36, y: 36, z: 1 }; invApplyView(); invSave(); return; }
+    var r = invStage.getBoundingClientRect();
+    if (!r.width) { return; }
+    var z = Math.min(1.25, Math.max(0.2, Math.min((r.width - 72) / b.w, (r.height - 72) / b.h)));
+    B.view = { z: z, x: (r.width - b.w * z) / 2 - b.x1 * z, y: (r.height - b.h * z) / 2 - b.y1 * z };
+    invApplyView(); invSave();
+  }
+  function invFocusItem(it) {
+    var r = invStage.getBoundingClientRect(), rect = invRect(it);
+    B.view.x = r.width / 2 - (rect.x + rect.w / 2) * B.view.z;
+    B.view.y = r.height / 2 - (rect.y + rect.h / 2) * B.view.z;
+    invApplyView(); invSave();
+  }
+  function invSelect(id, additive) {
+    invSelLink = null;
+    if (!additive) { invSel.clear(); }
+    if (id) {
+      if (additive && invSel.has(id)) { invSel.delete(id); } else { invSel.add(id); }
+    }
+    invRender();
+  }
+  function invSelectLink(id) {
+    invSel.clear();
+    invSelLink = id;
+    invRender();
+  }
+  function invSelBtn(label, fn, danger) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "inv-btn" + (danger ? " danger" : "");
+    b.textContent = label;
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function invSelbar() {
+    var bar = document.getElementById("invSelbar");
+    bar.innerHTML = "";
+    var link = B.links.find(function (l) { return l.id === invSelLink; });
+    if (link) {
+      bar.append(
+        invSelBtn("Rótulo", function () { invEditLinkLabel(link.id); }),
+        invSelBtn("Tipo: " + ({ straight: "reta", curve: "curva", elbow: "ortogonal" }[link.mode] || "curva"), function () {
+          link.mode = link.mode === "curve" ? "straight" : link.mode === "straight" ? "elbow" : "curve";
+          invTrack(); invSave(); invRender();
+        }),
+        invSelBtn(link.dash ? "Linha cheia" : "Tracejada", function () {
+          link.dash = !link.dash; invTrack(); invSave(); invRender();
+        }),
+        invSelBtn(link.arrow === false ? "Com seta" : "Sem seta", function () {
+          link.arrow = link.arrow === false; invTrack(); invSave(); invRender();
+        }),
+        invSelBtn("Excluir conexão", function () {
+          B.links = B.links.filter(function (l) { return l.id !== link.id; });
+          invSelLink = null; invTrack(); invSave(); invRender(); invToast("Conexão excluída");
+        }, true)
+      );
+      bar.classList.add("on");
+      return;
+    }
+    if (!invSel.size) { bar.classList.remove("on"); return; }
+    var items = B.items.filter(function (i) { return invSel.has(i.id); });
+    var one = items.length === 1 ? items[0] : null;
+    if (one && one.type !== "card") {
+      bar.append(invSelBtn("Editar texto", function () { invEditing = one.id; invRender(); }));
+      invPalette.forEach(function (color) {
+        if (one.type === "frame") { return; }
+        var dot = document.createElement("button");
+        dot.type = "button"; dot.className = "inv-dot"; dot.style.background = color;
+        dot.title = "Cor"; dot.setAttribute("aria-label", "Cor " + color);
+        dot.setAttribute("aria-pressed", String(one.color === color));
+        dot.addEventListener("click", function () {
+          one.color = color; invTrack(); invSave(); invRender();
+        });
+        bar.append(dot);
+      });
+    }
+    if (one && one.type === "card") {
+      bar.append(
+        invSelBtn(one.obs ? "Editar observação" : "Adicionar observação", function () {
+          invEditing = one.id; invRender();
+        }),
+        invSelBtn("Remover do quadro", function () {
+          var card = cards.find(function (c, i) { return invCardId(c, i) === one.cardId; });
+          invRemoveItem(one.id, true);
+          if (card) {
+            card.classList.remove("pinned"); state[one.cardId] = ""; save();
+            if (card._pinLabel) { card._pinLabel(); }
+          }
+          invTrack(); invSave(); invRender(); invToast("Card removido do quadro");
+        }),
+        invSelBtn("Remover card", function () {
+          var card = cards.find(function (c, i) { return invCardId(c, i) === one.cardId; });
+          invRemoveItem(one.id, true);
+          if (card) {
+            card.classList.add("removed"); card.classList.remove("pinned");
+            state[one.cardId] = "removed"; save();
+            if (card._pinLabel) { card._pinLabel(); }
+          }
+          invTrack(); invSave(); invRender(); apply();
+          invToast("Card removido de todas as abas");
+        }, true)
+      );
+    }
+    if (!(one && one.type === "card")) {
+      bar.append(
+        invSelBtn("Duplicar", function () { invDuplicate(items); }),
+        invSelBtn(items.length > 1 ? "Excluir " + items.length + " itens" : "Excluir", function () {
+          items.slice().forEach(function (i) { invRemoveItem(i.id, true); });
+          invTrack(); invSave(); invRender(); invToast("Item(ns) excluído(s)");
+        }, true)
+      );
+    }
+    bar.append(invSelBtn("Conectar a partir daqui", function () {
+      if (one) { invSetTool("link"); invLinkFrom = one.id; invHint("Conectar: toque no elemento de destino"); invRender(); }
+      else { invToast("Selecione um único item para conectar"); }
+    }));
+    bar.classList.add("on");
+  }
+  function invDuplicate(items) {
+    var map = {}, added = [];
+    items.forEach(function (it) {
+      if (it.type === "card") { return; }
+      var copy = JSON.parse(JSON.stringify(it));
+      copy.id = invUid(); copy.x += 28; copy.y += 28;
+      map[it.id] = copy.id;
+      B.items.push(copy); added.push(copy.id);
+    });
+    B.links.slice().forEach(function (l) {
+      if (map[l.a] && map[l.b]) {
+        var nl = JSON.parse(JSON.stringify(l));
+        nl.id = invUid(); nl.a = map[l.a]; nl.b = map[l.b];
+        B.links.push(nl);
+      }
+    });
+    if (!added.length) { invToast("Cards do scan não duplicam: use nota ou nó"); return; }
+    invSel = new Set(added);
+    invTrack(); invSave(); invRender();
+  }
+  function invEditLinkLabel(id) {
+    var link = B.links.find(function (l) { return l.id === id; });
+    if (!link) { return; }
+    var bar = document.getElementById("invSelbar");
+    bar.innerHTML = "";
+    var input = document.createElement("input");
+    input.className = "inv-select";
+    input.style.minWidth = "210px";
+    input.placeholder = "Rótulo da conexão (ex.: mesmo e-mail)";
+    input.value = link.label || "";
+    input.setAttribute("aria-label", "Rótulo da conexão");
+    var ok = invSelBtn("Salvar rótulo", function () {
+      link.label = input.value.trim();
+      invTrack(); invSave(); invRender();
+    });
+    input.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Enter") { ok.click(); }
+      if (e.key === "Escape") { invRender(); }
+    });
+    bar.append(input, ok, invSelBtn("Cancelar", function () { invRender(); }));
+    bar.classList.add("on");
+    input.focus(); input.select();
+  }
+  function invHint(text) {
+    var h = document.getElementById("invHint");
+    if (!text) { h.classList.remove("on"); return; }
+    document.getElementById("invHintText").textContent = text;
+    h.classList.add("on");
+  }
+  function invSetTool(tool) {
+    invTool = tool;
+    invLinkFrom = null;
+    document.getElementById("invToolSelect").setAttribute("aria-pressed", String(tool === "select"));
+    document.getElementById("invToolLink").setAttribute("aria-pressed", String(tool === "link"));
+    invStage.classList.toggle("connecting", tool === "link");
+    invHint(tool === "link" ? "Conectar: toque no elemento de origem" : "");
+  }
+  function invLinkClick(it) {
+    if (!invLinkFrom) {
+      invLinkFrom = it.id;
+      invHint("Conectar: toque no elemento de destino");
+      invRender();
+      return;
+    }
+    if (invLinkFrom === it.id) { invToast("Escolha outro elemento como destino"); return; }
+    var dup = B.links.some(function (l) {
+      return (l.a === invLinkFrom && l.b === it.id) || (l.a === it.id && l.b === invLinkFrom);
+    });
+    if (dup) { invToast("Esses elementos já estão conectados"); }
+    else {
+      B.links.push({ id: invUid(), a: invLinkFrom, b: it.id, label: "",
+        color: invStyle.color, width: invStyle.width, dash: invStyle.dash,
+        arrow: invStyle.arrow, mode: invStyle.mode });
+      invToast("Conexão criada: 2 cliques nela para rotular");
+      invTrack(); invSave();
+    }
+    invLinkFrom = null;
+    invSetTool("select");
+    invRender();
+  }
+
+  var invPointers = new Map();
+  var invDrag = null, invPan = null, invMarquee = null, invResize = null, invPinch = null;
+  function invSnapVal(v) { return invSnapOn ? Math.round(v / 24) * 24 : v; }
+  function invBindItem(d, it) {
+    d.addEventListener("dblclick", function (e) {
+      if (e.target.closest("a,textarea")) { return; }
+      e.preventDefault();
+      invEditing = it.id;
+      invSel = new Set([it.id]); invSelLink = null;
+      invRender();
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.target.closest("textarea,input")) { return; }
+      var step = e.shiftKey ? 24 : 4, moved = true;
+      if (e.key === "ArrowLeft") { it.x -= step; }
+      else if (e.key === "ArrowRight") { it.x += step; }
+      else if (e.key === "ArrowUp") { it.y -= step; }
+      else if (e.key === "ArrowDown") { it.y += step; }
+      else { moved = false; }
+      if (moved) {
+        e.preventDefault();
+        invSel = new Set([it.id]);
+        invTrack(); invSave(); invRender();
+        var n = invNodes.get(it.id); if (n) { n.focus(); }
+      }
+      if (e.key === "Enter") { e.preventDefault(); invEditing = it.id; invRender(); }
+    });
+    d.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button !== 0) { return; }
+      if (e.target.closest("a,textarea,.inv-rz")) { return; }
+      e.stopPropagation();
+      invStage.focus({ preventScroll: true });
+      if (invTool === "link") { invLinkClick(it); return; }
+      if (e.shiftKey) { invSelect(it.id, true); return; }
+      if (!invSel.has(it.id)) { invSel = new Set([it.id]); invSelLink = null; }
+      var starts = {};
+      B.items.forEach(function (i) { if (invSel.has(i.id)) { starts[i.id] = { x: i.x, y: i.y }; } });
+      invDrag = { id: it.id, sx: e.clientX, sy: e.clientY, starts: starts, moved: false };
+      try { d.setPointerCapture(e.pointerId); } catch (err) {}
+      invRenderSelectionOnly();
+    });
+    d.addEventListener("pointermove", function (e) {
+      if (!invDrag || invDrag.id !== it.id) { return; }
+      var dx = (e.clientX - invDrag.sx) / B.view.z;
+      var dy = (e.clientY - invDrag.sy) / B.view.z;
+      if (Math.abs(dx) + Math.abs(dy) > 2) { invDrag.moved = true; }
+      Object.keys(invDrag.starts).forEach(function (id) {
+        var item = invItem(id), node = invNodes.get(id);
+        if (!item || !node) { return; }
+        item.x = invSnapVal(invDrag.starts[id].x + dx);
+        item.y = invSnapVal(invDrag.starts[id].y + dy);
+        node.style.left = item.x + "px";
+        node.style.top = item.y + "px";
+      });
+      invDrawLinks();
+      invMini();
+    });
+    function endDrag() {
+      if (!invDrag || invDrag.id !== it.id) { return; }
+      var moved = invDrag.moved;
+      invDrag = null;
+      if (moved) { invTrack(); invSave(); }
+      invRender();
+    }
+    d.addEventListener("pointerup", endDrag);
+    d.addEventListener("pointercancel", endDrag);
+    var rz = d.querySelector(".inv-rz");
+    if (rz) {
+      rz.addEventListener("pointerdown", function (e) {
+        e.stopPropagation(); e.preventDefault();
+        invResize = { id: it.id, sx: e.clientX, sy: e.clientY, w: it.w || d.offsetWidth, h: it.h || d.offsetHeight };
+        try { rz.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      rz.addEventListener("pointermove", function (e) {
+        if (!invResize || invResize.id !== it.id) { return; }
+        it.w = Math.max(it.type === "frame" ? 220 : 140,
+          invSnapVal(invResize.w + (e.clientX - invResize.sx) / B.view.z));
+        if (it.type !== "card") {
+          it.h = Math.max(it.type === "frame" ? 150 : 64,
+            invSnapVal(invResize.h + (e.clientY - invResize.sy) / B.view.z));
+        }
+        d.style.width = it.w + "px";
+        if (it.type === "frame") { d.style.height = it.h + "px"; }
+        else if (it.h) { d.style.minHeight = it.h + "px"; }
+        invDrawLinks(); invMini();
+      });
+      function endRz() {
+        if (!invResize || invResize.id !== it.id) { return; }
+        invResize = null;
+        invTrack(); invSave(); invRender();
+      }
+      rz.addEventListener("pointerup", endRz);
+      rz.addEventListener("pointercancel", endRz);
+    }
+  }
+  function invRenderSelectionOnly() {
+    invNodes.forEach(function (node, id) {
+      node.classList.toggle("sel", invSel.has(id));
+      node.classList.toggle("link-src", invLinkFrom === id);
+    });
+    invSelbar();
+  }
+  invStage.addEventListener("pointerdown", function (e) {
+    if (e.target.closest(".inv-item,.inv-selbar,.inv-find,.inv-hint,.inv-mini,.inv-empty button")) { return; }
+    if (e.button !== undefined && e.button !== 0) { return; }
+    invPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { invStage.setPointerCapture(e.pointerId); } catch (err) {}
+    if (invPointers.size === 2) {
+      var pts = Array.from(invPointers.values());
+      invPinch = { d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        cx: (pts[0].x + pts[1].x) / 2, cy: (pts[0].y + pts[1].y) / 2, view: Object.assign({}, B.view) };
+      invPan = null; invMarquee = null;
+      return;
+    }
+    if (e.shiftKey) {
+      var r = invStage.getBoundingClientRect();
+      invMarquee = { sx: e.clientX - r.left, sy: e.clientY - r.top, el: document.createElement("div") };
+      invMarquee.el.className = "inv-marquee";
+      invStage.appendChild(invMarquee.el);
+      return;
+    }
+    invPan = { sx: e.clientX, sy: e.clientY, vx: B.view.x, vy: B.view.y, moved: false };
+    invStage.classList.add("panning");
+  });
+  invStage.addEventListener("pointermove", function (e) {
+    if (invPointers.has(e.pointerId)) { invPointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); }
+    if (invPinch && invPointers.size === 2) {
+      var pts = Array.from(invPointers.values());
+      var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      var r = invStage.getBoundingClientRect();
+      var cx = (pts[0].x + pts[1].x) / 2 - r.left, cy = (pts[0].y + pts[1].y) / 2 - r.top;
+      var ocx = invPinch.cx - r.left, ocy = invPinch.cy - r.top;
+      var z = Math.min(2.5, Math.max(0.2, invPinch.view.z * (d / Math.max(1, invPinch.d))));
+      B.view.z = z;
+      B.view.x = cx - (ocx - invPinch.view.x) * (z / invPinch.view.z);
+      B.view.y = cy - (ocy - invPinch.view.y) * (z / invPinch.view.z);
+      invApplyView();
+      return;
+    }
+    if (invMarquee) {
+      var rr = invStage.getBoundingClientRect();
+      var x = e.clientX - rr.left, y = e.clientY - rr.top;
+      var x1 = Math.min(invMarquee.sx, x), y1 = Math.min(invMarquee.sy, y);
+      var x2 = Math.max(invMarquee.sx, x), y2 = Math.max(invMarquee.sy, y);
+      Object.assign(invMarquee.el.style, { left: x1 + "px", top: y1 + "px",
+        width: (x2 - x1) + "px", height: (y2 - y1) + "px" });
+      var wx1 = (x1 - B.view.x) / B.view.z, wy1 = (y1 - B.view.y) / B.view.z;
+      var wx2 = (x2 - B.view.x) / B.view.z, wy2 = (y2 - B.view.y) / B.view.z;
+      invSel = new Set(B.items.filter(function (it) {
+        var b = invRect(it);
+        return b.x < wx2 && b.x + b.w > wx1 && b.y < wy2 && b.y + b.h > wy1;
+      }).map(function (i) { return i.id; }));
+      invSelLink = null;
+      invRenderSelectionOnly();
+      return;
+    }
+    if (invPan) {
+      var dx = e.clientX - invPan.sx, dy = e.clientY - invPan.sy;
+      if (Math.abs(dx) + Math.abs(dy) > 3) { invPan.moved = true; }
+      B.view.x = invPan.vx + dx;
+      B.view.y = invPan.vy + dy;
+      invApplyView();
+    }
+  });
+  function invStageEnd(e) {
+    invPointers.delete(e.pointerId);
+    if (invPinch && invPointers.size < 2) { invPinch = null; invSave(); }
+    if (invMarquee) {
+      invMarquee.el.remove();
+      invMarquee = null;
+      invRender();
+      if (invSel.size) { invToast(invSel.size + " item(ns) selecionado(s)"); }
+    }
+    if (invPan) {
+      if (!invPan.moved && e.type === "pointerup") {
+        invSel.clear(); invSelLink = null;
+        if (invTool === "link") { invSetTool("select"); }
+        invRender();
+      } else { invSave(); }
+      invPan = null;
+      invStage.classList.remove("panning");
+    }
+  }
+  invStage.addEventListener("pointerup", invStageEnd);
+  invStage.addEventListener("pointercancel", invStageEnd);
+  invStage.addEventListener("wheel", function (e) {
+    if (!e.ctrlKey && !e.metaKey) { return; }
+    e.preventDefault();
+    var r = invStage.getBoundingClientRect();
+    invZoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+
+  function invCenterSpot(w, h) {
+    var r = invStage.getBoundingClientRect();
+    var x = (r.width / 2 - B.view.x) / B.view.z - w / 2 + (B.items.length % 5) * 22;
+    var y = (r.height / 2 - B.view.y) / B.view.z - h / 2 + (B.items.length % 5) * 22;
+    return { x: invSnapVal(x), y: invSnapVal(y) };
+  }
+  function invAddText(type) {
+    var defs = { note: { w: 190, h: 130, text: "Nova nota" },
+      node: { w: 170, h: 48, text: B.items.some(function (i) { return i.type === "node"; }) ? "Ideia" : "Ideia central" },
+      frame: { w: 440, h: 300, text: "Zona" } }[type];
+    var spot = invCenterSpot(defs.w, defs.h);
+    var it = { id: invUid(), type: type, x: spot.x, y: spot.y, w: defs.w, h: defs.h,
+      text: defs.text, color: invPalette[B.items.length % invPalette.length], created: Date.now() };
+    if (type === "frame") { B.items.unshift(it); } else { B.items.push(it); }
+    invSel = new Set([it.id]); invSelLink = null; invEditing = it.id;
+    invTrack(); invSave(); invRender();
+  }
+  document.getElementById("invAddNote").addEventListener("click", function () { invAddText("note"); });
+  document.getElementById("invAddNode").addEventListener("click", function () { invAddText("node"); });
+  document.getElementById("invAddFrame").addEventListener("click", function () { invAddText("frame"); });
+  document.getElementById("invToolSelect").addEventListener("click", function () { invSetTool("select"); invRender(); });
+  document.getElementById("invToolLink").addEventListener("click", function () {
+    invSetTool(invTool === "link" ? "select" : "link"); invRender();
+  });
+  document.getElementById("invHintExit").addEventListener("click", function () { invSetTool("select"); invRender(); });
+  document.getElementById("invSnap").addEventListener("click", function () {
+    invSnapOn = !invSnapOn;
+    this.setAttribute("aria-pressed", String(invSnapOn));
+    invToast(invSnapOn ? "Grade ativada (24px)" : "Grade desativada");
+  });
+  document.getElementById("invLinkMode").addEventListener("change", function () { invStyle.mode = this.value; });
+  document.getElementById("invLinkDash").addEventListener("click", function () {
+    invStyle.dash = !invStyle.dash;
+    this.setAttribute("aria-pressed", String(invStyle.dash));
+  });
+  document.getElementById("invLinkArrow").addEventListener("click", function () {
+    invStyle.arrow = !invStyle.arrow;
+    this.setAttribute("aria-pressed", String(invStyle.arrow));
+  });
+  invLinkPalette.forEach(function (color) {
+    var dot = document.createElement("button");
+    dot.type = "button"; dot.className = "inv-dot"; dot.style.background = color;
+    dot.title = "Cor da próxima conexão";
+    dot.setAttribute("aria-label", "Cor da conexão " + color);
+    dot.setAttribute("aria-pressed", String(invStyle.color === color));
+    dot.addEventListener("click", function () {
+      invStyle.color = color;
+      document.querySelectorAll("#invLinkColors .inv-dot").forEach(function (d) {
+        d.setAttribute("aria-pressed", String(d === dot));
+      });
+      var link = B.links.find(function (l) { return l.id === invSelLink; });
+      if (link) { link.color = color; invTrack(); invSave(); invRender(); }
+    });
+    document.getElementById("invLinkColors").appendChild(dot);
+  });
+  document.getElementById("invZoomIn").addEventListener("click", function () { invZoomCenter(1.2); });
+  document.getElementById("invZoomOut").addEventListener("click", function () { invZoomCenter(1 / 1.2); });
+  document.getElementById("invFit").addEventListener("click", invFit);
+  document.getElementById("invResetView").addEventListener("click", function () {
+    B.view = { x: 36, y: 36, z: 1 }; invApplyView(); invSave();
+  });
+  document.getElementById("invUndo").addEventListener("click", function () { invTravel(-1); });
+  document.getElementById("invRedo").addEventListener("click", function () { invTravel(1); });
+  document.getElementById("invOrganize").addEventListener("click", function () {
+    var movable = B.items.filter(function (i) { return i.type !== "frame"; });
+    if (!movable.length) { invToast("Nada para organizar"); return; }
+    var cols = Math.max(1, Math.min(invCols(), Math.ceil(Math.sqrt(movable.length))));
+    var heights = new Array(cols).fill(0);
+    movable.forEach(function (it, idx) {
+      var col = idx % cols;
+      it.x = col * 310;
+      it.y = heights[col];
+      heights[col] += (invRect(it).h || 190) + 44;
+    });
+    invTrack(); invSave(); invRender(); invFit();
+    invToast("Quadro organizado em grade (zonas mantidas no lugar)");
+  });
+  document.getElementById("invAddHits").addEventListener("click", function () {
+    var added = 0;
+    cards.forEach(function (card) {
+      var st = card.getAttribute("data-status");
+      if ((st === "found" || st === "possible") && !card.classList.contains("removed")) {
+        if (!card.classList.contains("pinned")) {
+          card.classList.add("pinned");
+          state[invCardId(card, cards.indexOf(card))] = "pinned";
+          if (card._pinLabel) { card._pinLabel(); }
+        }
+        if (invAddProfile(card)) { added++; }
+      }
+    });
+    save(); invTrack(); invSave(); invRender(); invFit();
+    invToast(added ? added + " achado(s) adicionado(s) ao quadro" : "Achados já estão no quadro");
+  });
+  var invFound = [], invFoundAt = -1;
+  function invItemText(it) {
+    var c = it.card || {};
+    return [it.text, it.obs, c.name, c.user, c.net, c.bio, c.obs, it.category, it.status, it.url]
+      .filter(Boolean).join(" ").toLowerCase();
+  }
+  function invRunFind(q) {
+    q = q.trim().toLowerCase();
+    invFound = q ? B.items.filter(function (i) { return invItemText(i).includes(q); }) : [];
+    invNodes.forEach(function (node, id) {
+      node.classList.toggle("dim", !!q && !invFound.some(function (i) { return i.id === id; }));
+    });
+    document.getElementById("invFindCount").textContent = q ? invFound.length + " resultado(s)" : "";
+    invFoundAt = -1;
+    if (invFound.length) { invFocusFound(1); }
+  }
+  function invFocusFound(step) {
+    if (!invFound.length) { return; }
+    invFoundAt = (invFoundAt + step + invFound.length) % invFound.length;
+    var it = invFound[invFoundAt];
+    invSel = new Set([it.id]); invSelLink = null;
+    invRender();
+    invNodes.forEach(function (node, id) {
+      node.classList.toggle("dim", !invFound.some(function (i) { return i.id === id; }));
+    });
+    invFocusItem(it);
+  }
+  document.getElementById("invFindBtn").addEventListener("click", function () {
+    var box = document.getElementById("invFind");
+    var on = !box.classList.contains("on");
+    box.classList.toggle("on", on);
+    this.setAttribute("aria-pressed", String(on));
+    if (on) { document.getElementById("invFindInput").focus(); }
+    else { document.getElementById("invFindInput").value = ""; invRunFind(""); invRender(); }
+  });
+  document.getElementById("invFindInput").addEventListener("input", function () { invRunFind(this.value); });
+  document.getElementById("invFindInput").addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Enter") { invFocusFound(e.shiftKey ? -1 : 1); }
+    if (e.key === "Escape") { document.getElementById("invFindBtn").click(); }
+  });
+  document.getElementById("invFindNext").addEventListener("click", function () { invFocusFound(1); });
+  var invMiniQueued = false;
+  function invMini() {
+    if (invMiniQueued) { return; }
+    invMiniQueued = true;
+    requestAnimationFrame(function () {
+      invMiniQueued = false;
+      var svg = document.querySelector("#invMini svg");
+      if (!svg || invBoardEl.hidden) { return; }
+      var r = invStage.getBoundingClientRect(), v = B.view;
+      var vp = { x: -v.x / v.z, y: -v.y / v.z, w: r.width / v.z, h: r.height / v.z };
+      var rects = B.items.map(function (it) {
+        var b = invRect(it);
+        return { x: b.x, y: b.y, w: b.w, h: b.h, type: it.type,
+          color: it.type === "card" ? (invStatusColor[it.status] || "#2ee6a6") : (it.color || "#ff7ab8") };
+      });
+      var all = rects.concat([vp]);
+      var x1 = Math.min.apply(null, all.map(function (a) { return a.x; }));
+      var y1 = Math.min.apply(null, all.map(function (a) { return a.y; }));
+      var x2 = Math.max.apply(null, all.map(function (a) { return a.x + a.w; }));
+      var y2 = Math.max.apply(null, all.map(function (a) { return a.y + a.h; }));
+      var pad = Math.max(x2 - x1, y2 - y1) * 0.06 + 10;
+      svg.setAttribute("viewBox", [x1 - pad, y1 - pad, x2 - x1 + pad * 2, y2 - y1 + pad * 2].join(" "));
+      svg.innerHTML = rects.map(function (a) {
+        return '<rect x="' + a.x + '" y="' + a.y + '" width="' + a.w + '" height="' + a.h +
+          '" rx="8" fill="' + invEsc(a.color) + '" fill-opacity="' + (a.type === "frame" ? 0.16 : 0.85) + '"/>';
+      }).join("") + '<rect class="vp" x="' + vp.x + '" y="' + vp.y + '" width="' + vp.w + '" height="' + vp.h + '"/>';
+    });
+  }
+  (function () {
+    var mini = document.getElementById("invMini");
+    var svg = mini.querySelector("svg");
+    var down = false;
+    function go(e) {
+      var pt = svg.createSVGPoint();
+      pt.x = e.clientX; pt.y = e.clientY;
+      var ctm = svg.getScreenCTM();
+      if (!ctm) { return; }
+      var q = pt.matrixTransform(ctm.inverse());
+      var r = invStage.getBoundingClientRect();
+      B.view.x = r.width / 2 - q.x * B.view.z;
+      B.view.y = r.height / 2 - q.y * B.view.z;
+      invApplyView(); invSave();
+    }
+    mini.addEventListener("pointerdown", function (e) {
+      down = true; try { mini.setPointerCapture(e.pointerId); } catch (err) {} go(e);
+    });
+    mini.addEventListener("pointermove", function (e) { if (down) { go(e); } });
+    ["pointerup", "pointercancel"].forEach(function (n) {
+      mini.addEventListener(n, function () { down = false; });
+    });
+  })();
+
+  function invRows() {
+    return B.items.filter(function (i) { return i.type === "card"; }).map(function (i) {
+      return { site: (i.card && i.card.net) || "", username: (i.card && i.card.user) || "",
+        url: i.url || "", status: i.status || "", confidence: i.confidence || 0,
+        category: i.category || "", observacao: i.obs || "" };
+    });
+  }
+  async function invExport() {
+    var rows = invRows();
+    var payload = { format: "invboard", version: 1,
+      quadroInvestigativo: rows,
+      case: { id: invUid(), name: document.title.replace(/^⌕ XRAVM13 · /, "XRAVM13 · "),
+        items: B.items, links: B.links, view: B.view } };
+    try {
+      if (crypto && crypto.subtle) {
+        var buf = await crypto.subtle.digest("SHA-256",
+          new TextEncoder().encode(JSON.stringify(payload.case)));
+        payload.integrity = { algorithm: "SHA-256",
+          source: "dados brutos do JSON exportado (campo case)",
+          hash: Array.from(new Uint8Array(buf)).map(function (b) {
+            return b.toString(16).padStart(2, "0"); }).join("") };
+      }
+    } catch (e) {}
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "inv-" + rows.length + ".json";
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+    invToast("Quadro exportado: inv-" + rows.length + ".json (abre no INV·BOARD)");
+  }
+  function invImportData(d) {
+    var c = d && d.case;
+    if (!d || ["invboard", "mindboard"].indexOf(d.format) < 0 || !c ||
+        !Array.isArray(c.items) || !Array.isArray(c.links)) {
+      invToast("Arquivo inválido: use um JSON do quadro ou do INV·BOARD");
+      return;
+    }
+    var items = [], idMap = {};
+    c.items.forEach(function (raw) {
+      if (!raw || typeof raw !== "object") { return; }
+      var it = JSON.parse(JSON.stringify(raw));
+      var oldId = it.id;
+      it.id = invUid();
+      idMap[oldId] = it.id;
+      it.x = Number(it.x) || 0; it.y = Number(it.y) || 0;
+      if (it.type === "card") {
+        var card = it.card || {};
+        var match = cards.find(function (cd, i) {
+          return invCardId(cd, i) === it.cardId ||
+            (it.url && cd.getAttribute("data-url") === it.url);
+        });
+        if (match) {
+          var p = invProfileFromCard(match);
+          it.cardId = invCardId(match, cards.indexOf(match));
+          it.status = p.status; it.confidence = p.confidence;
+          it.category = p.category; it.url = p.url;
+          card.net = card.net || p.site.toLowerCase();
+          card.user = card.user || p.username;
+          card.name = card.name || p.title;
+          match.classList.remove("removed");
+          match.classList.add("pinned");
+          state[it.cardId] = "pinned";
+          if (match._pinLabel) { match._pinLabel(); }
+        } else {
+          it.status = it.status || "possible";
+          it.confidence = Number(it.confidence) || 0;
+          it.url = invSafeUrl(it.url || (card.extras && card.extras[0] && card.extras[0][1]) || "");
+          it.category = it.category || card.group || "";
+        }
+        it.obs = it.obs || card.obs || "";
+        it.card = Object.assign({ name: "", user: "", net: "", netId: "", loc: "", bio: "",
+          email: "", photo: "", extras: [], tools: [], obs: "", joined: "", renames: "",
+          oldUsers: [], group: "" }, card);
+        it.w = Number(it.w) || 262;
+      } else if (["note", "node", "frame", "text"].indexOf(it.type) >= 0) {
+        if (it.type === "text") { it.type = "node"; }
+        it.text = String(it.text || "");
+        it.w = Number(it.w) || 190;
+        it.h = Number(it.h) || 120;
+        if (!/^#[0-9a-f]{6}$/i.test(it.color || "")) { it.color = invPalette[items.length % invPalette.length]; }
+      } else {
+        return;
+      }
+      items.push(it);
+    });
+    var links = c.links.filter(function (l) { return idMap[l.a] && idMap[l.b]; }).map(function (l) {
+      return { id: invUid(), a: idMap[l.a], b: idMap[l.b], label: String(l.label || ""),
+        color: /^#[0-9a-f]{6}$/i.test(l.color || "") ? l.color : "#ff7ab8",
+        width: Number(l.width) || 2.5, dash: !!l.dash, arrow: l.arrow !== false,
+        mode: ["straight", "curve", "elbow"].indexOf(l.mode) >= 0 ? l.mode : "curve" };
+    });
+    B.items = items; B.links = links;
+    if (c.view && typeof c.view.z === "number") { B.view = c.view; }
+    invSel.clear(); invSelLink = null; invEditing = null;
+    save(); invTrack(); invSave(); invRender(); invFit();
+    invToast("Quadro importado: " + items.length + " item(ns), " + links.length + " conexão(ões)");
+  }
+  document.getElementById("invExport").addEventListener("click", invExport);
+  document.getElementById("invImport").addEventListener("click", function () {
+    document.getElementById("invImportFile").click();
+  });
+  document.getElementById("invImportFile").addEventListener("change", function () {
+    var file = this.files[0];
+    this.value = "";
+    if (!file) { return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var d = null;
+      try { d = JSON.parse(fr.result); } catch (e) {}
+      invImportData(d || {});
+    };
+    fr.readAsText(file);
+  });
+  function invPdf() {
+    var before = Object.assign({}, B.view);
+    invFit();
+    document.body.classList.add("print-inv");
+    setTimeout(function () {
+      window.print();
+      setTimeout(function () {
+        document.body.classList.remove("print-inv");
+        B.view = before;
+        invApplyView(); invSave();
+      }, 400);
+    }, 60);
+  }
+  document.getElementById("invPdf").addEventListener("click", invPdf);
+  window.__invPdf = invPdf;
+  window.__invExport = invExport;
+  document.getElementById("invClear").addEventListener("click", function () {
+    if (!B.items.length) { invToast("Quadro já está vazio"); return; }
+    if (!window.confirm("Limpar o quadro inteiro? Os cards voltam a ficar só nas abas do relatório. Dá para desfazer com Ctrl+Z.")) { return; }
+    B.items = []; B.links = [];
+    invSel.clear(); invSelLink = null;
+    invSyncPinnedFromBoard();
+    invTrack(); invSave(); invRender();
+    invToast("Quadro limpo");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (invMode !== "quadro" || invBoardEl.hidden) { return; }
+    if (e.target.closest("input,textarea,select,[contenteditable]")) { return; }
+    var mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); invTravel(e.shiftKey ? 1 : -1); }
+    else if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); invTravel(1); }
+    else if (mod && e.key.toLowerCase() === "d") {
+      e.preventDefault();
+      invDuplicate(B.items.filter(function (i) { return invSel.has(i.id); }));
+    }
+    else if ((e.key === "Delete" || e.key === "Backspace") && (invSel.size || invSelLink)) {
+      e.preventDefault();
+      if (invSelLink) {
+        B.links = B.links.filter(function (l) { return l.id !== invSelLink; });
+        invSelLink = null;
+      } else {
+        B.items.filter(function (i) { return invSel.has(i.id) && i.type !== "card"; })
+          .forEach(function (i) { invRemoveItem(i.id, true); });
+        var kept = B.items.filter(function (i) { return invSel.has(i.id) && i.type === "card"; });
+        if (kept.length) { invToast("Card do scan sai pelo botão Remover do quadro"); }
+      }
+      invTrack(); invSave(); invRender();
+    }
+    else if (e.key === "Escape") {
+      invSel.clear(); invSelLink = null; invSetTool("select"); invRender();
+    }
+    else if (e.key === "+" || e.key === "=") { invZoomCenter(1.2); }
+    else if (e.key === "-") { invZoomCenter(1 / 1.2); }
+    else if (e.key === "0") { invFit(); }
+  });
+  window.addEventListener("resize", function () { if (!invBoardEl.hidden) { invMini(); } });
+
+  /* migração do quadro antigo: cards fixados viram itens do board */
+  (function invInit() {
+    cards.forEach(function (card) {
+      if (card.classList.contains("pinned") && !card.classList.contains("removed")) {
+        invAddProfile(card);
+      }
+    });
+    invTrack();
+    invSave();
+    invRender();
+    invHistButtons();
+  })();
+
   apply();
 })();
 </script>

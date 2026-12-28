@@ -298,7 +298,7 @@ Ao final, o resumo, os pivots e os relatórios clicáveis:
 | :--- | :--- |
 | `assets/glifo.json` | Dataset de glifos SVG monocromáticos da interface, fonte única de ícones do relatório e da GUI |
 | `gui.hta` | GUI nativa que abre ao final: atalhos para o `report.html`, pasta e demais arquivos, achados com filtro e pivots |
-| `report.html` | Relatório visual responsivo, no design do xrav.win: topbar fixa, terminal com scan animado, SVG de digital desenhado, cards com filtro e barra de confiança |
+| `report.html` | Relatório visual responsivo, no design do xrav.win: topbar fixa, terminal com scan animado, SVG de digital desenhado, cards com filtro e barra de confiança, e quadro investigativo arrastável com notas, conexões e exportação compatível com o INV·BOARD |
 | `report.json` | Dados completos, para automação e reanálise |
 | `report.csv` | Planilha de resultados, com fórmulas neutralizadas |
 | `report.ndjson` | Resultados completos, um JSON por linha, para automação |
