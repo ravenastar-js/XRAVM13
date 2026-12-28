@@ -42,8 +42,7 @@ XRAVM13/
 ├─ assets/            dados: config, banner, símbolos, ícones, base
 ├─ src/               código, um módulo por responsabilidade
 ├─ scripts/           instalação e remoção no Windows
-├─ docs/txt/          guia rápido em texto
-├─ docs/md/           guias por sistema e arquitetura
+├─ docs/md/           arquitetura (documentação de uso na wiki)
 └─ reports/           saída gerada
 ```
 
