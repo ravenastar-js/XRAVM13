@@ -15,6 +15,8 @@
 
 </div>
 
+---
+
 <h3>
   <img src="https://api.iconify.design/mdi/magnify-scan.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   OSINT por username em mais de 20k plataformas públicas
