@@ -21,8 +21,12 @@ jobs:
 
       - name: 📦 Montar XRAVM13-main.zip
         run: |
-          zip -r XRAVM13-main.zip README.md LICENSE LEGAL.md .gitignore .gitattributes XRAVM13 \
-            -x "XRAVM13/reports/*" "XRAVM13/scope.json" "XRAVM13/.xravm13-state.json" "XRAVM13/.xravm13-install.json"
+          # Só o necessário para a ferramenta funcionar: código, assets de
+          # execução, base de dados, instaladores e licença. Fora do ZIP:
+          # README/LEGAL/docs, artes de assets/img e arquivos de repositório.
+          zip -9 -r XRAVM13-main.zip LICENSE XRAVM13 \
+            -x "XRAVM13/reports/*" "XRAVM13/scope.json" "XRAVM13/.xravm13-state.json" "XRAVM13/.xravm13-install.json" \
+               "XRAVM13/docs/*" "XRAVM13/assets/img/*"
           zip -g XRAVM13-main.zip XRAVM13/reports/.gitkeep
           ls -lh XRAVM13-main.zip
           unzip -l XRAVM13-main.zip | head -40
@@ -76,7 +80,7 @@ jobs:
           3. Use de qualquer terminal: \`xravm13 ravenastar\` ou \`xm13 ravenastar\`.
           4. Sem instalar: dois cliques em \`run.cmd\` / \`./run.sh\`.
 
-          Modos de busca: **Fast** (113 sites) · **Caçada** (1.406, padrão) · **M13** (29.996).
+          Modos de busca: **Fast** (113 sites) · **Caçada** (1.098, padrão) · **M13** (29.597).
 
           ---
 
