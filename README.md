@@ -55,6 +55,17 @@ A **XRAVM13** é uma ferramenta de linha de comando, nativa em **PowerShell**, q
 </h2>
 
 ```mermaid
+%%{init: {'themeVariables': {
+  'cScale0': '#1d3b2a', 'cScale1': '#24513a', 'cScale2': '#2e6b4f', 'cScale3': '#1a4633',
+  'cScale4': '#356b52', 'cScale5': '#162e21', 'cScale6': '#1c4030', 'cScale7': '#23503c',
+  'cScale8': '#173a2a', 'cScale9': '#2a5741', 'cScale10': '#12291c', 'cScale11': '#3f8a66',
+  'cScaleLabel0': '#e8f5ec', 'cScaleLabel1': '#e8f5ec', 'cScaleLabel2': '#e8f5ec', 'cScaleLabel3': '#e8f5ec',
+  'cScaleLabel4': '#e8f5ec', 'cScaleLabel5': '#e8f5ec', 'cScaleLabel6': '#e8f5ec', 'cScaleLabel7': '#e8f5ec',
+  'cScaleLabel8': '#e8f5ec', 'cScaleLabel9': '#e8f5ec', 'cScaleLabel10': '#e8f5ec', 'cScaleLabel11': '#e8f5ec',
+  'lineColor': '#4da373', 'git0': '#1d3b2a', 'gitBranchLabel0': '#e8f5ec', 'primaryColor': '#12291c',
+  'primaryTextColor': '#e8f5ec', 'primaryBorderColor': '#57b47e', 'secondaryColor': '#1d3b2a', 'tertiaryColor': '#24513a',
+  'textColor': '#e8f5ec', 'mainBkg': '#12291c', 'nodeBorder': '#57b47e'
+}}}%%
 mindmap
   root((XRAVM13))
     Busca
@@ -91,12 +102,20 @@ mindmap
 </h2>
 
 ```mermaid
+%%{init: {'flowchart': {'curve': 'basis'}}}%%
 flowchart LR
-    A[Username] --> B[Base xravm13.json<br/>30.025 sondagens]
-    B --> C[Sondagem pública<br/>sem login]
-    C --> D[Classificação<br/>status e confiança]
-    D --> E[report.html<br/>cards e quadro]
-    D --> F[JSON, CSV, MD, TXT<br/>grafo e auditoria]
+    A([Username]):::inicio --> B[(Base xravm13.json<br/>30.025 sondagens)]:::base
+    B --> C(Sondagem pública<br/>sem login):::sondagem
+    C --> D(Classificação<br/>status e confiança):::classe
+    D --> E(report.html<br/>cards e quadro):::saida
+    D --> F(JSON, CSV, MD, TXT<br/>grafo e auditoria):::saida2
+    classDef inicio fill:#12291c,stroke:#57b47e,stroke-width:2px,color:#e8f5ec
+    classDef base fill:#1d3b2a,stroke:#57b47e,color:#e8f5ec
+    classDef sondagem fill:#24513a,stroke:#6fc493,color:#e8f5ec
+    classDef classe fill:#2e6b4f,stroke:#8fd0aa,color:#e8f5ec
+    classDef saida fill:#1a4633,stroke:#57b47e,color:#e8f5ec
+    classDef saida2 fill:#356b52,stroke:#8fd0aa,color:#e8f5ec
+    linkStyle default stroke:#4da373,stroke-width:2px
 ```
 
 <h2>
@@ -105,6 +124,7 @@ flowchart LR
 </h2>
 
 ```mermaid
+%%{init: {'themeVariables': {'xyChart': {'plotColorPalette': '#3f8a66', 'backgroundColor': 'transparent', 'titleColor': '#4da373', 'xAxisLabelColor': '#4da373', 'xAxisTitleColor': '#4da373', 'xAxisTickColor': '#4da373', 'xAxisLineColor': '#4da373', 'yAxisLabelColor': '#4da373', 'yAxisTitleColor': '#4da373', 'yAxisTickColor': '#4da373', 'yAxisLineColor': '#4da373'}}}}%%
 xychart-beta
     title "Sondagens por modo, sem NSFW"
     x-axis [Fast, "Caçada", M13]
