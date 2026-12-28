@@ -102,19 +102,19 @@ mindmap
 </h2>
 
 ```mermaid
-%%{init: {'flowchart': {'curve': 'basis'}}}%%
+%%{init: {'flowchart': {'curve': 'basis', 'nodeSpacing': 55, 'rankSpacing': 65, 'padding': 18}}}%%
 flowchart LR
-    A([Username]):::inicio --> B[(Base xravm13.json<br/>30.025 sondagens)]:::base
+    A([Username]):::inicio --> B(Base xravm13.json<br/>30.025 sondagens):::base
     B --> C(Sondagem pública<br/>sem login):::sondagem
     C --> D(Classificação<br/>status e confiança):::classe
     D --> E(report.html<br/>cards e quadro):::saida
     D --> F(JSON, CSV, MD, TXT<br/>grafo e auditoria):::saida2
-    classDef inicio fill:#6effa8,stroke:#2d6a4f,stroke-width:2px,color:#0f2e1f
-    classDef base fill:#1b4332,stroke:#74c69d,color:#f0f7f0
-    classDef sondagem fill:#14635d,stroke:#7fb5ad,color:#f0f7f0
-    classDef classe fill:#40916c,stroke:#b7e4c7,color:#ffffff
-    classDef saida fill:#527a3a,stroke:#a9c98a,color:#ffffff
-    classDef saida2 fill:#205c40,stroke:#95d5b2,color:#f0f7f0
+    classDef inicio fill:#6effa8,stroke:#6effa8,stroke-width:0px,color:#0f2e1f
+    classDef base fill:#1b4332,stroke:#1b4332,stroke-width:0px,color:#f0f7f0
+    classDef sondagem fill:#14635d,stroke:#14635d,stroke-width:0px,color:#f0f7f0
+    classDef classe fill:#40916c,stroke:#40916c,stroke-width:0px,color:#ffffff
+    classDef saida fill:#527a3a,stroke:#527a3a,stroke-width:0px,color:#ffffff
+    classDef saida2 fill:#205c40,stroke:#205c40,stroke-width:0px,color:#f0f7f0
     linkStyle default stroke:#74a57f,stroke-width:2px
 ```
 
