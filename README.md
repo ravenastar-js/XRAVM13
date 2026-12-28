@@ -36,6 +36,97 @@ A **XRAVM13** é uma ferramenta de linha de comando, nativa em **PowerShell**, q
 > **Match não prova identidade.** O mesmo username pode pertencer a pessoas diferentes em plataformas diferentes. Cada resultado é uma pista de pesquisa: corrobore antes de concluir. A ferramenta consulta somente superfícies públicas, sem login, e não contorna CAPTCHA, paywall ou proteção anti-bot.
 
 <h2>
+  <img src="https://api.iconify.design/mdi/brain.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  Mapa da Ferramenta
+</h2>
+
+```mermaid
+mindmap
+  root((XRAVM13))
+    Busca
+      Fast 113
+      Caçada 1.098
+      M13 29.597
+      Variantes do username
+      Verificação de domínio
+    Confiança
+      Status honesto
+      Pontuação 0 a 100
+      Sinais explicados
+      Calibração
+    Relatório
+      report.html
+      Quadro investigativo
+      JSON CSV MD TXT
+      Grafo de pivots
+      Manifesto SHA-256
+    Plataformas
+      Windows
+      Linux
+      Kali via WSL
+      Termux
+    Interfaces
+      Linha de comando
+      Web local
+      GUI Windows
+```
+
+<h2>
+  <img src="https://api.iconify.design/mdi/sitemap.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  Como Funciona
+</h2>
+
+```mermaid
+flowchart LR
+    A[Username] --> B[Base xravm13.json<br/>30.025 sondagens]
+    B --> C[Sondagem pública<br/>sem login]
+    C --> D[Classificação<br/>status e confiança]
+    D --> E[report.html<br/>cards e quadro]
+    D --> F[JSON, CSV, MD, TXT<br/>grafo e auditoria]
+```
+
+<h2>
+  <img src="https://api.iconify.design/mdi/chart-bar.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  A Base em Números
+</h2>
+
+```mermaid
+xychart-beta
+    title "Sondagens por modo, sem NSFW"
+    x-axis [Fast, "Caçada", M13]
+    y-axis "Sondagens" 0 --> 30000
+    bar [113, 1098, 29597]
+```
+
+| <img src="https://api.iconify.design/mdi/database.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Base | <img src="https://api.iconify.design/mdi/magnify.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Sondagens | <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> NSFW |
+| :--- | ---: | :--- |
+| Fast | 113 | Só com opt-in |
+| Caçada | 1.098 | Só com opt-in |
+| M13 | 29.597 | Só com opt-in |
+| Total único | 30.025 | 428 com opt-in |
+
+<h2>
+  <img src="https://api.iconify.design/mdi/star-four-points.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  Recursos
+</h2>
+
+| <img src="https://api.iconify.design/mdi/account-search.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Busca | <img src="https://api.iconify.design/mdi/check-decagram.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Confiança | <img src="https://api.iconify.design/mdi/file-document-multiple.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Relatório |
+| :--- | :--- | :--- |
+| Mais de 20k plataformas públicas | Status honesto, nunca sim/não seco | `report.html` visual e responsivo |
+| Variantes e vários usernames | Pontuação de 0 a 100 explicada | Quadro investigativo arrastável |
+| Verificação de domínio | Calibração contra falsos positivos | JSON, CSV, MD, TXT e NDJSON |
+| Retomada e comparação de scans | Sinais que sustentam cada match | Grafo de pivots e auditoria |
+
+<h2>
+  <img src="https://api.iconify.design/mdi/monitor-cellphone.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
+  Onde Roda
+</h2>
+
+| <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Windows](https://github.com/ravenastar-js/XRAVM13/wiki/windows) | <img src="https://api.iconify.design/mdi/linux.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Linux](https://github.com/ravenastar-js/XRAVM13/wiki/linux) | <img src="https://api.iconify.design/mdi/console.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Kali via WSL](https://github.com/ravenastar-js/XRAVM13/wiki/kali) | <img src="https://api.iconify.design/mdi/cellphone.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Termux](https://github.com/ravenastar-js/XRAVM13/wiki/termux) |
+| :---: | :---: | :---: | :---: |
+| Dois cliques, sem administrador | PowerShell 7, sem sudo | Relatório em `C:\Users\Public\XRAVM13` | Sem root, via proot-distro |
+
+<h2>
   <img src="https://api.iconify.design/mdi/rocket-launch.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
   Como Usar
 </h2>
@@ -66,6 +157,18 @@ Sites NSFW só entram com opt-in. A base única `xravm13.json` já vem no pacote
 </h2>
 
 Ao final, a pasta do scan traz `report.html` visual e responsivo, com cards filtráveis e o **quadro investigativo** da XRAVM13, além de `report.json`, `report.csv`, `report.txt`, `report.md`, journal NDJSON para retomada, grafo de pivots, trilha de auditoria e manifesto com SHA-256. Status honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleNotFound`, `NotFound`, `Blocked`, `Inconclusive`, `Invalid` e `Error`.
+
+
+| <img src="https://api.iconify.design/mdi/check-circle.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Status | Significado |
+| :--- | :--- |
+| `Found` | Perfil encontrado com sinais fortes |
+| `Possible` | Provável, pede corroboração |
+| `PossibleNotFound` | Provavelmente não existe |
+| `NotFound` | Não encontrado |
+| `Blocked` | Plataforma bloqueou a sondagem |
+| `Inconclusive` | Sem conclusão segura |
+| `Invalid` | Username inválido para a plataforma |
+| `Error` | Erro de rede ou da plataforma |
 
 <h2>
   <img src="https://api.iconify.design/mdi/book-open-variant.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
