@@ -76,10 +76,10 @@ jobs:
 
           ## 📥 Como instalar
 
-          1. Extraia o \`XRAVM13-main.zip\`.
-          2. Abra a pasta \`XRAVM13\` e dê dois cliques em \`install.cmd\` (Windows) ou rode \`./install.sh\` (Linux, com PowerShell 7).
+          1. Baixe o \`XRAVM13-main.zip\` pelo link acima e extraia o arquivo.
+          2. Abra a pasta \`XRAVM13\` e dê dois cliques em \`install.cmd\` (Windows) ou rode \`bash install.sh\` (Linux, com o PowerShell 7 já instalado; se ele faltar, baixe e instale antes, como mostra a wiki).
           3. Use de qualquer terminal: \`xravm13 ravenastar\` ou \`xm13 ravenastar\`.
-          4. Sem instalar: dois cliques em \`run.cmd\` / \`./run.sh\`.
+          4. Para usar sem instalar os comandos globais, depois de baixar e extrair: dois cliques em \`run.cmd\` (Windows) ou \`bash run.sh\` (Linux, com o PowerShell 7 já instalado).
 
           Modos de busca: **Fast** (113 sites) · **Caçada** (1.098, padrão) · **M13** (29.597).
 
