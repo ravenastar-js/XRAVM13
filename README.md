@@ -62,8 +62,8 @@ A **XRAVM13** é uma ferramenta de linha de comando, nativa em **PowerShell**, q
   'cScaleLabel0': '#f0f7f0', 'cScaleLabel1': '#f0f7f0', 'cScaleLabel2': '#f0f7f0', 'cScaleLabel3': '#f0f7f0',
   'cScaleLabel4': '#f0f7f0', 'cScaleLabel5': '#f0f7f0', 'cScaleLabel6': '#f0f7f0', 'cScaleLabel7': '#f0f7f0',
   'cScaleLabel8': '#f0f7f0', 'cScaleLabel9': '#f0f7f0', 'cScaleLabel10': '#f0f7f0', 'cScaleLabel11': '#f0f7f0',
-  'git0': '#0f2e1f', 'gitBranchLabel0': '#d8f3dc', 'lineColor': '#74a57f', 'textColor': '#f0f7f0',
-  'mainBkg': '#0f2e1f', 'nodeBorder': '#95d5b2', 'primaryColor': '#0f2e1f', 'primaryTextColor': '#d8f3dc',
+  'git0': '#6effa8', 'gitBranchLabel0': '#0f2e1f', 'lineColor': '#74a57f', 'textColor': '#f0f7f0',
+  'mainBkg': '#0f2e1f', 'nodeBorder': '#95d5b2', 'primaryColor': '#6effa8', 'primaryTextColor': '#0f2e1f',
   'primaryBorderColor': '#95d5b2', 'secondaryColor': '#1e5631', 'tertiaryColor': '#14635d'
 }}}%%
 mindmap
