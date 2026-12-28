@@ -225,7 +225,7 @@ A documentação completa fica na wiki:
 <img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Arquitetura](https://github.com/ravenastar-js/XRAVM13/wiki/arquitetura)</big><br>
 <img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Solução de Problemas](https://github.com/ravenastar-js/XRAVM13/wiki/problemas)</big><br>
 <img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Perguntas Frequentes](https://github.com/ravenastar-js/XRAVM13/wiki/faq)</big><br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[LEGAL.md](LEGAL.md)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[BASE LEGAL](LEGAL.md)</big><br>
 
 <h2>
   <img src="https://api.iconify.design/mdi/scale-balance.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
