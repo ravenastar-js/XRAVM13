@@ -63,6 +63,11 @@ mindmap
       M13 29.597
       Variantes do username
       Verificação de domínio
+    Plataformas
+      Windows
+      Linux
+      Kali via WSL
+      Termux
     Confiança
       Status honesto
       Pontuação 0 a 100
@@ -74,11 +79,6 @@ mindmap
       JSON CSV MD TXT
       Grafo de pivots
       Manifesto SHA-256
-    Plataformas
-      Windows
-      Linux
-      Kali via WSL
-      Termux
     Interfaces
       Linha de comando
       Web local
