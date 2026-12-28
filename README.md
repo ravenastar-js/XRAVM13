@@ -124,13 +124,12 @@ flowchart LR
 </h2>
 
 ```mermaid
-%%{init: {'themeVariables': {'xyChart': {'plotColorPalette': '#2d6a4f, #95d5b2', 'backgroundColor': 'transparent', 'titleColor': '#74a57f', 'xAxisLabelColor': '#74a57f', 'xAxisTitleColor': '#74a57f', 'xAxisTickColor': '#74a57f', 'xAxisLineColor': '#74a57f', 'yAxisLabelColor': '#74a57f', 'yAxisTitleColor': '#74a57f', 'yAxisTickColor': '#74a57f', 'yAxisLineColor': '#74a57f'}}}}%%
+%%{init: {'xyChart': {'width': 760, 'height': 400}, 'themeVariables': {'xyChart': {'plotColorPalette': '#2d6a4f, #95d5b2', 'backgroundColor': 'transparent', 'titleColor': '#74a57f', 'xAxisLabelColor': '#74a57f', 'xAxisTitleColor': '#74a57f', 'xAxisTickColor': '#74a57f', 'xAxisLineColor': '#74a57f', 'yAxisLabelColor': '#74a57f', 'yAxisTitleColor': '#74a57f', 'yAxisTickColor': '#74a57f', 'yAxisLineColor': '#74a57f', 'dataLabelColor': '#95d5b2'}}}}%%
 xychart-beta
     title "Sondagens por modo, sem NSFW"
-    x-axis [Fast, "Caçada", M13]
+    x-axis ["Fast · 113", "Caçada · 1.098", "M13 · 29.597"]
     y-axis "Sondagens" 0 --> 30000
     bar [113, 1098, 29597]
-    line [113, 1098, 29597]
 ```
 
 | <img src="https://api.iconify.design/mdi/database.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Base | <img src="https://api.iconify.design/mdi/magnify.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Sondagens | <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> NSFW |
