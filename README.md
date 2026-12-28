@@ -138,14 +138,14 @@ xychart-beta
 
 | <img src="https://api.iconify.design/mdi/microsoft-windows.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Windows](https://github.com/ravenastar-js/XRAVM13/wiki/windows) | <img src="https://api.iconify.design/mdi/linux.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Linux](https://github.com/ravenastar-js/XRAVM13/wiki/linux) | <img src="https://api.iconify.design/mdi/console.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Kali via WSL](https://github.com/ravenastar-js/XRAVM13/wiki/kali) | <img src="https://api.iconify.design/mdi/cellphone.svg?color=%236effa8" width="32" height="32" style="vertical-align: middle;" /> [Termux](https://github.com/ravenastar-js/XRAVM13/wiki/termux) |
 | :---: | :---: | :---: | :---: |
-| Dois cliques, sem administrador | PowerShell 7, sem sudo | Relatório em `C:\Users\Public\XRAVM13` | Sem root, via proot-distro |
+| Baixe o ZIP e dê dois cliques, sem administrador | PowerShell 7; ferramenta sem sudo | Relatório em `C:\Users\Public\XRAVM13` | Sem root no Android, via proot-distro |
 
 <h2>
   <img src="https://api.iconify.design/mdi/rocket-launch.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
   Como Usar
 </h2>
 
-**Windows (dois cliques):** extraia o ZIP, dê dois cliques em **`install.cmd`** e abra um PowerShell novo. Sem administrador, sem baixar nada: cria os comandos globais `xravm13` e `xm13`. Sem instalar, dois cliques em **`run.cmd`**.
+**Windows (dois cliques):** baixe o ZIP da XRAVM13 (ou clone o repositório), extraia o pacote, dê dois cliques em **`install.cmd`** dentro da pasta `XRAVM13` e abra um PowerShell novo. O `install.cmd` não pede administrador nem baixa mais nada da internet: ele copia a ferramenta já baixada para a pasta do seu usuário e cria os comandos globais `xravm13` e `xm13`, usando o Windows PowerShell 5.1 que já vem no Windows (o PowerShell 7 também funciona). Para usar sem instalar os comandos globais, depois de baixar e extrair, dê dois cliques em **`run.cmd`**.
 
 ```powershell
 xravm13 ravenastar              # pergunta o modo; Enter = Caçada
@@ -161,9 +161,9 @@ xravm13 del                     # desinstala
 | `Caçada` | 1.098 | Padrão, poucos minutos |
 | `M13` | 29.597 | Cobertura total |
 
-Sites NSFW só entram com opt-in. A base única `xravm13.json` já vem no pacote, com 30.025 sondagens únicas deduplicadas por método e URL, manifesto e SHA-256.
+Sites NSFW só entram com opt-in. A base única `xravm13.json` já vem no pacote baixado, com 30.025 sondagens únicas deduplicadas por método e URL, manifesto e SHA-256.
 
-**Linux, Kali via WSL e Termux:** a mesma ferramenta roda com PowerShell 7, sem sudo e sem root. Passo a passo na wiki: [Instalação](https://github.com/ravenastar-js/XRAVM13/wiki/instalar).
+**Linux, Kali via WSL e Termux:** baixe a XRAVM13 (ZIP ou clone do repositório) e rode com o PowerShell 7. A ferramenta em si instala sem sudo e, no Termux, sem root no Android; se o PowerShell 7 ainda não estiver instalado (e, no Termux, também o `proot-distro` com Debian), essa etapa prévia baixa pacotes e, no Linux e no Kali, pode pedir sudo. Passo a passo na wiki: [Instalação](https://github.com/ravenastar-js/XRAVM13/wiki/instalar).
 
 <h2>
   <img src="https://api.iconify.design/mdi/file-document-multiple.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
