@@ -74,21 +74,21 @@ Ao final, a pasta do scan traz `report.html` visual e responsivo, com cards filt
 
 A documentação completa fica na wiki:
 
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Wiki](https://github.com/ravenastar-js/XRAVM13/wiki)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Instalação](https://github.com/ravenastar-js/XRAVM13/wiki/instalar)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Windows](https://github.com/ravenastar-js/XRAVM13/wiki/windows)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Linux](https://github.com/ravenastar-js/XRAVM13/wiki/linux)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Kali via WSL](https://github.com/ravenastar-js/XRAVM13/wiki/kali)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Termux](https://github.com/ravenastar-js/XRAVM13/wiki/termux)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Primeiros Passos](https://github.com/ravenastar-js/XRAVM13/wiki/inicio)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Comandos e Opções](https://github.com/ravenastar-js/XRAVM13/wiki/cmd)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Base de Dados](https://github.com/ravenastar-js/XRAVM13/wiki/db)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Relatórios](https://github.com/ravenastar-js/XRAVM13/wiki/relatorios)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Quadro Investigativo](https://github.com/ravenastar-js/XRAVM13/wiki/quadro)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Arquitetura](https://github.com/ravenastar-js/XRAVM13/wiki/arquitetura)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Solução de Problemas](https://github.com/ravenastar-js/XRAVM13/wiki/problemas)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [Perguntas Frequentes](https://github.com/ravenastar-js/XRAVM13/wiki/faq)<br>
-<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> [LEGAL.md](LEGAL.md)<br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Wiki](https://github.com/ravenastar-js/XRAVM13/wiki)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Instalação](https://github.com/ravenastar-js/XRAVM13/wiki/instalar)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Windows](https://github.com/ravenastar-js/XRAVM13/wiki/windows)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Linux](https://github.com/ravenastar-js/XRAVM13/wiki/linux)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Kali via WSL](https://github.com/ravenastar-js/XRAVM13/wiki/kali)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Termux](https://github.com/ravenastar-js/XRAVM13/wiki/termux)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Primeiros Passos](https://github.com/ravenastar-js/XRAVM13/wiki/inicio)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Comandos e Opções](https://github.com/ravenastar-js/XRAVM13/wiki/cmd)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Base de Dados](https://github.com/ravenastar-js/XRAVM13/wiki/db)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Relatórios](https://github.com/ravenastar-js/XRAVM13/wiki/relatorios)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Quadro Investigativo](https://github.com/ravenastar-js/XRAVM13/wiki/quadro)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Arquitetura](https://github.com/ravenastar-js/XRAVM13/wiki/arquitetura)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Solução de Problemas](https://github.com/ravenastar-js/XRAVM13/wiki/problemas)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[Perguntas Frequentes](https://github.com/ravenastar-js/XRAVM13/wiki/faq)</big><br>
+<img src="https://api.iconify.design/mdi/play.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> <big>[LEGAL.md](LEGAL.md)</big><br>
 
 <h2>
   <img src="https://api.iconify.design/mdi/scale-balance.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
