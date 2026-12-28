@@ -36,7 +36,7 @@ A **XRAVM13** é uma ferramenta de linha de comando, nativa em **PowerShell**, q
 > **Match não prova identidade.** O mesmo username pode pertencer a pessoas diferentes em plataformas diferentes. Cada resultado é uma pista de pesquisa: corrobore antes de concluir. A ferramenta consulta somente superfícies públicas, sem login, e não contorna CAPTCHA, paywall ou proteção anti-bot.
 
 > [!WARNING]
-> **A XRAVM13 está em fase inicial de testes e melhorias e não aceita contribuições.** Sugestões são bem-vindas pelo e-mail **xravm13@xrav.win**, mas atenção: nós só recebemos as sugestões, **não respondemos e-mails de sugestões**.
+> **A XRAVM13 está em fase inicial de testes e melhorias e não aceita contribuições.** Sugestões são bem-vindas pelo e-mail `xravm13@xrav.win`, mas atenção: nós só recebemos as sugestões, **não respondemos e-mails de sugestões**.
 
 <h2>
   <img src="https://api.iconify.design/mdi/brain.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
