@@ -124,20 +124,21 @@ flowchart LR
 </h2>
 
 ```mermaid
-%%{init: {'xyChart': {'width': 760, 'height': 400}, 'themeVariables': {'xyChart': {'plotColorPalette': '#35dc82', 'backgroundColor': 'transparent', 'titleColor': '#74a57f', 'xAxisLabelColor': '#74a57f', 'xAxisTitleColor': '#74a57f', 'xAxisTickColor': '#74a57f', 'xAxisLineColor': '#74a57f', 'yAxisLabelColor': '#74a57f', 'yAxisTitleColor': '#74a57f', 'yAxisTickColor': '#74a57f', 'yAxisLineColor': '#74a57f', 'dataLabelColor': '#95d5b2'}}}}%%
+%%{init: {'xyChart': {'width': 820, 'height': 420}, 'themeVariables': {'xyChart': {'plotColorPalette': '#35dc82, #6effa8', 'backgroundColor': 'transparent', 'titleColor': '#35dc82', 'xAxisLabelColor': '#57b47e', 'xAxisTitleColor': '#74a57f', 'xAxisTickColor': '#74a57f', 'xAxisLineColor': '#74a57f', 'yAxisLabelColor': '#74a57f', 'yAxisTitleColor': '#74a57f', 'yAxisTickColor': '#74a57f', 'yAxisLineColor': '#74a57f', 'dataLabelColor': '#95d5b2'}}}}%%
 xychart-beta
     title "Sondagens por modo, sem NSFW"
     x-axis ["Fast · 113", "Caçada · 1.098", "M13 · 29.597"]
     y-axis "Sondagens" 0 --> 30000
     bar [113, 1098, 29597]
+    line [113, 1098, 29597]
 ```
 
 | <img src="https://api.iconify.design/mdi/database.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Base | <img src="https://api.iconify.design/mdi/magnify.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Sondagens | <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> NSFW |
 | :--- | ---: | :--- |
-| Fast | 113 | Só com opt-in |
-| Caçada | 1.098 | Só com opt-in |
-| M13 | 29.597 | Só com opt-in |
-| Total único | 30.025 | 428 com opt-in |
+| <img src="https://api.iconify.design/mdi/lightning-bolt.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Fast** | **113** | <img src="https://api.iconify.design/mdi/lock-outline.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> Só com opt-in |
+| <img src="https://api.iconify.design/mdi/crosshairs.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Caçada** | **1.098** | <img src="https://api.iconify.design/mdi/lock-outline.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> Só com opt-in |
+| <img src="https://api.iconify.design/mdi/radar.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **M13** | **29.597** | <img src="https://api.iconify.design/mdi/lock-outline.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> Só com opt-in |
+| <img src="https://api.iconify.design/mdi/database-check.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **Total único** | **30.025** | <img src="https://api.iconify.design/mdi/shield-check.svg?color=%236effa8" width="20" height="20" style="vertical-align: middle;" /> **428 com opt-in** |
 
 <h2>
   <img src="https://api.iconify.design/mdi/star-four-points.svg?color=%236effa8" width="28" height="28" style="vertical-align: middle;" />
