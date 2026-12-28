@@ -2,10 +2,8 @@
 
 <img src="XRAVM13/assets/img/M13-flat.png" alt="XRAV M13" width="220" />
 
-<h1>
-  <img src="https://api.iconify.design/mdi/account-search.svg?color=%236effa8" width="42" height="42" style="vertical-align: middle;" />
-  XRAVM13
-</h1>
+# XRAVM13
+
 <h3>
   <img src="https://api.iconify.design/mdi/magnify-scan.svg?color=%236effa8" width="22" height="22" style="vertical-align: middle;" />
   OSINT por username em mais de 20k plataformas públicas
