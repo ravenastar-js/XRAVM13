@@ -719,7 +719,10 @@ font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,transfo
 ".card{min-width:0;max-width:100%}
 .grid>*{min-width:0}
 .card-hero,.card-body,.card-footer{width:100%;max-width:100%;min-width:0}
-.card-body,.card-footer{overflow:hidden}
+.card-body{overflow:hidden}
+.card-footer{overflow:visible}
+.card{position:relative}
+.card.menu-open{z-index:60}
 .cardstats{width:100%}
 .cardstats>div{min-width:0;overflow:hidden}
 .card-hero .badge{flex:none}
@@ -1199,6 +1202,7 @@ __GLYPHS__
   var trashSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
   document.addEventListener("click", function () {
     document.querySelectorAll(".card-menu").forEach(function (m) { m.hidden = true; });
+    document.querySelectorAll(".card.menu-open").forEach(function (c) { c.classList.remove("menu-open"); });
   });
   var confirmOverlay = document.createElement("div");
   confirmOverlay.className = "confirm-overlay"; confirmOverlay.hidden = true;
@@ -1278,7 +1282,9 @@ __GLYPHS__
     menuBtn.addEventListener("click", function (event) {
       event.stopPropagation();
       document.querySelectorAll(".card-menu").forEach(function (m) { if (m !== menu) { m.hidden = true; } });
+      document.querySelectorAll(".card.menu-open").forEach(function (c) { if (c !== card) { c.classList.remove("menu-open"); } });
       menu.hidden = !menu.hidden;
+      card.classList.toggle("menu-open", !menu.hidden);
     });
     pin.addEventListener("click", function () {
       card.classList.toggle("pinned");
