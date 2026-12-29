@@ -42,7 +42,8 @@ param(
     [switch]$NoShortcut,
     [switch]$NoShim,
     [switch]$SkipSelfTest,
-    [switch]$Quiet
+    [switch]$Quiet,
+    [string]$RecordedSourceDir = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -111,6 +112,10 @@ try {
                 New-Item -ItemType Directory -Path $reportsDir -Force | Out-Null
             }
         }
+    }
+    $pendingMarker = Join-Path $InstallDir '.xravm13-uninstall-pending'
+    if (Test-Path -LiteralPath $pendingMarker) {
+        Remove-Item -LiteralPath $pendingMarker -Force -ErrorAction SilentlyContinue
     }
     $MainScript = Join-Path $InstallDir 'XRAVM13.ps1'
     if (-not (Test-Path -LiteralPath $MainScript)) {
@@ -219,6 +224,9 @@ try {
     $record = [ordered]@{
         tool = $ToolName; installedAt = (Get-Date).ToString('o')
         installDir = $InstallDir; shell = $shell.Exe; shim = $shimPath
+        sourceDir = $(if ($RecordedSourceDir) {
+            [IO.Path]::GetFullPath($RecordedSourceDir).TrimEnd('\')
+        } else { $SourceDir })
         shortcut = $shortcutPath
         scriptSha256 = (Get-FileHash -LiteralPath $MainScript -Algorithm SHA256).Hash.ToLowerInvariant()
         sitesSha256 = (Get-FileHash -LiteralPath (Join-Path $InstallDir 'assets\databases\xravm13.json') -Algorithm SHA256).Hash.ToLowerInvariant()

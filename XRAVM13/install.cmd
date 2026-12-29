@@ -12,6 +12,7 @@ if not exist "%~dp0scripts\install.ps1" (
   exit /b 1
 )
 set "DEST=%LOCALAPPDATA%\XRAVM13"
+if exist "%DEST%\.xravm13-uninstall-pending" del /q "%DEST%\.xravm13-uninstall-pending" >nul 2>nul
 if /i "%~dp0"=="%DEST%\" goto run
 echo.
 echo   ⌕ xravm13 · instalando em %DEST%
@@ -25,9 +26,9 @@ if not exist "%DEST%\reports" mkdir "%DEST%\reports"
 :run
 where pwsh >nul 2>nul
 if %ERRORLEVEL%==0 (
-  pwsh -NoProfile -ExecutionPolicy Bypass -File "%DEST%\scripts\install.ps1" %*
+  pwsh -NoProfile -ExecutionPolicy Bypass -File "%DEST%\scripts\install.ps1" -RecordedSourceDir "%~dp0." %*
 ) else (
-  powershell -NoProfile -ExecutionPolicy Bypass -File "%DEST%\scripts\install.ps1" %*
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%DEST%\scripts\install.ps1" -RecordedSourceDir "%~dp0." %*
 )
 set CODE=%ERRORLEVEL%
 echo.

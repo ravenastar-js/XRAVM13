@@ -190,7 +190,7 @@ Sites NSFW só entram com opt-in. A base única `xravm13.json` já vem no pacote
   Relatório
 </h2>
 
-Ao final, a pasta do scan traz `report.html` visual e responsivo, com cards filtráveis dos resultados relevantes e o **quadro investigativo** da XRAVM13, além de `report.json`, `report.csv`, `report.txt`, `report.md`, journal NDJSON para retomada, grafo de pivots, trilha de auditoria e manifesto com SHA-256. Perfil inexistente (`NotFound`/`PossibleNotFound`) não vira card: fica só na contagem do resumo e nos arquivos de auditoria. Status honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleNotFound`, `NotFound`, `Blocked`, `Inconclusive`, `Invalid` e `Error`. A sondagem usa compatibilidade básica de navegação pública e uma nova tentativa espaçada em bloqueio leve, sem contornar CAPTCHA, login ou paywall.
+Ao final, a pasta do scan traz `report.html` visual e responsivo, com cards filtráveis dos resultados relevantes, ícone de cada site pelo domínio (com ◆ quando não há ícone) e o **quadro investigativo** da XRAVM13, além de `report.json`, `report.csv`, `report.txt`, `report.md`, journal NDJSON para retomada, grafo de pivots, trilha de auditoria e manifesto com SHA-256. Perfil inexistente (`NotFound`/`PossibleNotFound`) não vira card: fica só na contagem do resumo e nos arquivos de auditoria. Status honestos, nunca um sim/não seco: `Found`, `Possible`, `PossibleNotFound`, `NotFound`, `Blocked`, `Inconclusive`, `Invalid` e `Error`. A sondagem usa compatibilidade básica de navegação pública e uma nova tentativa espaçada em bloqueio leve, sem contornar CAPTCHA, login ou paywall.
 
 
 | <img src="https://api.iconify.design/mdi/check-circle.svg?color=%236effa8" width="24" height="24" style="vertical-align: middle;" /> Status | Significado |

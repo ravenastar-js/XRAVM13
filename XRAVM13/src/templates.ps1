@@ -178,6 +178,11 @@ h1,h2{text-wrap:balance}
 .card.inconclusive{opacity:.78}
 .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;
   border:2px solid var(--line2)}
+.sitehead{display:flex;align-items:center;gap:10px;min-width:0}
+.hk-logo{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;
+  background:#fff;border-radius:8px;overflow:hidden;font-size:20px;color:#0a2e1f}
+.card .hk-logo img{width:100%;height:100%;object-fit:contain;padding:2px;
+  background:#fff;border:0;filter:none}
 .body{min-width:0;flex:1;display:flex;flex-direction:column}
 .body .extra{margin-top:auto}
 .signals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}

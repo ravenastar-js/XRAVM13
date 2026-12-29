@@ -27,6 +27,27 @@ function Get-SafeReportUrl {
 
 <#
 .SYNOPSIS
+  ▣ Get-SiteLogoHtml — Ícone do site no card, pelo domínio público.
+  Só o domínio vai para logo.debounce.com, sem username, caminho ou
+  referrer; sem domínio válido ou se a imagem falhar, cai para ◆.
+#>
+function Get-SiteLogoHtml {
+    param([string]$Url)
+    $domain = ''
+    try {
+        $uri = [Uri]$Url
+        if ($uri.Scheme -in @('http', 'https')) { $domain = $uri.Host.ToLowerInvariant() }
+    } catch { $domain = '' }
+    if ($domain -match '^\d+\.\d+\.\d+\.\d+$' -or
+        $domain -notmatch '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$') {
+        return "<span class='hk-logo' aria-hidden='true'>◆</span>"
+    }
+    $src = 'https://logo.debounce.com/' + [Uri]::EscapeDataString($domain)
+    return "<span class='hk-logo'><img src='$(ConvertTo-HtmlSafe $src)' alt='' loading='lazy' referrerpolicy='no-referrer' onerror=`"this.parentNode.textContent='◆'`"></span>"
+}
+
+<#
+.SYNOPSIS
   ▤ Get-SortedResults — Ordem estável: username, relevância, confiança, site.
 #>
 function Get-SortedResults {
@@ -418,7 +439,7 @@ function Write-Reports {
             $delay = [Math]::Min($cardIndex * 40, 600)
             $cardIndex++
             [void]$rows.Append("<article class='card $cls' data-status='$cls' data-avatar='$(if ($img) { 1 } else { 0 })' data-search='$searchText' data-card-id='$(ConvertTo-HtmlSafe "$($r.site)|$($r.username)")' data-site='$(ConvertTo-HtmlSafe $r.site)' data-conf='$($r.confidence)' data-category='$(ConvertTo-HtmlSafe $r.category)' data-username='$(ConvertTo-HtmlSafe $r.username)' data-url='$(ConvertTo-HtmlSafe $safeUrl)' style='animation-delay:${delay}ms'>$img<div class='body'>")
-            [void]$rows.Append("<div class='top'><a class='platform' href='$(ConvertTo-HtmlSafe $safeUrl)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.site) <svg class='ext' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 4h6v6'/><path d='M20 4 10 14'/><path d='M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5'/></svg></a>")
+            [void]$rows.Append("<div class='top'><span class='sitehead'>$(Get-SiteLogoHtml $safeUrl)<a class='platform' href='$(ConvertTo-HtmlSafe $safeUrl)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.site) <svg class='ext' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 4h6v6'/><path d='M20 4 10 14'/><path d='M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5'/></svg></a></span>")
             [void]$rows.Append("<span class='badge'>$(ConvertTo-HtmlSafe $r.status) $($r.confidence)%</span></div>")
             if ($r.title) {
                 [void]$rows.Append("<div class='display'>$(ConvertTo-HtmlSafe $r.title)</div>")

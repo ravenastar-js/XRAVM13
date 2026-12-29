@@ -129,7 +129,11 @@ function Invoke-SelfTest {
         @{ Name = 'URL privada recusada'; Ok = (-not (Test-SafePublicUrl 'http://192.168.0.1/{username}').Ok) },
         @{ Name = 'URL pública aceita'; Ok = (Test-SafePublicUrl 'https://example.com/{username}').Ok },
         @{ Name = 'GUI escapa dados externos'; Ok = ((Get-GuiTemplate) -match 'function esc') },
-        @{ Name = 'HTML mantém template original'; Ok = ((Get-ReportTemplate) -match '__CARDS__' -and (Get-ReportTemplate) -notmatch '__OMITTED__') }
+        @{ Name = 'HTML mantém template original'; Ok = ((Get-ReportTemplate) -match '__CARDS__' -and (Get-ReportTemplate) -notmatch '__OMITTED__') },
+        @{ Name = 'Ícone do card usa só o domínio, sem username'
+           Ok = ((Get-SiteLogoHtml 'https://github.com/ravenastar') -match 'logo\.debounce\.com/github\.com' -and (Get-SiteLogoHtml 'https://github.com/ravenastar') -notmatch 'ravenastar') },
+        @{ Name = 'Ícone do card sem domínio válido cai para ◆'
+           Ok = ((Get-SiteLogoHtml '#') -match '◆' -and (Get-SiteLogoHtml 'http://192.168.0.1/x') -notmatch 'logo\.debounce') }
     )
     $duplicateA = Normalize-SiteRecord (New-SiteRecord -Name 'A' -Url 'https://example.com/{username}' -Check 'message' -Presence @('member'))
     $duplicateB = Normalize-SiteRecord (New-SiteRecord -Name 'B' -Url 'https://example.com/{username}/' -Check 'status_code')
