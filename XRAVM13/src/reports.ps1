@@ -435,7 +435,7 @@ function Write-Reports {
             if (@($r.linkedHandles).Count -gt 0) {
                 $linked = "<div class='linked'>⎇ pivots: $(ConvertTo-HtmlSafe (@($r.linkedHandles) -join ', '))</div>"
             }
-            $searchText = ConvertTo-HtmlSafe ("$($r.site) $($r.category) $($r.status) $($r.url) $($r.username)".ToLowerInvariant())
+            $searchText = ConvertTo-HtmlSafe ("$($r.site) $($r.category) $($r.status) $($r.url) $($r.username) $($r.title) $($r.description)".ToLowerInvariant())
             $delay = [Math]::Min($cardIndex * 40, 600)
             $cardIndex++
             [void]$rows.Append("<article class='card $cls' data-status='$cls' data-avatar='$(if ($img) { 1 } else { 0 })' data-search='$searchText' data-card-id='$(ConvertTo-HtmlSafe "$($r.site)|$($r.username)")' data-site='$(ConvertTo-HtmlSafe $r.site)' data-conf='$($r.confidence)' data-category='$(ConvertTo-HtmlSafe $r.category)' data-username='$(ConvertTo-HtmlSafe $r.username)' data-url='$(ConvertTo-HtmlSafe $safeUrl)' style='animation-delay:${delay}ms'>$img<div class='body'>")

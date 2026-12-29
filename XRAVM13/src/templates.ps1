@@ -549,6 +549,26 @@ body{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-rig
 .card{padding:12px 14px}.grid{gap:12px}}
 @media(hover:none){.card:hover{transform:none}}
 
+
+/* cards em lista: um debaixo do outro, leitura organizada */
+.grid{grid-template-columns:1fr;gap:10px;max-width:980px;margin:0 auto}
+.card{margin:0;padding:12px 16px;align-items:flex-start;contain-intrinsic-size:auto 150px}
+.card:hover{transform:none}
+.card .avatar{width:44px;height:44px;margin-top:2px}
+.card .hk-logo{flex-basis:38px;width:38px;height:38px}
+.card .top{align-items:center}
+.card .display{font-size:15px;margin-top:4px}
+.card .conf{margin:6px 0 4px}
+.card .cardstats{margin:4px 0 2px}
+.card p{-webkit-line-clamp:2;margin:4px 0}
+.card .field{padding:6px 0 2px}
+.card .board-bar{justify-content:flex-start}
+.card .board-btn{flex:none;padding:5px 14px}
+@media print{.grid{grid-template-columns:1fr}}
+/* barra de pesquisa em destaque, linha própria no topo da toolbar */
+.search{order:-1;flex:1 1 100%;padding:12px 16px;font-size:15px;min-height:48px}
+.shown{margin-left:auto}
+
 /* ===== Quadro investigativo (base INV·BOARD) ===== */
 #invBoard{--inv:#ff7ab8;--inv-ink:#2e0a1c;margin:0 0 18px;border:1px solid color-mix(in srgb,var(--inv) 45%,var(--line));
 border-radius:10px;background:linear-gradient(180deg,rgba(255,122,184,.05),transparent 180px),#06120d;overflow:hidden}
@@ -767,7 +787,7 @@ __GLYPHS__
     <button class="filter" id="boardPdf" style="display:none">PDF do quadro</button>
     <button class="filter" id="boardExport" style="display:none">Exportar quadro</button>
     <select class="sort" id="sort" aria-label="Ordenar resultados"><option value="conf">maior confiança</option><option value="site">site A-Z</option><option value="status">status</option></select>
-    <input class="search" id="search" type="search" placeholder="filtrar por site, categoria ou URL..." aria-label="Filtrar resultados">
+    <input class="search" id="search" type="search" placeholder="Buscar nos cards: site, username, categoria, status ou URL...  ( / )" aria-label="Buscar nos cards">
     <span class="shown" id="shown"></span>
   </div>
 
@@ -863,8 +883,11 @@ __GLYPHS__
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
   var shown = document.getElementById("shown");
   var search = document.getElementById("search");
+  function foldText(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
   function apply() {
-    var needle = search.value.toLowerCase();
+    var terms = foldText(search.value).split(/\s+/).filter(Boolean);
     var count = 0;
     cards.forEach(function (card) {
       var status = card.getAttribute("data-status");
@@ -874,7 +897,8 @@ __GLYPHS__
         (current === "quadro" && card.classList.contains("pinned")) ||
         (current === "achados" && (status === "found" || status === "possible")) ||
         current === status;
-      var okText = !needle || card.getAttribute("data-search").indexOf(needle) >= 0;
+      var hay = foldText(card.getAttribute("data-search"));
+      var okText = terms.every(function (term) { return hay.indexOf(term) >= 0; });
       var show = okStatus && okText;
       card.style.display = show ? "" : "none";
       if (show) { count++; }
@@ -898,6 +922,14 @@ __GLYPHS__
     });
   });
   search.addEventListener("input", apply);
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select" && !e.target.isContentEditable) {
+      e.preventDefault(); search.focus(); search.select();
+    } else if (e.key === "Escape" && document.activeElement === search && search.value) {
+      search.value = ""; apply();
+    }
+  });
   document.getElementById("sort").addEventListener("change", function (event) {
     var grid = document.getElementById("grid");
     var mode = event.target.value;
