@@ -550,21 +550,50 @@ body{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-rig
 @media(hover:none){.card:hover{transform:none}}
 
 
-/* cards em lista: um debaixo do outro, leitura organizada */
-.grid{grid-template-columns:1fr;gap:10px;max-width:980px;margin:0 auto}
-.card{margin:0;padding:12px 16px;align-items:flex-start;contain-intrinsic-size:auto 150px}
-.card:hover{transform:none}
-.card .avatar{width:44px;height:44px;margin-top:2px}
-.card .hk-logo{flex-basis:38px;width:38px;height:38px}
-.card .top{align-items:center}
-.card .display{font-size:15px;margin-top:4px}
-.card .conf{margin:6px 0 4px}
-.card .cardstats{margin:4px 0 2px}
-.card p{-webkit-line-clamp:2;margin:4px 0}
-.card .field{padding:6px 0 2px}
-.card .board-bar{justify-content:flex-start}
-.card .board-btn{flex:none;padding:5px 14px}
-@media print{.grid{grid-template-columns:1fr}}
+/* cards em lista: hero, body e footer, um debaixo do outro */
+.grid{grid-template-columns:1fr;gap:12px;max-width:980px;margin:0 auto}
+.card{margin:0;padding:0;display:block;overflow:hidden;contain-intrinsic-size:auto 190px}
+.card:hover{transform:none;border-color:color-mix(in srgb,var(--status) 55%,transparent)}
+.card-hero{display:flex;align-items:center;gap:12px;padding:12px 16px;
+background:linear-gradient(90deg,color-mix(in srgb,var(--status) 10%,transparent),transparent 55%);
+border-bottom:1px dashed rgba(148,163,184,.22)}
+.hero-media{position:relative;flex:none;line-height:0}
+.card .avatar{width:48px;height:48px}
+.hero-logo{position:absolute;right:-6px;bottom:-6px;line-height:0}
+.hero-logo .hk-logo{flex-basis:24px;width:24px;height:24px;border-radius:6px;font-size:12px;
+box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.card-hero>.hk-logo{flex-basis:44px;width:44px;height:44px}
+.hero-main{min-width:0;flex:1}
+.hero-main .platform{font-size:16px}
+.hero-main .handle{margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-hero .badge{margin-left:auto;font-size:12px;padding:4px 12px;white-space:nowrap}
+.card-body{padding:12px 16px 4px}
+.card-body .display{font-size:16px;margin:0 0 2px}
+.card-body p{-webkit-line-clamp:3;margin:4px 0 8px;line-height:1.55}
+.card-body .linked{margin:2px 0 8px}
+.card-body .conf{margin:8px 0 10px;height:6px}
+.cardstats{gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.cardstats>div{background:rgba(255,255,255,.03);border:1px solid var(--line);
+border-radius:8px;padding:5px 12px}
+.card-footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+padding:12px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.22)}
+.card-footer .urlrow{flex:1 1 300px;min-width:0}
+.card-footer .copy-btn{min-height:36px;padding:6px 14px;border-radius:8px}
+.card .board-bar{margin:0;padding:0;border:0;gap:8px;flex:none}
+.card .board-btn{display:inline-flex;align-items:center;gap:7px;flex:none;
+min-height:40px;padding:9px 18px;border-radius:8px;font-size:12.5px;font-weight:700;
+letter-spacing:.02em;text-transform:none;color:#ff7ab8;
+border:1px solid rgba(255,122,184,.55);background:rgba(255,122,184,.10);
+transition:background .15s,color .15s,transform .15s,box-shadow .15s}
+.card .board-btn:hover{background:#ff7ab8;color:#2e0a1c;transform:translateY(-1px);
+box-shadow:0 6px 18px rgba(255,122,184,.35)}
+.card .board-btn:active{transform:none}
+.card.pinned .board-btn{background:#ff7ab8;color:#2e0a1c}
+.card .board-btn.danger{color:#ff8f8f;border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.08)}
+.card .board-btn.danger:hover{background:#ff6b6b;color:#2a0a0a;box-shadow:0 6px 18px rgba(255,107,107,.3)}
+@media(max-width:640px){.card-footer .urlrow{flex-basis:100%}
+.card .board-bar{width:100%}.card .board-btn{flex:1;justify-content:center}}
+@media print{.grid{grid-template-columns:1fr}.card .board-bar{display:none!important}}
 /* barra de pesquisa em destaque, linha própria no topo da toolbar */
 .search{order:-1;flex:1 1 100%;padding:12px 16px;font-size:15px;min-height:48px}
 .shown{margin-left:auto}
@@ -1002,7 +1031,7 @@ __GLYPHS__
     var bar = document.createElement("div"); bar.className = "board-bar";
     var pin = document.createElement("button"); pin.className = "board-btn";
     var del = document.createElement("button"); del.className = "board-btn danger";
-    function label() { pin.innerHTML = pinSvg + (card.classList.contains("pinned") ? " Remover do quadro" : " Adicionar ao quadro"); }
+    function label() { var on = card.classList.contains("pinned"); pin.innerHTML = pinSvg + (on ? " No quadro investigativo · remover" : " Adicionar ao quadro investigativo"); pin.setAttribute("aria-pressed", String(on)); }
     card._pinLabel = label; label(); del.innerHTML = trashSvg + " Remover card"; del.style.display = "none";
     pin.addEventListener("click", function () {
       card.classList.toggle("pinned");
@@ -1013,7 +1042,7 @@ __GLYPHS__
       card.classList.add("removed"); card.classList.remove("pinned");
       state[id] = "removed"; save(); if (window.__invRemoved) { window.__invRemoved(card); } apply();
     });
-    bar.appendChild(pin); bar.appendChild(del); (card.querySelector(".body") || card).appendChild(bar);
+    bar.appendChild(pin); bar.appendChild(del); (card.querySelector(".card-footer") || card.querySelector(".body") || card).appendChild(bar);
   });
   document.getElementById("boardPdf").addEventListener("click", function () {
     if (window.__invPdf) { window.__invPdf(); return; }

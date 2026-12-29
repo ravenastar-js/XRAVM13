@@ -438,23 +438,23 @@ function Write-Reports {
             $searchText = ConvertTo-HtmlSafe ("$($r.site) $($r.category) $($r.status) $($r.url) $($r.username) $($r.title) $($r.description)".ToLowerInvariant())
             $delay = [Math]::Min($cardIndex * 40, 600)
             $cardIndex++
-            [void]$rows.Append("<article class='card $cls' data-status='$cls' data-avatar='$(if ($img) { 1 } else { 0 })' data-search='$searchText' data-card-id='$(ConvertTo-HtmlSafe "$($r.site)|$($r.username)")' data-site='$(ConvertTo-HtmlSafe $r.site)' data-conf='$($r.confidence)' data-category='$(ConvertTo-HtmlSafe $r.category)' data-username='$(ConvertTo-HtmlSafe $r.username)' data-url='$(ConvertTo-HtmlSafe $safeUrl)' style='animation-delay:${delay}ms'>$img<div class='body'>")
-            [void]$rows.Append("<div class='top'><span class='sitehead'>$(Get-SiteLogoHtml $safeUrl)<a class='platform' href='$(ConvertTo-HtmlSafe $safeUrl)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.site) <svg class='ext' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 4h6v6'/><path d='M20 4 10 14'/><path d='M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5'/></svg></a></span>")
-            [void]$rows.Append("<span class='badge'>$(ConvertTo-HtmlSafe $r.status) $($r.confidence)%</span></div>")
+            $heroMedia = if ($img) { "<span class='hero-media'>$img<span class='hero-logo'>$(Get-SiteLogoHtml $safeUrl)</span></span>" } else { Get-SiteLogoHtml $safeUrl }
+            [void]$rows.Append("<article class='card $cls' data-status='$cls' data-avatar='$(if ($img) { 1 } else { 0 })' data-search='$searchText' data-card-id='$(ConvertTo-HtmlSafe "$($r.site)|$($r.username)")' data-site='$(ConvertTo-HtmlSafe $r.site)' data-conf='$($r.confidence)' data-category='$(ConvertTo-HtmlSafe $r.category)' data-username='$(ConvertTo-HtmlSafe $r.username)' data-url='$(ConvertTo-HtmlSafe $safeUrl)' style='animation-delay:${delay}ms'>")
+            [void]$rows.Append("<header class='card-hero'>$heroMedia<div class='hero-main'><a class='platform' href='$(ConvertTo-HtmlSafe $safeUrl)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.site) <svg class='ext' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 4h6v6'/><path d='M20 4 10 14'/><path d='M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5'/></svg></a><div class='handle'>@$(ConvertTo-HtmlSafe $r.username) &middot; $(ConvertTo-HtmlSafe $r.category)</div></div>")
+            [void]$rows.Append("<span class='badge'>$(ConvertTo-HtmlSafe $r.status) $($r.confidence)%</span></header>")
+            [void]$rows.Append("<div class='card-body body'>")
             if ($r.title) {
                 [void]$rows.Append("<div class='display'>$(ConvertTo-HtmlSafe $r.title)</div>")
-            } else {
-                [void]$rows.Append("<div class='display'>$(ConvertTo-HtmlSafe $r.site)</div>")
             }
-            [void]$rows.Append("<div class='handle'>@$(ConvertTo-HtmlSafe $r.username) &middot; $(ConvertTo-HtmlSafe $r.category)</div>")
-            [void]$rows.Append("<div class='conf'><i style='--w:$($r.confidence)%'></i></div>")
-            [void]$rows.Append("<div class='cardstats'><div><b>$($r.confidence)%</b> <span>confiança</span></div><div><b>HTTP $($r.httpStatus)</b> <span>resposta</span></div><div><b>$(ConvertTo-HtmlSafe $r.status)</b> <span>status</span></div></div>")
             if ($r.description) {
                 [void]$rows.Append("<p>$(ConvertTo-HtmlSafe $r.description)</p>")
             }
             [void]$rows.Append($linked)
-            [void]$rows.Append("<div class='field urlfield'><span class='v urlrow'><span class='urlbox'><span class='urlscroll'><a href='$(ConvertTo-HtmlSafe $safeUrl)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a></span></span><button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button></span></div>")
-            [void]$rows.Append('</div></article>')
+            [void]$rows.Append("<div class='conf' role='img' aria-label='Confiança $($r.confidence)%'><i style='--w:$($r.confidence)%'></i></div>")
+            [void]$rows.Append("<div class='cardstats'><div><b>$($r.confidence)%</b> <span>confiança</span></div><div><b>HTTP $($r.httpStatus)</b> <span>resposta</span></div><div><b>$(ConvertTo-HtmlSafe $r.status)</b> <span>status</span></div></div>")
+            [void]$rows.Append('</div>')
+            [void]$rows.Append("<footer class='card-footer'><span class='urlrow'><span class='urlbox'><span class='urlscroll'><a href='$(ConvertTo-HtmlSafe $safeUrl)' target='_blank' rel='noopener noreferrer'>$(ConvertTo-HtmlSafe $r.url)</a></span></span><button class='copy-btn' data-url='$(ConvertTo-HtmlSafe $r.url)'>copiar</button></span></footer>")
+            [void]$rows.Append('</article>')
         }
         $dorkHtml = ''
         if (@($DorkList).Count -gt 0) {
