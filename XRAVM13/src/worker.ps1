@@ -518,13 +518,20 @@ if ($result.canonical) {
 $userEvidence = $presenceHit -or $titleEvidence -or $canonicalEvidence -or $descriptionEvidence
 # Evidência específica é a que liga a página ao username. Marcador genérico
 # da plataforma (ex.: "Simple Machines" no rodapé) não salva página de erro.
+# Canonical autorreferente aparece até em soft-404: sozinho, não é evidência
+# específica para salvar página de erro.
 $specificEvidence = $presenceSpecificHit -or $titleEvidence -or
-    $canonicalEvidence -or $descriptionEvidence
+    $descriptionEvidence
 
 # Filtro anti-vazio: termos normalizados (sem acento/pontuação) de ausência
 # e de página de erro. Perfil inexistente não deve ser informado como achado.
 $normalizedBody = Normalize-ForMatch $body
 $normalizedTitle = Normalize-ForMatch $result.title
+# Texto visível: sem script/style/svg. Página de erro de SPA vem com bundle
+# gigante, mas a frase de 404 está no texto que a pessoa vê.
+$visibleHtml = [regex]::Replace($body, '(?is)<(script|style|noscript|svg)\b.*?</\1>', ' ')
+$visibleText = [regex]::Replace($visibleHtml, '(?is)<[^>]+>', ' ')
+$normalizedVisible = Normalize-ForMatch ([Net.WebUtility]::HtmlDecode($visibleText))
 $genericStrong = @('user does not exist', 'username does not exist', 'no such user',
     'user not found', 'profile not found', 'account does not exist',
     'this user does not exist', 'member does not exist', 'member not found',
@@ -553,7 +560,13 @@ $genericError = @('an error has occurred', 'error has occurred',
     'content unavailable', 'this content is not available',
     'conteudo nao disponivel', 'nothing found', 'nenhum resultado',
     'sem resultados', 'the page you requested does not exist',
-    'the requested page could not be found')
+    'the requested page could not be found',
+    'we could not find the page you were looking for',
+    'could not find the page you were looking for',
+    'we couldnt find the page', 'we cant find that page',
+    'sorry we couldnt find', 'page you were looking for could not be found',
+    'nao conseguimos encontrar a pagina', 'pagina que voce procura nao',
+    'oops page not found', '404 page not found', 'http 404 page not found')
 $genericStrongHit = $false; $genericErrorHit = $false; $genericTerm = ''
 foreach ($needle in $genericStrong) {
     if ($normalizedBody.Contains($needle)) {
@@ -568,13 +581,16 @@ if (-not $genericStrongHit -and
 if (-not $genericStrongHit) {
     foreach ($needle in $genericError) {
         if ($normalizedTitle.Contains($needle) -or
+            $normalizedVisible.Contains($needle) -or
             ($body.Length -lt 30000 -and $normalizedBody.Contains($needle))) {
             $genericErrorHit = $true; $genericTerm = $needle; break
         }
     }
 }
 if (-not $genericStrongHit -and -not $genericErrorHit -and
-    $normalizedTitle -match '^(error|erro|oops|404|not found|nao encontrado)( |$)') {
+    $normalizedTitle -match '^(error|erro|oops|404|not found|nao encontrado)( |$)' -or
+    $normalizedTitle -match '(^| )(404|page not found)( |$)' -or
+    $normalizedVisible -match '(^| )404 (we could not find|page not found|not found)( |$)') {
     $genericErrorHit = $true; $genericTerm = $normalizedTitle
 }
 $genericAbsenceHit = $genericStrongHit -or $genericErrorHit
@@ -805,6 +821,11 @@ if ($result.status -notin @('Blocked', 'Error')) {
             if (-not ($presenceHit -and ($titleEvidence -or $canonicalEvidence))) {
                 if ($score -gt 69) { $score = 69 }
             }
+        }
+        $contentEvidence = $presenceHit -or $titleEvidence -or $descriptionEvidence
+        if (-not $contentEvidence -and $canonicalEvidence -and $score -gt 39) {
+            $score = 39
+            & $addSignal $caps 'canonical exato sem evidência no conteúdo visível (soft-404 possível, teto aplicado)'
         }
         if (-not $userEvidence -and $score -gt 39) {
             $methodCap = if ($check -eq 'response_url' -or $is3xx) { 49 } else { 39 }

@@ -39,6 +39,12 @@ function Invoke-SelfTest {
            Presence = @('Simple Machines')
            Mock = @{ status = 200; body = '<title>Profile not found</title> Simple Machines' }
            Expect = 'NotFound' },
+        @{ Name = 'soft-404 SPA com frase visível de 404 = PossibleNotFound'; Check = 'status_code'
+           Mock = @{ status = 200; body = ('<title>Programming Problems and Competitions</title><script>' + ('x' * 40000) + '</script><h1>404</h1><p>We could not find the page you were looking for</p><link href="https://example.com/profile/ravenastar" rel="canonical">') }
+           Expect = 'PossibleNotFound' },
+        @{ Name = 'canonical exato em página genérica = Inconclusive'; Check = 'status_code'
+           Mock = @{ status = 200; body = '<title>Programming Problems and Competitions</title><link href="https://example.com/profile/ravenastar" rel="canonical">' }
+           Expect = 'Inconclusive' },
         @{ Name = 'erro genérico não apaga perfil com evidência específica'; Check = 'message'
            Presence = @('member since')
            Mock = @{ status = 200; body = '<title>ravenastar</title> member since 2020 <footer>An Error Has Occurred!</footer>' }

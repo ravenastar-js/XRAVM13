@@ -433,6 +433,12 @@ function Normalize-SiteRecord {
         if ($enabledValue -match '^(?i:false|0|no|nao|não|)$') { $false }
         elseif ($enabledValue -match '^(?i:true|1|yes|sim)$') { $true } else { $true }
     } elseif ($null -eq $enabledValue) { $true } else { [bool]$enabledValue }
+    # HackerRank: a página de perfil responde 200 genérico (soft-404) para
+    # username inexistente. A sonda certa é a API pública de perfil.
+    if ($name -eq 'HackerRank' -and $url -eq 'https://www.hackerrank.com/profile/{username}') {
+        $urlProbe = 'https://www.hackerrank.com/rest/contests/master/hackers/{username}/profile'
+        $check = 'wmn'; $presence = @('"model":'); $absence = @('"error":"Not Found"')
+    }
     return [pscustomobject][ordered]@{
         name = $name; category = $category; url = $url; urlProbe = $urlProbe; urlMain = $urlMain
         check = $check; presence = @($presence); absence = @($absence)
