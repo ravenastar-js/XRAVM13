@@ -641,6 +641,55 @@ cursor:pointer;transition:background .15s,color .15s,transform .15s}
 @media(max-width:640px){.card-hero{padding:14px}.card-body{padding:12px 14px 4px}
 .card-footer{padding:12px 14px 14px}.cardstats>div{padding:7px 9px}}
 
+
+/* menu inteligente de ícones e card compacto */
+.card-hero{padding:12px 14px;gap:11px}
+.card .avatar{width:48px;height:48px}
+.card-hero>.hk-logo{flex-basis:48px;width:48px;height:48px;border-radius:13px}
+.card-body{padding:10px 14px 2px}
+.card-body .display{font-size:15.5px}
+.card-body .conf{margin:6px 0 8px}
+.cardstats>div{padding:6px 10px}
+.cardstats b{font-size:13.5px}
+.card-footer{padding:10px 14px 12px;gap:0}
+.card-footer .urlbox{min-height:40px;padding:0 12px}
+.card-footer .urlbox a{line-height:40px}
+.card-footer .copy-btn{min-height:40px;padding:0 12px}
+.card .board-bar.card-actions{width:auto;flex:none;display:flex;gap:6px;margin:0}
+.card .icon-btn{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;
+display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--soft);
+transition:background .15s,color .15s,transform .15s,border-color .15s}
+.card .icon-btn:hover{transform:translateY(-1px);color:#eafff3;border-color:var(--acc2)}
+.card .pin-btn{position:relative;color:#ff7ab8;border-color:rgba(255,122,184,.55);
+background:rgba(255,122,184,.10)}
+.card .pin-btn:hover{background:#ff7ab8;color:#2e0a1c}
+.card.pinned .pin-btn{background:#ff7ab8;color:#2e0a1c}
+.card .pin-sign{position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;
+display:grid;place-items:center;background:#ff7ab8;color:#2e0a1c;border:2px solid #061a13}
+.card .pin-sign svg{width:9px;height:9px}
+.card.pinned .pin-sign{background:#2ee6a6}
+.card .board-btn.danger.icon-btn{color:#ff8f8f;border-color:rgba(255,107,107,.45);
+background:rgba(255,107,107,.07)}
+.card .board-btn.danger.icon-btn:hover{background:#ff6b6b;color:#2a0a0a}
+.card-menu-wrap{position:relative;flex:none}
+.card-menu{position:absolute;right:0;bottom:calc(100% + 8px);z-index:30;min-width:300px;
+display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;
+background:#071d14;border:1px solid rgba(69,190,108,.4);
+box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.card-menu[hidden]{display:none}
+.card-menu-item{display:flex;align-items:center;gap:9px;width:100%;padding:9px 11px;
+border:0;border-radius:8px;background:transparent;color:#d9f7e7;font:inherit;
+font-size:12.5px;text-align:left;cursor:pointer;white-space:nowrap}
+.card-menu-item:hover{background:rgba(69,190,108,.14)}
+.card-menu-item.danger{color:#ff9b9b}
+.card-menu-item.danger:hover{background:rgba(255,107,107,.14)}
+.card{overflow:visible}
+.card-hero{border-radius:14px 14px 0 0}
+@media(max-width:640px){.card-footer .urlrow{flex-wrap:wrap}
+.card-footer .urlbox{flex-basis:calc(100% - 118px)}
+.card .board-bar.card-actions{margin-left:auto}}
+
 /* barra de pesquisa em destaque, linha própria no topo da toolbar */
 .search{order:-1;flex:1 1 100%;padding:12px 16px;font-size:15px;min-height:48px}
 .shown{margin-left:auto}
@@ -978,8 +1027,6 @@ __GLYPHS__
       var show = okStatus && okText;
       card.style.display = show ? "" : "none";
       if (show) { count++; }
-      var delBtn = card.querySelector(".board-btn.danger");
-      if (delBtn) { delBtn.style.display = current === "quadro" ? "" : "none"; }
     });
     document.getElementById("boardPdf").style.display = current === "quadro" ? "" : "none";
     document.getElementById("boardExport").style.display = current === "quadro" ? "" : "none";
@@ -1067,19 +1114,56 @@ __GLYPHS__
   var state = {};
   try { state = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { state = {}; }
   function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
-  var pinSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg>';
-  var trashSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
+  var pinSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg>';
+  var trashSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".card-menu").forEach(function (m) { m.hidden = true; });
+  });
   cards.forEach(function (card, i) {
     var id = card.getAttribute("data-card-id") || card.getAttribute("data-search") || String(i);
     if (!state[id] && state[card.getAttribute("data-search")]) { state[id] = state[card.getAttribute("data-search")]; }
     if (state[id] === "pinned") { card.classList.add("pinned"); }
     if (state[id] === "removed") { card.classList.add("removed"); }
     var pinDot = document.createElement("span"); pinDot.className = "pin"; card.appendChild(pinDot);
-    var bar = document.createElement("div"); bar.className = "board-bar";
-    var pin = document.createElement("button"); pin.className = "board-btn";
-    var del = document.createElement("button"); del.className = "board-btn danger";
-    function label() { var on = card.classList.contains("pinned"); pin.innerHTML = pinSvg + (on ? " No quadro investigativo · remover" : " Adicionar ao quadro investigativo"); pin.setAttribute("aria-pressed", String(on)); }
-    card._pinLabel = label; label(); del.innerHTML = trashSvg + " Remover card"; del.style.display = "none";
+    var bar = document.createElement("div"); bar.className = "board-bar card-actions";
+    var pin = document.createElement("button"); pin.className = "board-btn icon-btn pin-btn";
+    var del = document.createElement("button"); del.className = "board-btn danger icon-btn";
+    var menuWrap = document.createElement("span"); menuWrap.className = "card-menu-wrap";
+    var menuBtn = document.createElement("button"); menuBtn.className = "icon-btn menu-btn";
+    var menu = document.createElement("span"); menu.className = "card-menu"; menu.hidden = true;
+    var plusSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    var checkSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    var dotsSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+    function label() {
+      var on = card.classList.contains("pinned");
+      pin.innerHTML = pinSvg + '<span class="pin-sign">' + (on ? checkSvg : plusSvg) + "</span>";
+      pin.title = on ? "Remover do quadro investigativo" : "Adicionar ao quadro investigativo";
+      pin.setAttribute("aria-label", pin.title); pin.setAttribute("aria-pressed", String(on));
+      menu.innerHTML = "";
+      var itemPin = document.createElement("button"); itemPin.className = "card-menu-item";
+      itemPin.innerHTML = pinSvg + (on ? " Remover do quadro investigativo" : " Adicionar ao quadro investigativo");
+      itemPin.addEventListener("click", function () { menu.hidden = true; pin.click(); });
+      var itemCopy = document.createElement("button"); itemCopy.className = "card-menu-item";
+      itemCopy.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar URL';
+      itemCopy.addEventListener("click", function () {
+        menu.hidden = true;
+        var copyBtn = card.querySelector(".copy-btn"); if (copyBtn) { copyBtn.click(); }
+      });
+      var itemDel = document.createElement("button"); itemDel.className = "card-menu-item danger";
+      itemDel.innerHTML = trashSvg + " Apagar card de todos os relatórios";
+      itemDel.addEventListener("click", function () { menu.hidden = true; del.click(); });
+      menu.appendChild(itemPin); menu.appendChild(itemCopy); menu.appendChild(itemDel);
+    }
+    card._pinLabel = label; label();
+    del.innerHTML = trashSvg; del.title = "Apagar card de todos os relatórios";
+    del.setAttribute("aria-label", del.title);
+    menuBtn.innerHTML = dotsSvg; menuBtn.title = "Opções do card";
+    menuBtn.setAttribute("aria-label", "Opções do card"); menuBtn.setAttribute("aria-haspopup", "menu");
+    menuBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      document.querySelectorAll(".card-menu").forEach(function (m) { if (m !== menu) { m.hidden = true; } });
+      menu.hidden = !menu.hidden;
+    });
     pin.addEventListener("click", function () {
       card.classList.toggle("pinned");
       state[id] = card.classList.contains("pinned") ? "pinned" : "";
@@ -1089,7 +1173,11 @@ __GLYPHS__
       card.classList.add("removed"); card.classList.remove("pinned");
       state[id] = "removed"; save(); if (window.__invRemoved) { window.__invRemoved(card); } apply();
     });
-    bar.appendChild(pin); bar.appendChild(del); (card.querySelector(".card-footer") || card.querySelector(".body") || card).appendChild(bar);
+    menuWrap.appendChild(menuBtn); menuWrap.appendChild(menu);
+    bar.appendChild(pin); bar.appendChild(del); bar.appendChild(menuWrap);
+    var urlRow = card.querySelector(".card-footer .urlrow");
+    if (urlRow) { urlRow.appendChild(bar); }
+    else { (card.querySelector(".card-footer") || card.querySelector(".body") || card).appendChild(bar); }
   });
   document.getElementById("boardPdf").addEventListener("click", function () {
     if (window.__invPdf) { window.__invPdf(); return; }
