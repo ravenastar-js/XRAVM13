@@ -282,6 +282,6 @@ Write-Host ''
 Write-Host '  ⚠ Não consegui apagar agora (pasta aberta em outro terminal ou no Explorer):' -ForegroundColor Yellow
 foreach ($dir in $remaining) { Write-Host "    $dir" -ForegroundColor Gray }
 Write-Host '    A limpeza final tenta de novo ao fechar este terminal.' -ForegroundColor Gray
-Write-Host '    Para reinstalar sem esperar, clone em outra pasta:' -ForegroundColor Gray
-Write-Host '    cd $HOME; git clone https://github.com/ravenastar-js/XRAVM13 XRAVM13-novo; cd XRAVM13-novo\XRAVM13; .\install.cmd; xravm13' -ForegroundColor Gray
+Write-Host '    Feche os terminais e o Explorer na pasta e reinstale na pasta padrão:' -ForegroundColor Gray
+Write-Host '    cd $HOME; xravm13 del; if (Test-Path XRAVM13) { Remove-Item XRAVM13 -Recurse -Force -ErrorAction SilentlyContinue }; if (Test-Path XRAVM13) { Write-Warning 'Feche os terminais e o Explorer na pasta XRAVM13 e rode o comando de novo.' } else { git clone https://github.com/ravenastar-js/XRAVM13; cd XRAVM13\XRAVM13; .\install.cmd; xravm13 }' -ForegroundColor Gray
 exit 3
