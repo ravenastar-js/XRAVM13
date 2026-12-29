@@ -595,6 +595,52 @@ box-shadow:0 6px 18px rgba(255,122,184,.35)}
 @media(max-width:640px){.card-footer .urlrow{flex-basis:100%}
 .card .board-bar{width:100%}.card .board-btn{flex:1;justify-content:center}}
 @media print{.grid{grid-template-columns:1fr}.card .board-bar{display:none!important}}
+
+/* refinamento UX/UI do card (referências Uiverse/CodePen) */
+.card{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05);
+transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)}
+.card-hero{padding:16px 18px;gap:14px;align-items:center}
+.hero-media{padding:2px;border-radius:50%;
+background:conic-gradient(from 210deg,var(--status),transparent 55%,var(--status))}
+.card .avatar{width:56px;height:56px;display:block;border:2px solid #061a13}
+.hero-logo{right:-4px;bottom:-4px}
+.hero-logo .hk-logo{flex-basis:26px;width:26px;height:26px;border-radius:50%;padding:3px;
+border:2px solid #061a13;box-shadow:0 3px 10px rgba(0,0,0,.55)}
+.card-hero>.hk-logo{flex-basis:56px;width:56px;height:56px;border-radius:16px;font-size:24px;
+box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.hero-main .platform{font-size:17px;line-height:1.25}
+.hero-main .handle{font-size:13px;margin-top:3px}
+.card-hero .badge{display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+padding:5px 13px;font-size:12px}
+.card-hero .badge::before{content:"";width:7px;height:7px;border-radius:50%;
+background:var(--status);box-shadow:0 0 8px var(--status)}
+.card-body{padding:14px 18px 6px}
+.card-body .display{font-size:17px;line-height:1.35}
+.card-body p{font-size:13.5px;color:#b9d9c7}
+.cardstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cardstats>div{display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:10px;
+background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.cardstats b{font-size:15px;color:#eafff3}
+.cardstats span{font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.card-footer{flex-direction:column;align-items:stretch;gap:10px;padding:14px 18px 16px}
+.card-footer .urlrow{display:flex;align-items:stretch;gap:8px;width:100%;flex:none}
+.card-footer .urlbox{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;
+padding:0 14px;min-height:44px;border-radius:10px;background:#03130d;
+border:1px solid rgba(69,190,108,.28)}
+.card-footer .url-ico{width:15px;height:15px;flex:none;color:#57f287;opacity:.85}
+.card-footer .urlbox a{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis;font-size:12.5px;line-height:44px}
+.card-footer .copy-btn{flex:none;display:inline-flex;align-items:center;gap:7px;
+min-height:44px;padding:0 16px;border-radius:10px;font-size:12.5px;font-weight:700;
+color:#9ff2cf;border:1px solid rgba(69,190,108,.45);background:rgba(69,190,108,.08);
+cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.card-footer .copy-btn:hover{background:#2ee6a6;color:#04120a;transform:translateY(-1px)}
+.card .board-bar{width:100%}
+.card .board-btn{flex:1;justify-content:center;min-height:44px;font-size:13px;border-radius:10px}
+@media(max-width:640px){.card-hero{padding:14px}.card-body{padding:12px 14px 4px}
+.card-footer{padding:12px 14px 14px}.cardstats>div{padding:7px 9px}}
+
 /* barra de pesquisa em destaque, linha própria no topo da toolbar */
 .search{order:-1;flex:1 1 100%;padding:12px 16px;font-size:15px;min-height:48px}
 .shown{margin-left:auto}

@@ -129,7 +129,7 @@ function Invoke-SelfTest {
         @{ Name = 'URL privada recusada'; Ok = (-not (Test-SafePublicUrl 'http://192.168.0.1/{username}').Ok) },
         @{ Name = 'URL pública aceita'; Ok = (Test-SafePublicUrl 'https://example.com/{username}').Ok },
         @{ Name = 'GUI escapa dados externos'; Ok = ((Get-GuiTemplate) -match 'function esc') },
-        @{ Name = 'HTML mantém template original e Del no quadro'; Ok = ((Get-ReportTemplate) -match '__CARDS__' -and (Get-ReportTemplate) -notmatch '__OMITTED__' -and (Get-ReportTemplate) -match 'invDeleteSelected\(e\.shiftKey\)' -and (Get-ReportTemplate) -match 'hero, body e footer' -and (Get-ReportTemplate) -match 'repeat\(2,minmax\(0,1fr\)\)' -and (Get-ReportTemplate) -match 'card-footer' -and (Get-ReportTemplate) -match 'foldText') },
+        @{ Name = 'HTML mantém template original e Del no quadro'; Ok = ((Get-ReportTemplate) -match '__CARDS__' -and (Get-ReportTemplate) -notmatch '__OMITTED__' -and (Get-ReportTemplate) -match 'invDeleteSelected\(e\.shiftKey\)' -and (Get-ReportTemplate) -match 'hero, body e footer' -and (Get-ReportTemplate) -match 'repeat\(2,minmax\(0,1fr\)\)' -and (Get-ReportTemplate) -match 'card-footer' -and (Get-ReportTemplate) -match 'refinamento UX/UI do card' -and (Get-ReportTemplate) -match 'foldText') },
         @{ Name = 'Ícone do card usa só o domínio, sem username'
            Ok = ((Get-SiteLogoHtml 'https://github.com/ravenastar') -match 'logo\.debounce\.com/github\.com' -and (Get-SiteLogoHtml 'https://github.com/ravenastar') -notmatch 'ravenastar') },
         @{ Name = 'Ícone do card sem domínio válido cai para ◆'
