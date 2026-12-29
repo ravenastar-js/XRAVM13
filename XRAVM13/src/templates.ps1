@@ -1028,7 +1028,7 @@ __GLYPHS__
     </div>
     <div class="inv-foot">
       <span><b>Arrastar</b> card ou fundo · <b>Ctrl+roda/pinça</b> zoom · <b>Shift+clique</b> seleção múltipla · <b>Shift+arrastar</b> no fundo seleciona área</span>
-      <span><b>2 cliques</b> edita nota/nó/zona · <b>Del</b> remove seleção do quadro · <b>Shift+Del</b> remove card de todas as abas · <b>Ctrl+Z</b> desfaz · <b>Ctrl+D</b> duplica</span>
+      <span><b>2 cliques</b> edita nota/nó/zona · <b>Del</b> remove seleção do quadro · <b>Shift+Del</b> remove card de todas as abas · <b>Ctrl+Z</b> desfaz · <b>Ctrl+D</b> duplica · <b>Ctrl+arrastar zona</b> move os itens dentro dela</span>
       <span>JSON exportado abre também no <b>INV·BOARD</b> (ravenastar.com/inv)</span>
     </div>
   </section>
@@ -1970,6 +1970,19 @@ __GLYPHS__
       if (!invSel.has(it.id)) { invSel = new Set([it.id]); invSelLink = null; }
       var starts = {};
       B.items.forEach(function (i) { if (invSel.has(i.id)) { starts[i.id] = { x: i.x, y: i.y }; } });
+      // Ctrl+arrastar uma zona move junto tudo que está dentro dela
+      // (centro do item dentro do retângulo da zona).
+      if (e.ctrlKey && it.type === "frame") {
+        var fw = it.w || 440, fh = it.h || 300, inside = 0;
+        B.items.forEach(function (i) {
+          if (i.id === it.id || starts[i.id]) { return; }
+          var cx = i.x + (i.w || 260) / 2, cy = i.y + (i.h || 120) / 2;
+          if (cx >= it.x && cx <= it.x + fw && cy >= it.y && cy <= it.y + fh) {
+            starts[i.id] = { x: i.x, y: i.y }; inside++;
+          }
+        });
+        if (inside) { invToast("Zona + " + inside + (inside === 1 ? " item" : " itens") + " dentro dela"); }
+      }
       invDrag = { id: it.id, sx: e.clientX, sy: e.clientY, starts: starts, moved: false };
       try { d.setPointerCapture(e.pointerId); } catch (err) {}
       invRenderSelectionOnly();
