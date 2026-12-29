@@ -550,9 +550,10 @@ body{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-rig
 @media(hover:none){.card:hover{transform:none}}
 
 
-/* cards em lista: hero, body e footer, um debaixo do outro */
-.grid{grid-template-columns:1fr;gap:12px;max-width:980px;margin:0 auto}
-.card{margin:0;padding:0;display:block;overflow:hidden;contain-intrinsic-size:auto 190px}
+/* cards com hero, body e footer: 2 colunas no desktop, 1 no mobile */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{margin:0;padding:0;display:flex;flex-direction:column;height:100%;overflow:hidden;contain-intrinsic-size:auto 190px}
 .card:hover{transform:none;border-color:color-mix(in srgb,var(--status) 55%,transparent)}
 .card-hero{display:flex;align-items:center;gap:12px;padding:12px 16px;
 background:linear-gradient(90deg,color-mix(in srgb,var(--status) 10%,transparent),transparent 55%);
@@ -567,7 +568,7 @@ box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .hero-main .platform{font-size:16px}
 .hero-main .handle{margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-hero .badge{margin-left:auto;font-size:12px;padding:4px 12px;white-space:nowrap}
-.card-body{padding:12px 16px 4px}
+.card-body{padding:12px 16px 4px;flex:1}
 .card-body .display{font-size:16px;margin:0 0 2px}
 .card-body p{-webkit-line-clamp:3;margin:4px 0 8px;line-height:1.55}
 .card-body .linked{margin:2px 0 8px}
@@ -577,7 +578,7 @@ box-shadow:0 2px 8px rgba(0,0,0,.5)}
 border-radius:8px;padding:5px 12px}
 .card-footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
 padding:12px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.22)}
-.card-footer .urlrow{flex:1 1 300px;min-width:0}
+.card-footer .urlrow{flex:1 1 220px;min-width:0}
 .card-footer .copy-btn{min-height:36px;padding:6px 14px;border-radius:8px}
 .card .board-bar{margin:0;padding:0;border:0;gap:8px;flex:none}
 .card .board-btn{display:inline-flex;align-items:center;gap:7px;flex:none;
