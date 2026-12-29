@@ -1271,11 +1271,14 @@ __GLYPHS__
       });
       var itemDel = document.createElement("button"); itemDel.className = "card-menu-item danger";
       itemDel.innerHTML = trashSvg + " Apagar card de todos os relatórios";
-      itemDel.addEventListener("click", function () { menu.hidden = true; del.click(); });
+      itemDel.addEventListener("click", function (event) {
+        menu.hidden = true;
+        del.dispatchEvent(new MouseEvent("click", { bubbles: true, shiftKey: Boolean(event.shiftKey) }));
+      });
       menu.appendChild(itemPin); menu.appendChild(itemCopy); menu.appendChild(itemDel);
     }
     card._pinLabel = label; label();
-    del.innerHTML = trashSvg; del.title = "Apagar card de todos os relatórios";
+    del.innerHTML = trashSvg; del.title = "Apagar card de todos os relatórios (Shift+clique apaga direto, sem perguntar)";
     del.setAttribute("aria-label", del.title);
     menuBtn.innerHTML = dotsSvg; menuBtn.title = "Opções do card";
     menuBtn.setAttribute("aria-label", "Opções do card"); menuBtn.setAttribute("aria-haspopup", "menu");
@@ -1291,11 +1294,13 @@ __GLYPHS__
       state[id] = card.classList.contains("pinned") ? "pinned" : "";
       save(); label(); if (window.__invPinChanged) { window.__invPinChanged(card); } apply();
     });
-    del.addEventListener("click", function () {
-      confirmRemoveCard(card, function () {
+    del.addEventListener("click", function (event) {
+      var removeCard = function () {
         card.classList.add("removed"); card.classList.remove("pinned");
         state[id] = "removed"; save(); if (window.__invRemoved) { window.__invRemoved(card); } apply();
-      });
+      };
+      if (event && event.shiftKey) { removeCard(); return; }
+      confirmRemoveCard(card, removeCard);
     });
     menuWrap.appendChild(menuBtn); menuWrap.appendChild(menu);
     bar.appendChild(pin); bar.appendChild(del); bar.appendChild(menuWrap);
