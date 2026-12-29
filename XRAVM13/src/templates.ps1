@@ -690,6 +690,30 @@ font-size:12.5px;text-align:left;cursor:pointer;white-space:nowrap}
 .card-footer .urlbox{flex-basis:calc(100% - 118px)}
 .card .board-bar.card-actions{margin-left:auto}}
 
+
+/* modal de confirmação para apagar card */
+.confirm-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+padding:18px;background:rgba(2,10,7,.72);backdrop-filter:blur(3px)}
+.confirm-overlay[hidden]{display:none}
+.confirm-box{width:min(420px,100%);padding:22px;border-radius:16px;background:#071d14;
+border:1px solid rgba(255,107,107,.45);box-shadow:0 24px 60px rgba(0,0,0,.65);
+animation:confirmIn .16s ease}
+@keyframes confirmIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.confirm-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+color:#ff8f8f;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.45)}
+.confirm-box h3{margin:14px 0 6px;font-size:17px;color:#eafff3}
+.confirm-box p{margin:0;color:#b9d9c7;font-size:13.5px;line-height:1.55}
+.confirm-target{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#03130d;
+border:1px solid rgba(69,190,108,.25);font-size:12.5px;color:#9ff2cf;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.confirm-actions{display:flex;gap:10px;margin-top:18px}
+.confirm-actions button{flex:1;min-height:44px;border-radius:10px;font:inherit;
+font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
+.confirm-cancel{color:#d9f7e7;background:transparent;border:1px solid var(--line2)}
+.confirm-cancel:hover{background:rgba(255,255,255,.06)}
+.confirm-delete{color:#2a0a0a;background:#ff6b6b;border:1px solid #ff6b6b}
+.confirm-delete:hover{background:#ff8585;transform:translateY(-1px)}
+
 /* barra de pesquisa em destaque, linha própria no topo da toolbar */
 .search{order:-1;flex:1 1 100%;padding:12px 16px;font-size:15px;min-height:48px}
 .shown{margin-left:auto}
@@ -1119,6 +1143,41 @@ __GLYPHS__
   document.addEventListener("click", function () {
     document.querySelectorAll(".card-menu").forEach(function (m) { m.hidden = true; });
   });
+  var confirmOverlay = document.createElement("div");
+  confirmOverlay.className = "confirm-overlay"; confirmOverlay.hidden = true;
+  confirmOverlay.setAttribute("role", "alertdialog"); confirmOverlay.setAttribute("aria-modal", "true");
+  confirmOverlay.innerHTML =
+    '<div class="confirm-box">' +
+    '<span class="confirm-ico">' + trashSvg + "</span>" +
+    "<h3>Apagar este card?</h3>" +
+    "<p>O card sai de todos os relatórios e do quadro investigativo. Os dados do scan continuam nos arquivos JSON, CSV e de auditoria.</p>" +
+    '<div class="confirm-target"></div>' +
+    '<div class="confirm-actions">' +
+    '<button type="button" class="confirm-cancel">Cancelar</button>' +
+    '<button type="button" class="confirm-delete">Sim, apagar card</button>' +
+    "</div></div>";
+  document.body.appendChild(confirmOverlay);
+  var confirmTarget = confirmOverlay.querySelector(".confirm-target");
+  var confirmCancel = confirmOverlay.querySelector(".confirm-cancel");
+  var confirmDelete = confirmOverlay.querySelector(".confirm-delete");
+  var confirmAction = null;
+  function closeConfirm() { confirmOverlay.hidden = true; confirmAction = null; }
+  confirmCancel.addEventListener("click", closeConfirm);
+  confirmDelete.addEventListener("click", function () {
+    var action = confirmAction; closeConfirm(); if (action) { action(); }
+  });
+  confirmOverlay.addEventListener("click", function (event) {
+    if (event.target === confirmOverlay) { closeConfirm(); }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !confirmOverlay.hidden) { closeConfirm(); }
+  });
+  function confirmRemoveCard(card, action) {
+    confirmTarget.textContent = (card.getAttribute("data-site") || "Card") +
+      " · @" + (card.getAttribute("data-username") || "");
+    confirmTarget.title = card.getAttribute("data-url") || "";
+    confirmAction = action; confirmOverlay.hidden = false; confirmCancel.focus();
+  }
   cards.forEach(function (card, i) {
     var id = card.getAttribute("data-card-id") || card.getAttribute("data-search") || String(i);
     if (!state[id] && state[card.getAttribute("data-search")]) { state[id] = state[card.getAttribute("data-search")]; }
@@ -1170,8 +1229,10 @@ __GLYPHS__
       save(); label(); if (window.__invPinChanged) { window.__invPinChanged(card); } apply();
     });
     del.addEventListener("click", function () {
-      card.classList.add("removed"); card.classList.remove("pinned");
-      state[id] = "removed"; save(); if (window.__invRemoved) { window.__invRemoved(card); } apply();
+      confirmRemoveCard(card, function () {
+        card.classList.add("removed"); card.classList.remove("pinned");
+        state[id] = "removed"; save(); if (window.__invRemoved) { window.__invRemoved(card); } apply();
+      });
     });
     menuWrap.appendChild(menuBtn); menuWrap.appendChild(menu);
     bar.appendChild(pin); bar.appendChild(del); bar.appendChild(menuWrap);
