@@ -714,6 +714,22 @@ font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,transfo
 .confirm-delete{color:#2a0a0a;background:#ff6b6b;border:1px solid #ff6b6b}
 .confirm-delete:hover{background:#ff8585;transform:translateY(-1px)}
 
+
+/* footer nunca empurra os ícones para fora, mesmo com URL longa */
+".card{min-width:0;max-width:100%}
+.grid>*{min-width:0}
+.card-hero,.card-body,.card-footer{width:100%;max-width:100%;min-width:0}
+.card-body,.card-footer{overflow:hidden}
+.cardstats{width:100%}
+.cardstats>div{min-width:0;overflow:hidden}
+.card-hero .badge{flex:none}
+.card-footer .urlrow{min-width:0;max-width:100%}
+.card-footer .urlbox{flex:1 1 0;min-width:0;overflow:hidden}
+.card-footer .copy-btn{flex:none;white-space:nowrap}
+.card .board-bar.card-actions{flex:none}
+@media(max-width:1100px){.card-footer .copy-btn span{display:none}
+.card-footer .copy-btn{padding:0 11px}}
+
 /* barra de pesquisa em destaque, linha própria no topo da toolbar */
 .search{order:-1;flex:1 1 100%;padding:12px 16px;font-size:15px;min-height:48px}
 .shown{margin-left:auto}
@@ -911,7 +927,7 @@ __GLYPHS__
                 <circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="8"/>
                 <circle class="value" cx="52" cy="52" r="46" fill="none" stroke-width="8" style="--off:__RING_OFF__"/>
               </svg>
-              <div class="ring-num"><b>__HITS__</b><span>achados</span></div>
+              <div class="ring-num"><b data-hits>__HITS__</b><span>achados</span></div>
             </div>
             <span class="side-label">Encontrados + Possíveis<br>de __SITES__ sites</span>
           </aside>
@@ -926,12 +942,12 @@ __GLYPHS__
   <p class="warn"><strong>⚠︎ Match não prova identidade.</strong> Contas com o mesmo username podem ser de pessoas diferentes. Corrobore nome, foto, bio, links cruzados e histórico antes de concluir.</p>
 
   <div class="toolbar">
+    <button class="filter" data-filter="all">Todos</button>
     <button class="filter on" data-filter="achados">Achados</button>
     <button class="filter" data-filter="found">Encontrados</button>
     <button class="filter" data-filter="possible">Possíveis</button>
     <button class="filter" data-filter="blocked">Bloqueados</button>
     <button class="filter" data-filter="avatar">Com avatar</button>
-    <button class="filter" data-filter="all">Relevantes</button>
     <button class="filter" data-filter="quadro">Quadro investigativo</button>
     <button class="filter" id="boardPdf" style="display:none">PDF do quadro</button>
     <button class="filter" id="boardExport" style="display:none">Exportar quadro</button>
@@ -1035,6 +1051,46 @@ __GLYPHS__
   function foldText(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
+  function updateCounts() {
+    var active = cards.filter(function (c) { return !c.classList.contains("removed"); });
+    document.querySelectorAll(".filter[data-filter]").forEach(function (btn) {
+      var f = btn.getAttribute("data-filter");
+      var cnt = btn.querySelector(".cnt"); if (!cnt) { return; }
+      var n = active.filter(function (c) {
+        var st = c.getAttribute("data-status");
+        return f === "all" || (f === "achados" && (st === "found" || st === "possible")) ||
+          (f === "avatar" && c.getAttribute("data-avatar") === "1") || f === st ||
+          (f === "quadro" && c.classList.contains("pinned"));
+      }).length;
+      cnt.textContent = String(n).padStart(2, "0");
+    });
+    var removedByStatus = {};
+    cards.forEach(function (c) {
+      if (c.classList.contains("removed")) {
+        var st = c.getAttribute("data-status");
+        removedByStatus[st] = (removedByStatus[st] || 0) + 1;
+      }
+    });
+    document.querySelectorAll("[data-stat]").forEach(function (el) {
+      var base = Number(el.getAttribute("data-base") || 0);
+      var removed = removedByStatus[el.getAttribute("data-stat")] || 0;
+      var b = el.querySelector("b"); if (b) { b.textContent = String(Math.max(0, base - removed)); }
+    });
+    var hitsBase = 0;
+    document.querySelectorAll("[data-stat='found'],[data-stat='possible']").forEach(function (el) {
+      hitsBase += Number(el.getAttribute("data-base") || 0);
+    });
+    var hits = Math.max(0, hitsBase - (removedByStatus.found || 0) - (removedByStatus.possible || 0));
+    document.querySelectorAll("[data-hits]").forEach(function (el) { el.textContent = String(hits); });
+    var ringValue = document.querySelector(".ring .value");
+    var sitesEl = document.querySelector(".side-label");
+    if (ringValue && sitesEl) {
+      var sites = Number((sitesEl.textContent.match(/de\s+([\d.]+)\s+sites/) || [])[1] || 0);
+      if (sites > 0) {
+        ringValue.style.setProperty("--off", String(Math.round(289 * (1 - Math.min(1, hits / sites)) * 10) / 10));
+      }
+    }
+  }
   function apply() {
     var terms = foldText(search.value).split(/\s+/).filter(Boolean);
     var count = 0;
@@ -1055,6 +1111,7 @@ __GLYPHS__
     document.getElementById("boardPdf").style.display = current === "quadro" ? "" : "none";
     document.getElementById("boardExport").style.display = current === "quadro" ? "" : "none";
     shown.textContent = current === "quadro" ? count + " no quadro" : count + " resultado(s)";
+    updateCounts();
     document.getElementById("empty").style.display = count ? "none" : "block";
     if (window.__invSync) { window.__invSync(current); }
   }

@@ -465,10 +465,10 @@ function Write-Reports {
             $dorkHtml = "<section><h2>DORKS DE PIVOT</h2><ul class='dorks'>$items</ul></section>"
         }
         $stats = @(
-            "<div class='stat'><b>$($Meta.counts.Found)</b><span>Found</span></div>"
-            "<div class='stat possible'><b>$($Meta.counts.Possible)</b><span>Possible</span></div>"
-            "<div class='stat blocked'><b>$($Meta.counts.Blocked)</b><span>Blocked</span></div>"
-            "<div class='stat'><b>$($Meta.counts.Inconclusive)</b><span>Inconclusive</span></div>"
+            "<div class='stat' data-stat='found' data-base='$($Meta.counts.Found)'><b>$($Meta.counts.Found)</b><span>Found</span></div>"
+            "<div class='stat possible' data-stat='possible' data-base='$($Meta.counts.Possible)'><b>$($Meta.counts.Possible)</b><span>Possible</span></div>"
+            "<div class='stat blocked' data-stat='blocked' data-base='$($Meta.counts.Blocked)'><b>$($Meta.counts.Blocked)</b><span>Blocked</span></div>"
+            "<div class='stat' data-stat='inconclusive' data-base='$($Meta.counts.Inconclusive)'><b>$($Meta.counts.Inconclusive)</b><span>Inconclusive</span></div>"
             "<div class='stat'><b>$($Meta.counts.NotFound)</b><span>NotFound</span></div>"
             "<div class='stat'><b>$($Meta.sitesChecked)</b><span>Sites</span></div>"
         ) -join ''
@@ -478,7 +478,7 @@ function Write-Reports {
             "<span class='chip'>$(& $icon 'user') @$(ConvertTo-HtmlSafe ($Meta.usernames -join ', @'))</span>"
             "<span class='chip'>$(& $icon 'radar') scan $(ConvertTo-HtmlSafe ([string]$Meta.parameters.scan))</span>"
             "<span class='chip'>$(& $icon 'globe') $($Meta.sitesChecked) sites</span>"
-            "<span class='chip'>$(& $icon 'check') $hits achados</span>"
+            "<span class='chip'>$(& $icon 'check') <span data-hits>$hits</span> achados</span>"
             "<span class='chip amber'>$(& $icon 'shield') fontes públicas, sem login</span>"
         ) -join ''
         $tiles = @(
