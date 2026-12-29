@@ -840,7 +840,7 @@ __GLYPHS__
     </div>
     <div class="inv-foot">
       <span><b>Arrastar</b> card ou fundo · <b>Ctrl+roda/pinça</b> zoom · <b>Shift+clique</b> seleção múltipla · <b>Shift+arrastar</b> no fundo seleciona área</span>
-      <span><b>2 cliques</b> edita nota/nó/zona · <b>Del</b> exclui seleção · <b>Ctrl+Z</b> desfaz · <b>Ctrl+D</b> duplica</span>
+      <span><b>2 cliques</b> edita nota/nó/zona · <b>Del</b> remove seleção do quadro · <b>Shift+Del</b> remove card de todas as abas · <b>Ctrl+Z</b> desfaz · <b>Ctrl+D</b> duplica</span>
       <span>JSON exportado abre também no <b>INV·BOARD</b> (ravenastar.com/inv)</span>
     </div>
   </section>
@@ -1128,6 +1128,37 @@ __GLYPHS__
     });
     save();
     invUpdateCount();
+  }
+  function invDeleteSelected(everywhere) {
+    if (invSelLink) {
+      B.links = B.links.filter(function (l) { return l.id !== invSelLink; });
+      invSelLink = null;
+      invTrack(); invSave(); invRender(); invToast("Conexão excluída");
+      return;
+    }
+    var items = B.items.filter(function (i) { return invSel.has(i.id); });
+    if (!items.length) { return; }
+    var cardItems = items.filter(function (i) { return i.type === "card"; });
+    items.slice().forEach(function (i) { invRemoveItem(i.id, true); });
+    if (everywhere && cardItems.length) {
+      cardItems.forEach(function (one) {
+        var card = cards.find(function (c, i) { return invCardId(c, i) === one.cardId; });
+        if (card) {
+          card.classList.add("removed"); card.classList.remove("pinned");
+          state[one.cardId] = "removed";
+          if (card._pinLabel) { card._pinLabel(); }
+        }
+      });
+      save(); apply();
+    } else {
+      invSyncPinnedFromBoard();
+    }
+    invSel.clear();
+    invTrack(); invSave(); invRender();
+    invToast(everywhere && cardItems.length
+      ? "Card removido de todas as abas"
+      : items.length > 1 ? items.length + " itens removidos do quadro"
+      : cardItems.length ? "Card removido do quadro" : "Item excluído");
   }
   function invUpdateCount() {
     var n = cards.filter(function (c) { return c.classList.contains("pinned") && !c.classList.contains("removed"); }).length;
@@ -2107,16 +2138,7 @@ __GLYPHS__
     }
     else if ((e.key === "Delete" || e.key === "Backspace") && (invSel.size || invSelLink)) {
       e.preventDefault();
-      if (invSelLink) {
-        B.links = B.links.filter(function (l) { return l.id !== invSelLink; });
-        invSelLink = null;
-      } else {
-        B.items.filter(function (i) { return invSel.has(i.id) && i.type !== "card"; })
-          .forEach(function (i) { invRemoveItem(i.id, true); });
-        var kept = B.items.filter(function (i) { return invSel.has(i.id) && i.type === "card"; });
-        if (kept.length) { invToast("Card do scan sai pelo botão Remover do quadro"); }
-      }
-      invTrack(); invSave(); invRender();
+      invDeleteSelected(e.shiftKey);
     }
     else if (e.key === "Escape") {
       invSel.clear(); invSelLink = null; invSetTool("select"); invRender();
