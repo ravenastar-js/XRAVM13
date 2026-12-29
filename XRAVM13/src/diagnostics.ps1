@@ -221,6 +221,9 @@ function Invoke-Bootstrap {
             $script:DbCacheSize = $dbFile.Length; $script:DbCacheCount = $count
             & $addCheck 'Base' ($count -gt 0) "xravm13.json · $count sites"
         } catch { & $addCheck 'Base' $false "JSON inválido: $($_.Exception.Message)" }
+    } elseif ((Test-Path -LiteralPath (Join-Path $script:DatabasesDir 'rapido.json')) -and
+        (Test-Path -LiteralPath (Join-Path $script:DatabasesDir 'medio.json'))) {
+        & $addCheck 'Base' $true 'instalação leve: Fast + Caçada (base completa M13 não baixada)'
     } else {
         & $addCheck 'Base' $false "xravm13.json não encontrada em $dbPath"
     }
@@ -232,6 +235,7 @@ function Invoke-Bootstrap {
         foreach ($name in @('xravm13.json', 'rapido.json', 'medio.json')) {
             $entry = Get-Prop $manifest.files $name $null
             $filePath = Join-Path $script:DatabasesDir $name
+            if ($name -eq 'xravm13.json' -and -not (Test-Path -LiteralPath $filePath)) { continue }
             if (-not $entry -or -not (Test-Path -LiteralPath $filePath) -or
                 (Get-FileSha256 $filePath) -ne [string]$entry.sha256) {
                 $manifestOk = $false; $manifestDetail = "$name diverge do manifesto"

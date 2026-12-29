@@ -334,6 +334,9 @@ function Read-UnifiedDatabase {
             $path = Get-DefaultDatabasePath
         }
     }
+    if (-not (Test-Path -LiteralPath $path)) {
+        throw 'Base completa (M13) não baixada nesta instalação leve. Rode git sparse-checkout disable na pasta XRAVM13 para baixar tudo, ou use -Scan Fast/Caçada.'
+    }
     $db = Read-DatabaseFile $path 'Auto'
     $db.Manifest = $manifest
     if ($Sources -and $Sources.Count -gt 0) {
