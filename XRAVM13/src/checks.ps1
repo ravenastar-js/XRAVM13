@@ -125,8 +125,9 @@ function Invoke-JobList {
                             $retryAfter = [int](Get-Prop $r 'retryAfterSeconds' 0)
                             if ($retryAfter -le 60) {
                                 $delay = if ($retryAfter -gt 0) { [double]$retryAfter } else {
+                                    $baseDelay = if ($r.status -eq 'Blocked') { 4.0 } else { 1.5 }
                                     [Math]::Min(30.0,
-                                        1.5 * [Math]::Pow(2, $item.Job.Attempt - 1) +
+                                        $baseDelay * [Math]::Pow(2, $item.Job.Attempt - 1) +
                                         $random.NextDouble() * 0.5)
                                 }
                                 $item.Job.Attempt++

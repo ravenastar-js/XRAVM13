@@ -6,7 +6,7 @@
 <#
 .SYNOPSIS
   ✦ WorkerCode — verificação pública de um site, com evidência e confiança.
-  Sem login, cookies, credenciais ou bypass. Bloqueio é inconclusivo.
+  Sem login, cookies ou credenciais. Bloqueio firme é inconclusivo.
 #>
 $script:WorkerCode = @'
 param(
@@ -31,6 +31,13 @@ function Clean-Text([string]$t) {
     $t = ($t -replace '\s+', ' ').Trim()
     if ($t.Length -gt 300) { $t = $t.Substring(0, 300) }
     return $t
+}
+function Normalize-ForMatch([string]$t) {
+    if (-not $t) { return '' }
+    $decomposed = $t.Normalize([Text.NormalizationForm]::FormD)
+    $withoutMarks = $decomposed -replace '\p{Mn}', ''
+    $lower = $withoutMarks.ToLowerInvariant()
+    return (($lower -replace '[^a-z0-9]+', ' ') -replace '\s+', ' ').Trim()
 }
 function Test-PublicUrl([string]$Url) {
     $candidate = $Url.Replace('{username}', 'xravm13test')
@@ -223,17 +230,47 @@ if ($MockJson) {
             }
             $request = New-Object System.Net.Http.HttpRequestMessage(
                 (New-Object System.Net.Http.HttpMethod($methodName)), $currentUrl)
+            if ($request.PSObject.Properties['VersionPolicy']) {
+                try {
+                    $request.Version = [Version]'2.0'
+                    $request.VersionPolicy = [Enum]::Parse(
+                        $request.VersionPolicy.GetType(), 'RequestVersionOrLower')
+                } catch {}
+            }
             $response = $null
             try {
                 [void]$request.Headers.TryAddWithoutValidation('User-Agent', $UserAgent)
                 [void]$request.Headers.TryAddWithoutValidation('Accept',
-                    'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.5')
+                    'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8')
                 [void]$request.Headers.TryAddWithoutValidation('Accept-Language',
-                    'pt-BR,pt;q=0.9,en;q=0.7')
+                    'pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7')
                 if ($BrowserHeaders) {
                     [void]$request.Headers.TryAddWithoutValidation('Sec-Fetch-Dest', 'document')
                     [void]$request.Headers.TryAddWithoutValidation('Sec-Fetch-Mode', 'navigate')
+                    [void]$request.Headers.TryAddWithoutValidation('Sec-Fetch-Site',
+                        $(if ($hop -gt 0 -or $Attempt -gt 1) { 'same-origin' } else { 'none' }))
+                    if ($methodName -eq 'GET') {
+                        [void]$request.Headers.TryAddWithoutValidation('Sec-Fetch-User', '?1')
+                    }
                     [void]$request.Headers.TryAddWithoutValidation('Upgrade-Insecure-Requests', '1')
+                    if ($UserAgent -match 'Chrome/(\d+)') {
+                        $chromeMajor = $Matches[1]
+                        [void]$request.Headers.TryAddWithoutValidation('Sec-CH-UA',
+                            "`"Chromium`";v=`"$chromeMajor`", `"Google Chrome`";v=`"$chromeMajor`", `"Not_A Brand`";v=`"24`"")
+                        [void]$request.Headers.TryAddWithoutValidation('Sec-CH-UA-Mobile', '?0')
+                        $platform = if ($UserAgent -match 'Windows') { 'Windows' }
+                            elseif ($UserAgent -match 'Android') { 'Android' }
+                            elseif ($UserAgent -match 'Macintosh') { 'macOS' }
+                            else { 'Linux' }
+                        [void]$request.Headers.TryAddWithoutValidation('Sec-CH-UA-Platform',
+                            "`"$platform`"")
+                    }
+                    # Segunda tentativa após 403 leve: navegação a partir da
+                    # página inicial pública do próprio site, sem cookies.
+                    if ($Attempt -gt 1 -and $methodName -eq 'GET') {
+                        $origin = '{0}://{1}/' -f $currentCheck.Uri.Scheme, $currentCheck.Uri.Authority
+                        [void]$request.Headers.TryAddWithoutValidation('Referer', $origin)
+                    }
                 }
                 $headers = Get-P $site 'headers' $null
                 if ($headers) {
@@ -394,10 +431,32 @@ $presence = @((Get-P $site 'presence' @()) | Where-Object { $_ })
 $absence = @((Get-P $site 'absence' @()) | Where-Object { $_ })
 $bodyLower = $body.ToLowerInvariant()
 $userLower = $checkUser.ToLowerInvariant()
-$presenceHit = $false; $absenceHit = $false
+$presenceHit = $false; $presenceSpecificHit = $false; $absenceHit = $false
+$presenceGenericHit = $false; $presenceSubstantiveHit = $false
+$genericPresenceTerms = @('simple machines', 'powered by', 'phpbb', 'xenforo',
+    'vbulletin', 'mybb', 'discourse', 'wordpress', 'copyright',
+    'all rights reserved', 'forum software', 'community forum')
+$normalizedSiteName = Normalize-ForMatch ([string]$site.name)
 foreach ($p in $presence) {
     $needle = ([string]$p).Replace('{username}', $checkUser)
-    if ($needle -and $bodyLower.Contains($needle.ToLowerInvariant())) { $presenceHit = $true }
+    if ($needle -and $bodyLower.Contains($needle.ToLowerInvariant())) {
+        $presenceHit = $true
+        if (([string]$p).Contains('{username}') -or
+            $needle.ToLowerInvariant().Contains($userLower)) {
+            $presenceSpecificHit = $true
+        }
+        $normalizedNeedle = Normalize-ForMatch $needle
+        $isGenericPresence = $normalizedNeedle -eq $normalizedSiteName
+        if (-not $isGenericPresence) {
+            foreach ($term in $genericPresenceTerms) {
+                if ($normalizedNeedle.Contains($term)) {
+                    $isGenericPresence = $true; break
+                }
+            }
+        }
+        if ($isGenericPresence) { $presenceGenericHit = $true }
+        else { $presenceSubstantiveHit = $true }
+    }
 }
 foreach ($a in $absence) {
     $needle = ([string]$a).Replace('{username}', $checkUser)
@@ -457,41 +516,83 @@ if ($result.canonical) {
     } catch {}
 }
 $userEvidence = $presenceHit -or $titleEvidence -or $canonicalEvidence -or $descriptionEvidence
+# Evidência específica é a que liga a página ao username. Marcador genérico
+# da plataforma (ex.: "Simple Machines" no rodapé) não salva página de erro.
+$specificEvidence = $presenceSpecificHit -or $titleEvidence -or
+    $canonicalEvidence -or $descriptionEvidence
 
+# Filtro anti-vazio: termos normalizados (sem acento/pontuação) de ausência
+# e de página de erro. Perfil inexistente não deve ser informado como achado.
+$normalizedBody = Normalize-ForMatch $body
+$normalizedTitle = Normalize-ForMatch $result.title
 $genericStrong = @('user does not exist', 'username does not exist', 'no such user',
     'user not found', 'profile not found', 'account does not exist',
-    'this user does not exist', 'usuário não encontrado', 'usuario nao encontrado',
-    'perfil não encontrado', 'conta não encontrada', 'não existe uma conta',
-    'usuario no encontrado', 'utilisateur introuvable', 'benutzer nicht gefunden',
-    'procurando alguém', 'looking for someone', 'a pessoa que você está procurando',
-    'the person you are looking for', 'usuário inexistente', 'perfil inexistente',
-    'conta inexistente', 'esta página não está disponível',
-    'пользователь не найден', 'такой страницы нет')
-$genericWeak = @('page not found', '404 not found', 'this page does not exist',
-    'this page is not available', 'content not found', 'nothing found',
-    'nenhum resultado', 'sem resultados', 'página não existe', 'page does not exist')
-$genericAbsenceHit = $false
+    'this user does not exist', 'member does not exist', 'member not found',
+    'requested member could not be found', 'requested user does not exist',
+    'requested user could not be found', 'user profile not found',
+    'profile could not be found', 'account not found', 'no user found',
+    'no profile found', 'unknown user', 'invalid user',
+    'the user whose profile you are trying to view does not exist',
+    'usuario nao encontrado', 'perfil nao encontrado', 'conta nao encontrada',
+    'nao existe uma conta', 'usuario inexistente', 'perfil inexistente',
+    'conta inexistente', 'esse usuario nao existe', 'este perfil nao existe',
+    'perfil nao existe', 'conta nao existe', 'usuario nao existe',
+    'nao encontramos esse usuario', 'nao encontramos esse perfil',
+    'nao foi possivel encontrar o perfil', 'nao foi possivel encontrar o usuario',
+    'usuario no encontrado', 'perfil no encontrado', 'utilisateur introuvable',
+    'benutzer nicht gefunden', 'procurando alguem', 'looking for someone',
+    'a pessoa que voce esta procurando', 'the person you are looking for',
+    'esta pagina nao esta disponivel')
+$genericError = @('an error has occurred', 'error has occurred',
+    'ocorreu um erro', 'ha ocurrido un error', 'something went wrong',
+    'algo deu errado', 'an unexpected error occurred', 'unexpected error',
+    'erro inesperado', 'page not found', 'pagina nao encontrada',
+    '404 not found', 'error 404', 'http 404', 'this page does not exist',
+    'page does not exist', 'pagina nao existe', 'this page is not available',
+    'page not available', 'pagina nao disponivel', 'content not found',
+    'content unavailable', 'this content is not available',
+    'conteudo nao disponivel', 'nothing found', 'nenhum resultado',
+    'sem resultados', 'the page you requested does not exist',
+    'the requested page could not be found')
+$genericStrongHit = $false; $genericErrorHit = $false; $genericTerm = ''
 foreach ($needle in $genericStrong) {
-    if ($bodyLower.Contains($needle)) { $genericAbsenceHit = $true; break }
+    if ($normalizedBody.Contains($needle)) {
+        $genericStrongHit = $true; $genericTerm = $needle; break
+    }
 }
-if (-not $genericAbsenceHit -and -not $userEvidence) {
-    $titleLower = $result.title.ToLowerInvariant()
-    foreach ($needle in $genericWeak) {
-        if ($titleLower.Contains($needle) -or
-            ($body.Length -lt 30000 -and $bodyLower.Contains($needle))) {
-            $genericAbsenceHit = $true; break
+if (-not $genericStrongHit -and
+    ($bodyLower.Contains('пользователь не найден') -or
+     $bodyLower.Contains('такой страницы нет'))) {
+    $genericStrongHit = $true; $genericTerm = 'ausência genérica'
+}
+if (-not $genericStrongHit) {
+    foreach ($needle in $genericError) {
+        if ($normalizedTitle.Contains($needle) -or
+            ($body.Length -lt 30000 -and $normalizedBody.Contains($needle))) {
+            $genericErrorHit = $true; $genericTerm = $needle; break
         }
     }
 }
-if ($genericAbsenceHit -and -not $presenceHit) {
+if (-not $genericStrongHit -and -not $genericErrorHit -and
+    $normalizedTitle -match '^(error|erro|oops|404|not found|nao encontrado)( |$)') {
+    $genericErrorHit = $true; $genericTerm = $normalizedTitle
+}
+$genericAbsenceHit = $genericStrongHit -or $genericErrorHit
+if ($genericAbsenceHit -and -not $specificEvidence) {
     $absenceHit = $true
-    & $addSignal $negative 'filtro anti-vazio: texto genérico de ausência'
-} elseif ($genericAbsenceHit -and $presenceHit) {
-    & $addSignal $caps 'texto genérico de ausência ignorado porque há marcador de existência'
+    & $addSignal $negative "filtro anti-vazio: página de ausência/erro ('$genericTerm')"
+    if ($presenceHit) {
+        & $addSignal $caps 'marcador genérico da plataforma ignorado diante da página de ausência/erro'
+    }
+} elseif ($genericAbsenceHit -and $specificEvidence) {
+    & $addSignal $caps 'texto genérico de ausência/erro ignorado porque há evidência específica do username'
 }
 
 $strongBlocked = @('client challenge', 'checking your browser', 'verify you are human',
     'are you a robot', 'attention required', 'complete the captcha',
+    'just a moment', 'um momento, por favor', 'aguarde um momento',
+    'checking if the site connection is secure',
+    'please wait while we verify', 'verifying you are human',
     'please enable javascript and cookies to continue', 'please log in to continue',
     'sign in to continue', 'login required', 'access to this page has been denied')
 $weakBlocked = @('captcha', 'cloudflare', 'access denied', 'rate limit',
@@ -567,23 +668,38 @@ $isMissingCode = $statusCode -in @(404, 410)
 $isBlockedCode = $statusCode -in @(401, 403, 429, 451)
 $score = 0
 
+# HTTP 403 com evidência pública específica do username, ou com marcador
+# de ausência, não é bloqueio cego: classifica pelo conteúdo recebido.
+$blockedCodeWithContent = $statusCode -eq 403 -and -not $strongBlockedHit -and
+    ($specificEvidence -or $absenceHit)
 if ($statusCode -ge 500 -or $statusCode -in @(408, 425)) {
     $result.status = 'Error'; $result.errorKind = 'http_transient'
     $result.error = "HTTP $statusCode"
     $result.retryable = $true
     & $addSignal $negative "falha transitória do servidor (HTTP $statusCode)"
-} elseif ($isBlockedCode -or $strongBlockedHit -or
+} elseif ((($isBlockedCode -and -not $blockedCodeWithContent) -or $strongBlockedHit -or
     ($weakBlockedHit -and -not $userEvidence -and $statusCode -ne 404 -and
      ($result.title -match '(?i)challenge|captcha|access denied|attention required' -or
-      $body.Length -lt 30000))) {
+      $body.Length -lt 30000)))) {
     $result.status = 'Blocked'; $score = 0
     $result.blockReason = if ($statusCode -eq 429) { 'rate_limit' }
         elseif ($statusCode -eq 401) { 'login_required' }
         elseif ($statusCode -eq 451) { 'legal_or_geo' }
         elseif ($strongBlockedHit) { 'challenge_or_login_wall' }
         else { 'anti_bot_or_access_denied' }
-    $result.retryable = $statusCode -eq 429
-    & $addSignal $negative "bloqueio/login/challenge (HTTP $statusCode; $($result.blockReason)) - sem bypass"
+    # Uma nova tentativa espaçada só para rate limit e 403 leve, sem
+    # CAPTCHA/login: a segunda sondagem usa Referer da página inicial.
+    $result.retryable = $statusCode -eq 429 -or
+        ($statusCode -eq 403 -and -not $strongBlockedHit)
+    & $addSignal $negative "bloqueio/login/challenge (HTTP $statusCode; $($result.blockReason))"
+} elseif ($genericAbsenceHit -and -not $specificEvidence -and
+    ($genericErrorHit -or -not $presenceSubstantiveHit)) {
+    $score = if ($genericStrongHit) { -88 } else { -58 }
+} elseif ($absenceHit -and -not $specificEvidence -and $presenceHit -and
+    -not $presenceSubstantiveHit) {
+    $score = -82
+    & $addSignal $negative 'marcador de ausência presente'
+    & $addSignal $caps 'marcador genérico da plataforma ignorado diante do marcador de ausência'
 } elseif ($presenceHit -and $absenceHit) {
     $score = 45
     & $addSignal $positive 'marcador de existência presente'
@@ -703,7 +819,9 @@ if ($result.status -notin @('Blocked', 'Error')) {
     else { $result.status = 'Inconclusive' }
     $result.confidence = [Math]::Min(100, [Math]::Abs($score))
 }
-if ($bodyError -and $statusCode -ge 500) { $result.retryable = $true }
+if ($bodyError -and $statusCode -notin @(401, 451) -and -not $strongBlockedHit) {
+    $result.retryable = $true
+}
 if ($result.status -in @('Found', 'Possible')) {
     $result.pivotDetails = @($pivotDetails)
     $result.linkedHandles = @($pivotDetails | ForEach-Object { $_.handle } | Sort-Object -Unique)

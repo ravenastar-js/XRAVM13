@@ -9,7 +9,7 @@
     "concurrency": 16,
     "ratePerSecond": 10,
     "timeoutSeconds": 10,
-    "userAgent": "XRAVM13/1.0.0 (OSINT; PowerShell)"
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
   },
   "terminal": {
     "clickableLinks": true,

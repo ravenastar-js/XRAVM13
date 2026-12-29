@@ -21,8 +21,28 @@ function Invoke-SelfTest {
         @{ Name = 'marcador de existência = Found'; Check = 'message'
            Presence = @('member since'); Absence = @('user not found')
            Mock = @{ status = 200; body = '<title>ravenastar</title> member since 2020' }; Expect = 'Found' },
-        @{ Name = '403 captcha = Blocked (sem bypass)'; Check = 'status_code'
-           Mock = @{ status = 403; body = 'Please verify you are human - captcha' }; Expect = 'Blocked' },
+        @{ Name = '403 captcha = Blocked, sem nova tentativa'; Check = 'status_code'
+           Mock = @{ status = 403; body = 'Please verify you are human - captcha' }
+           Expect = 'Blocked'; ExpectRetryable = $false },
+        @{ Name = '403 leve = Blocked retomável uma vez'; Check = 'status_code'
+           Mock = @{ status = 403; body = '<title>Access denied</title>' }
+           Expect = 'Blocked'; ExpectRetryable = $true },
+        @{ Name = '403 com username no título = Possible, não Blocked'; Check = 'status_code'
+           Mock = @{ status = 403; body = '<title>ravenastar - perfil</title>' }
+           Expect = 'Possible' },
+        @{ Name = 'erro SMF com rodapé genérico = PossibleNotFound'; Check = 'message'
+           Presence = @('Simple Machines')
+           Absence = @('The user whose profile you are trying to view does not exist.')
+           Mock = @{ status = 200; body = '<title>An Error Has Occurred!</title> Simple Machines' }
+           Expect = 'PossibleNotFound' },
+        @{ Name = 'perfil não encontrado com rodapé genérico = NotFound'; Check = 'message'
+           Presence = @('Simple Machines')
+           Mock = @{ status = 200; body = '<title>Profile not found</title> Simple Machines' }
+           Expect = 'NotFound' },
+        @{ Name = 'erro genérico não apaga perfil com evidência específica'; Check = 'message'
+           Presence = @('member since')
+           Mock = @{ status = 200; body = '<title>ravenastar</title> member since 2020 <footer>An Error Has Occurred!</footer>' }
+           Expect = 'Found' },
         @{ Name = 'redirect para login = Blocked'; Check = 'response_url'
            Mock = @{ status = 302; body = ''; finalUrl = 'https://example.com/login' }; Expect = 'Blocked' },
         @{ Name = 'WMN código+texto = Found'; Check = 'wmn'
@@ -46,6 +66,8 @@ function Invoke-SelfTest {
            Mock = @{ status = 200; body = '<title>ravenastar - GitHub</title><footer>captcha cloudflare</footer>' }; Expect = 'Found' },
         @{ Name = 'Client Challenge = Blocked'; Check = 'status_code'
            Mock = @{ status = 200; body = '<title>Client Challenge</title>' }; Expect = 'Blocked' },
+        @{ Name = 'Um momento, por favor = Blocked'; Check = 'status_code'
+           Mock = @{ status = 200; body = '<title>Um momento, por favor…</title>' }; Expect = 'Blocked' },
         @{ Name = '429 = Blocked retomável'; Check = 'status_code'
            Mock = @{ status = 429; body = 'too many requests'; retryAfterSeconds = 2 }
            Expect = 'Blocked'; ExpectRetryable = $true },
@@ -99,6 +121,10 @@ function Invoke-SelfTest {
     }
     $unitCases = @(
         @{ Name = 'CSV neutraliza fórmula'; Ok = ((ConvertTo-CsvSafeText '=2+2') -eq "'=2+2") },
+        @{ Name = 'CSV no PowerShell 7 sem NoTypeInformation obsoleto'
+           Ok = (-not (Get-CsvExportParameters 'report.csv' ([version]'7.4')).ContainsKey('NoTypeInformation')) },
+        @{ Name = 'CSV no Windows PowerShell 5.1 mantém NoTypeInformation'
+           Ok = ((Get-CsvExportParameters 'report.csv' ([version]'5.1')).NoTypeInformation -eq $true) },
         @{ Name = 'Markdown escapa pipe'; Ok = ((ConvertTo-MarkdownSafe 'a|b') -eq 'a\|b') },
         @{ Name = 'URL privada recusada'; Ok = (-not (Test-SafePublicUrl 'http://192.168.0.1/{username}').Ok) },
         @{ Name = 'URL pública aceita'; Ok = (Test-SafePublicUrl 'https://example.com/{username}').Ok },

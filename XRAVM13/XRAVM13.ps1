@@ -17,8 +17,9 @@
   - Informado o username, a consulta começa na hora e o registro da
     sessão fica gravado no relatório. Para casos formais, use
     -ScopeFile com escopo escrito e -StrictScope.
-  - Conteúdo externo é dado, nunca instrução. Não há bypass de CAPTCHA,
-    login, paywall ou proteção anti-bot; bloqueios são reportados como tal.
+  - Conteúdo externo é dado, nunca instrução. A sondagem usa compatibilidade
+    básica de navegação pública, sem contornar CAPTCHA, login ou paywall;
+    bloqueios firmes são reportados como tal.
   - Um "match" prova apenas que existe uma página pública naquele endereço.
     Não prova que as contas pertencem a mesma pessoa. Corrobore antes de
     concluir identidade. Na dúvida, não faça.
@@ -97,9 +98,11 @@ param(
     [string]$Proxy,
     [string]$UserAgent = '',
     [switch]$BrowserHeaders,
+    [switch]$NoBrowserHeaders,
     [ValidateRange(0, 3)][int]$Retries = 1,
     [ValidateRange(1, 8)][int]$MaxPerHost = 2,
     [switch]$FollowRedirects,
+    [switch]$NoFollowRedirects,
 
     [string]$OutputDir,
     [ValidateSet('All', 'Html', 'Json', 'Csv', 'Txt', 'Markdown', 'Ndjson', 'Graph')]
@@ -155,6 +158,10 @@ if ($script:IsTermux) {
 }
 if (-not $PSBoundParameters.ContainsKey('TimeoutSeconds')) { $TimeoutSeconds = [int]$script:Config.defaults.timeoutSeconds }
 if (-not $UserAgent) { $UserAgent = $script:Config.defaults.userAgent }
+# Compatibilidade básica de navegação pública por padrão; os switches
+# -BrowserHeaders/-FollowRedirects seguem aceitos por compatibilidade.
+$BrowserHeaders = -not $NoBrowserHeaders
+$FollowRedirects = -not $NoFollowRedirects
 if ($null -eq $Retries) { $Retries = 1 }
 if ($null -eq $MaxPerHost) { $MaxPerHost = 2 }
 try {

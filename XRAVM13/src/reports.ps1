@@ -214,6 +214,20 @@ function Write-ReportManifest {
 
 <#
 .SYNOPSIS
+  ▤ Get-CsvExportParameters — Parâmetros do Export-Csv por versão.
+  No PowerShell 7, -NoTypeInformation é obsoleto e gera aviso; no
+  Windows PowerShell 5.1, ele ainda é necessário para não gravar a
+  linha de tipo no CSV.
+#>
+function Get-CsvExportParameters {
+    param([string]$Path, [version]$Version = $PSVersionTable.PSVersion)
+    $parameters = @{ LiteralPath = $Path; Encoding = 'UTF8' }
+    if ($Version.Major -lt 6) { $parameters.NoTypeInformation = $true }
+    return $parameters
+}
+
+<#
+.SYNOPSIS
   ▤ Write-Reports — HTML, JSON, NDJSON, CSV, TXT, Markdown e grafo.
   O report.html mantém o modelo e os cards originais do projeto.
 #>
@@ -317,7 +331,8 @@ function Write-Reports {
                 checkedAt = $_.checkedAt; source = ConvertTo-CsvSafeText $_.source
             }
         })
-        $rows | Export-Csv -LiteralPath $path -Encoding UTF8 -NoTypeInformation
+        $csvParameters = Get-CsvExportParameters $path
+        $rows | Export-Csv @csvParameters
         $written += $path
     }
     if ($formats -contains 'Txt') {
@@ -386,7 +401,9 @@ function Write-Reports {
         $path = Join-Path $OutDir 'report.html'
         $rows = New-Object Text.StringBuilder
         $cardIndex = 0
-        foreach ($r in $sorted) {
+        # Perfil inexistente não vira card: NotFound/PossibleNotFound ficam
+        # só na contagem do resumo e nos arquivos de auditoria.
+        foreach ($r in $relevant) {
             $cls = $r.status.ToLowerInvariant()
             $safeUrl = Get-SafeReportUrl $r.url
             $img = ''
@@ -508,7 +525,7 @@ function Show-Summary {
     Write-C "  $(Get-Symbol 'ui' 'summary') RESUMO" 'DarkGreen'
     Write-C ("  $(Get-Symbol 'status' 'found') Found ............ {0}" -f (& $count 'Found')) 'Green'
     Write-C ("  $(Get-Symbol 'status' 'possible') Possible ......... {0}" -f (& $count 'Possible')) 'Yellow'
-    Write-C ("  $(Get-Symbol 'status' 'blocked') Blocked .......... {0}  (login/captcha/anti-bot, sem bypass)" -f (& $count 'Blocked')) 'Magenta'
+    Write-C ("  $(Get-Symbol 'status' 'blocked') Blocked .......... {0}  (login/captcha/anti-bot firme)" -f (& $count 'Blocked')) 'Magenta'
     Write-C ("  $(Get-Symbol 'status' 'inconclusive') Inconclusive ..... {0}" -f (& $count 'Inconclusive')) 'DarkYellow'
     Write-C ("  $(Get-Symbol 'status' 'notFound') NotFound ......... {0}" -f (& $count 'NotFound')) 'DarkGray'
     if ((& $count 'PossibleNotFound') -gt 0) {

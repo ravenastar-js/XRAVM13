@@ -757,7 +757,7 @@ __GLYPHS__
     <button class="filter" data-filter="possible">Possíveis</button>
     <button class="filter" data-filter="blocked">Bloqueados</button>
     <button class="filter" data-filter="avatar">Com avatar</button>
-    <button class="filter" data-filter="all">Todos</button>
+    <button class="filter" data-filter="all">Relevantes</button>
     <button class="filter" data-filter="quadro">Quadro investigativo</button>
     <button class="filter" id="boardPdf" style="display:none">PDF do quadro</button>
     <button class="filter" id="boardExport" style="display:none">Exportar quadro</button>
@@ -2387,7 +2387,7 @@ function renderRows(filter) {
     <button data-filter="found" onclick="renderRows('found')">Encontrados</button>
     <button data-filter="possible" onclick="renderRows('possible')">Possíveis</button>
     <button data-filter="blocked" onclick="renderRows('blocked')">Bloqueados</button>
-    <button data-filter="all" onclick="renderRows('all')">Todos</button>
+    <button data-filter="all" onclick="renderRows('all')">Relevantes</button>
   </div>
   <div id="rows"></div>
   <h2>&gt; PIVOTS</h2>
