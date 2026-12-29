@@ -42,6 +42,10 @@ function Invoke-SelfTest {
         @{ Name = 'soft-404 SPA com frase visível de 404 = PossibleNotFound'; Check = 'status_code'
            Mock = @{ status = 200; body = ('<title>Programming Problems and Competitions</title><script>' + ('x' * 40000) + '</script><h1>404</h1><p>We could not find the page you were looking for</p><link href="https://example.com/profile/ravenastar" rel="canonical">') }
            Expect = 'PossibleNotFound' },
+        @{ Name = 'página de erro do Threads em português = NotFound'; Check = 'message'
+           Absence = @("Sorry, this page isn't available")
+           Mock = @{ status = 301; body = '<title>Threads</title><p>Nem todos os que vagueiam estão perdidos (mas esta página está)</p><p>O link não está funcionando ou a página não existe mais.</p>' }
+           Expect = 'NotFound' },
         @{ Name = 'canonical exato em página genérica = Inconclusive'; Check = 'status_code'
            Mock = @{ status = 200; body = '<title>Programming Problems and Competitions</title><link href="https://example.com/profile/ravenastar" rel="canonical">' }
            Expect = 'Inconclusive' },

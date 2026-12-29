@@ -334,6 +334,15 @@ if ($MockJson) {
                         $nextCheck.Host -eq $currentCheck.Host -or
                         $nextCheck.Host.EndsWith('.' + $currentCheck.Host) -or
                         $currentCheck.Host.EndsWith('.' + $nextCheck.Host))
+                    # Migração de domínio do mesmo serviço (threads.net ->
+                    # threads.com): mesmo nome, outro TLD, caminho com o
+                    # username. Segue para ler a página final de verdade.
+                    if (-not $sameHost -and $nextCheck.Ok) {
+                        $curLabel = ($currentCheck.Host -replace '^www\.', '') -split '\.' | Select-Object -First 1
+                        $nextLabel = ($nextCheck.Host -replace '^www\.', '') -split '\.' | Select-Object -First 1
+                        if ($curLabel -and $curLabel -eq $nextLabel -and
+                            (Test-UsernameToken $finalUrl $checkUser)) { $sameHost = $true }
+                    }
                     $loginPath = $finalUrl -match '/(login|signin|sign-in|signup|register)([/?#]|$)'
                     if ($FollowRedirects -and $hop -lt 3 -and $methodName -in @('GET', 'HEAD') -and
                         $sameHost -and -not $loginPath) {
@@ -549,7 +558,12 @@ $genericStrong = @('user does not exist', 'username does not exist', 'no such us
     'usuario no encontrado', 'perfil no encontrado', 'utilisateur introuvable',
     'benutzer nicht gefunden', 'procurando alguem', 'looking for someone',
     'a pessoa que voce esta procurando', 'the person you are looking for',
-    'esta pagina nao esta disponivel')
+    'esta pagina nao esta disponivel',
+    'nem todos os que vagueiam estao perdidos',
+    'mas esta pagina esta', 'o link nao esta funcionando ou a pagina nao existe',
+    'not all those who wander are lost', 'but this page is',
+    'the link you followed may be broken', 'sorry this page isnt available',
+    'desculpe esta pagina nao esta disponivel')
 $genericError = @('an error has occurred', 'error has occurred',
     'ocorreu um erro', 'ha ocurrido un error', 'something went wrong',
     'algo deu errado', 'an unexpected error occurred', 'unexpected error',
@@ -728,6 +742,9 @@ if ($statusCode -ge 500 -or $statusCode -in @(408, 425)) {
         $score = 94; & $addSignal $positive 'código esperado + marcador de existência'
     } elseif ($statusCode -eq $mCode -and $absenceHit) {
         $score = -94; & $addSignal $negative 'código esperado + marcador de ausência'
+    } elseif ($statusCode -eq $mCode -and $is3xx -and
+        $finalUrl -match '/(login|signin|sign-in)([/?#]|$)') {
+        $score = -82; & $addSignal $negative 'redirect para login no lugar do perfil (ausência)'
     } elseif ($absenceHit) {
         $score = -82; & $addSignal $negative 'marcador de ausência presente'
     } elseif ($presenceHit -and $is2xx) {

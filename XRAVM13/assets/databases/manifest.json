@@ -55,15 +55,15 @@
       "nsfw": 428
     },
     "rapido.json": {
-      "sha256": "ad519b8f683916073d387c9bd9074100903590b7a85898d84ae1a41e8ffeb31e",
-      "bytes": 61271,
+      "sha256": "536721c7767102ce31859540350c96131dbd998586ba4b1067c35de15168757f",
+      "bytes": 61413,
       "total": 117,
       "nonNsfw": 113,
       "nsfw": 4
     },
     "medio.json": {
-      "sha256": "46941a28c2215f82a4958003c183a8b551ab59b06d071a65c058ff0d38d2d938",
-      "bytes": 644107,
+      "sha256": "ef9a4a6862c3d3c785947cc5d1063bd1bb82ba53f2a6ff52fde6412cedf44b96",
+      "bytes": 644249,
       "total": 1172,
       "nonNsfw": 1098,
       "nsfw": 74

@@ -233,7 +233,8 @@ function Read-DatabaseFile {
             [IO.Path]::GetFullPath($script:DatabasesDir)
         if ($inDatabaseDir -and $entry -and [string]$entry.sha256 -eq $fileHash) {
             $trusted = @($json.sites | Where-Object {
-                (ConvertTo-BoolStrict (Get-Prop $_ 'enabled' $true) $true) })
+                (ConvertTo-BoolStrict (Get-Prop $_ 'enabled' $true) $true) } |
+                ForEach-Object { Normalize-SiteRecord $_ })
             return [pscustomobject]@{
                 Sites = $trusted; Format = $detected; Path = $resolvedPath
                 Sha256 = $fileHash; RawCount = @($json.sites).Count; Rejected = @()
@@ -438,6 +439,17 @@ function Normalize-SiteRecord {
     if ($name -eq 'HackerRank' -and $url -eq 'https://www.hackerrank.com/profile/{username}') {
         $urlProbe = 'https://www.hackerrank.com/rest/contests/master/hackers/{username}/profile'
         $check = 'wmn'; $presence = @('"model":'); $absence = @('"error":"Not Found"')
+    }
+    # Threads: perfil existente responde 200 com "username": no corpo;
+    # inexistente redireciona para login ou mostra a página de erro
+    # "Nem todos os que vagueiam estão perdidos".
+    if ($name -eq 'Threads' -and $url -match 'threads\.(net|com)/@\{username\}') {
+        $check = 'wmn'; $presence = @('"username":"')
+        $absence = @("Sorry, this page isn't available",
+            'Nem todos os que vagueiam estão perdidos',
+            'O link não está funcionando ou a página não existe mais',
+            'Not all those who wander are lost')
+        $missingCode = 302
     }
     return [pscustomobject][ordered]@{
         name = $name; category = $category; url = $url; urlProbe = $urlProbe; urlMain = $urlMain
